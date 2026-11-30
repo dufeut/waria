@@ -9,10 +9,11 @@ import styles from "@site/src/css/welcome.module.css";
 
 <div className={styles.hero}>
   <img
-    src="./img/logo.png"
+    src={require("@site/static/img/logo.webp").default}
     alt="Waria Logo"
     width="280"
-    height="auto"
+    height="280"
+    decoding="async"
     style={{ marginBottom: "1rem" }}
   />
   <h1 className={styles.heroTitle}>Waria</h1>
@@ -26,7 +27,7 @@ import styles from "@site/src/css/welcome.module.css";
 </div>
 
 <div className={styles.section}>
-  <h2 className={styles.sectionTitle}>What is W-a11y?</h2>
+  <h2 className={styles.sectionTitle}>What is Waria?</h2>
   <div className={styles.sectionDescription}>
     A collection of <strong>accessible web components</strong> that handle all the complex ARIA patterns for you.
     Just use the components — keyboard navigation, focus management, and screen reader support work automatically.
@@ -118,7 +119,7 @@ App.start();
 </div>
 
 <div className={styles.section}>
-  <h2 className={styles.sectionTitle}>29 Web Components</h2>
+  <h2 className={styles.sectionTitle}>33 Web Components</h2>
   <div className={styles.sectionDescription}>Everything you need for accessible interfaces:</div>
 
   <div className={styles.componentGrid}>
