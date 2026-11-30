@@ -338,3 +338,49 @@ test("demo page loads without errors and scrolls", async ({ page }) => {
   await expectAtTop(page, "/services");
   expect(errors).toEqual([]);
 });
+
+test.describe("review fixes", () => {
+  test("library imports without window (SSR)", async () => {
+    const { build } = await import("esbuild");
+    const out = await build({
+      entryPoints: ["src/index.ts"],
+      bundle: true,
+      format: "esm",
+      platform: "neutral",
+      write: false,
+    });
+    const code = out.outputFiles[0].text;
+    const url = "data:text/javascript;base64," + Buffer.from(code).toString("base64");
+    await expect(import(url)).resolves.toBeTruthy();
+  });
+
+  test("async redirect on landing scrolls to target and spy keeps it", async ({ page }) => {
+    await page.goto(`${HASH}?asyncRedirect#/old`);
+    await expect.poll(() => page.evaluate(() => location.hash)).toBe("#/services");
+    await expectAtTop(page, "/services");
+    await page.mouse.move(400, 300);
+    await page.mouse.wheel(0, 50);
+    await page.waitForTimeout(400);
+    expect(await page.evaluate(() => location.hash)).toBe("#/services");
+  });
+
+  test("app-shell scroller: click short section keeps route", async ({ page }) => {
+    await page.goto("/tests/fixtures/scroll-shell.html");
+    await link(page, "/pricing").click();
+    await page.waitForTimeout(1500);
+    expect(await page.evaluate(() => location.hash)).toBe("#/pricing");
+    expect(await page.evaluate(() => window.__events.filter((e) => e.source === "scroll"))).toEqual([]);
+  });
+
+  test("app-shell scroller: scrolling the container updates URL", async ({ page }) => {
+    await page.goto("/tests/fixtures/scroll-shell.html");
+    await page.mouse.move(400, 300);
+    const dy = await view(page, "/services").evaluate(
+      (el) => el.getBoundingClientRect().top - window.innerHeight / 3 + 20
+    );
+    await page.mouse.wheel(0, dy);
+    await expect.poll(() => page.evaluate(() => location.hash)).toBe("#/services");
+    await page.evaluate(() => document.querySelector("main")!.scrollTo(0, 0));
+    await expect.poll(() => page.evaluate(() => location.hash)).toBe("#/home");
+  });
+});

@@ -46,7 +46,9 @@ export function scrollToView(
 
 /** No scroll event for this long = the programmatic scroll is over. */
 const IDLE_MS = 150;
-const HAS_SCROLLEND = "onscrollend" in window;
+// Feature-detected lazily (in ensureListeners) so importing the library
+// never touches `window` (SSR / prerender safe).
+let hasScrollEnd = false;
 
 let locked = false;
 let releasedAt = 0;
@@ -112,14 +114,30 @@ const inDomOrder = (): ViewLike[] =>
   );
 
 /**
+ * The element that scrolls the sections: the nearest scrollable ancestor
+ * (app-shell layouts with a scrolling <main>), else the document.
+ */
+const scrollerOf = (el: HTMLElement): Element => {
+  const root = document.scrollingElement ?? document.documentElement;
+  for (let p = el.parentElement; p && p !== document.body && p !== root; p = p.parentElement) {
+    const o = getComputedStyle(p).overflowY;
+    if ((o === "auto" || o === "scroll" || o === "overlay") && p.scrollHeight > p.clientHeight) {
+      return p;
+    }
+  }
+  return root;
+};
+
+/**
  * The section the reader is on: at the very bottom of the page, the last
  * one (short final sections never reach the line); otherwise the one
  * spanning the line 1/3 down the viewport; above all sections, the first.
  */
 export function computeActive(views: HTMLElement[]): HTMLElement | null {
   if (views.length === 0) return null;
-  const doc = document.documentElement;
-  if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) {
+  const s = scrollerOf(views[0]);
+  const scrollable = s.scrollHeight > s.clientHeight + 2;
+  if (scrollable && s.scrollTop + s.clientHeight >= s.scrollHeight - 2) {
     return views[views.length - 1];
   }
   const line = window.innerHeight / 3;
@@ -165,7 +183,7 @@ const onScroll = (): void => {
     armIdle();
     return;
   }
-  if (!HAS_SCROLLEND) {
+  if (!hasScrollEnd) {
     clearTimeout(fallbackTimer);
     fallbackTimer = setTimeout(onScrollEnd, 100);
   }
@@ -175,9 +193,13 @@ let listening = false;
 function ensureListeners(): void {
   if (listening) return;
   listening = true;
+  hasScrollEnd = "onscrollend" in window;
   const passive = { passive: true } as const;
-  window.addEventListener("scroll", onScroll, passive);
-  if (HAS_SCROLLEND) window.addEventListener("scrollend", onScrollEnd, passive);
+  // Capture on document: element scroll events don't bubble, so this catches
+  // both the page scrolling and a scrolling container (app-shell layouts).
+  const captured = { passive: true, capture: true } as const;
+  document.addEventListener("scroll", onScroll, captured);
+  if (hasScrollEnd) document.addEventListener("scrollend", onScrollEnd, captured);
   window.addEventListener("wheel", onUserInput, passive);
   window.addEventListener("touchstart", onUserInput, passive);
   window.addEventListener("keydown", onUserInput, passive);

@@ -65,8 +65,12 @@ const handleGlobalRouteChange = (e: Event): void => {
   const { to, source } = (e as CustomEvent<{ to: string; source: RouteSource }>)
     .detail;
   if (source === "scroll") return;
-  if (source === "init") scheduleInitialScroll();
-  else scrollToRoute(to, false);
+  if (source === "init") {
+    // The init route can resolve after views registered (async guard
+    // redirect on landing): always jump to it, not only the first time.
+    scheduleInitialScroll();
+    requestAnimationFrame(() => scrollToRoute(to, true));
+  } else scrollToRoute(to, false);
 };
 
 // Update a single view's visibility based on current route

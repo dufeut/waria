@@ -12,6 +12,8 @@ declare global {
 }
 
 export function start(opts: { hash: boolean; scroll: boolean; base?: string }): void {
+  // ?asyncRedirect: landing on /old redirects to /services after 300ms
+  const asyncRedirect = new URLSearchParams(location.search).has("asyncRedirect");
   window.__before = 0;
   window.__after = 0;
   window.__events = [];
@@ -21,9 +23,10 @@ export function start(opts: { hash: boolean; scroll: boolean; base?: string }): 
   });
   App.start({
     ...opts,
-    before: (_from, to, { next, cancel }) => {
+    before: (_from, to, { next, cancel, redirect }) => {
       window.__before++;
-      if (to.path === "/blocked") cancel();
+      if (asyncRedirect && to.path === "/old") setTimeout(() => redirect("/services"), 300);
+      else if (to.path === "/blocked") cancel();
       else next();
     },
     after: () => {
