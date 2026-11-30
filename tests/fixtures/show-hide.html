@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Show/hide mode</title>
+<style>
+  body { margin: 0; font-family: sans-serif; }
+  header { position: sticky; top: 0; height: 60px; background: #eee; z-index: 1; box-sizing: border-box; }
+  w-nav { gap: 1rem; padding: 1rem; }
+  w-view { min-height: 120vh; scroll-margin-top: 60px; border-top: 1px solid #ccc; }
+  w-view.short { min-height: 30vh; }
+  h2 { margin: 0; padding: 1rem; }
+</style>
+</head>
+<body>
+<header>
+  <w-nav label="Main navigation">
+    <w-slot item><w-link href="/home">Home</w-link></w-slot>
+    <w-slot item><w-link href="/about">About</w-link></w-slot>
+    <w-slot item><w-link href="/services">Services</w-link></w-slot>
+    <w-slot item><w-link href="/pricing">Pricing</w-link></w-slot>
+    <w-slot item><w-link href="/contact">Contact</w-link></w-slot>
+    <w-slot item><w-link href="/blocked">Blocked</w-link></w-slot>
+  </w-nav>
+</header>
+<main>
+  <w-view path="/home" label="Home"><h2>Home</h2></w-view>
+  <w-view path="/about" label="About"><h2>About</h2></w-view>
+  <w-view path="/services" label="Services"><h2>Services</h2></w-view>
+  <w-view path="/pricing" label="Pricing" class="short"><h2>Pricing</h2></w-view>
+  <w-view path="/contact" label="Contact" class="short"><h2>Contact</h2></w-view>
+</main>
+<script type="module">
+import { start } from "./fixture.ts";
+start({ hash: true, scroll: false });
+</script>
+</body>
+</html>
