@@ -288,9 +288,13 @@ defineComponent({
         }
 
         const itemValue = getItemValue(item);
-        if (itemValue) {
-          setValue(itemValue);
+        if (!itemValue) return;
+        // Scroll mode: re-clicking the current section scrolls back to its top
+        if (Router.settings.scroll && itemValue === el.value) {
+          Router.navigate(itemValue);
+          return;
         }
+        setValue(itemValue);
       },
     });
 

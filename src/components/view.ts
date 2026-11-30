@@ -1,5 +1,6 @@
 import { defineComponent } from "../factory";
-import { Router, ROUTE_CHANGE_EVENT } from "../app";
+import { Router, ROUTE_CHANGE_EVENT, type RouteSource } from "../app";
+import { scrollToView } from "./view-scroll";
 
 interface ViewElement extends HTMLElement {
   path: string;
@@ -22,11 +23,50 @@ const normalizePath = (path: string): string => {
     .replace(/-/g, ""); // Remove hyphens for flexible matching
 };
 
+/** First registered view (DOM order) whose path matches, or null. */
+export const matchView = (path: string): ViewElement | null => {
+  const target = normalizePath(path);
+  const matches = Array.from(VIEWS).filter(
+    (v) => normalizePath(v.path) === target
+  );
+  if (matches.length === 0) return null;
+  return matches.sort((a, b) =>
+    a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
+  )[0];
+};
+
+// Scroll mode: scroll to the route's section ("/" with no view = page top;
+// any other unknown route = no scroll).
+const scrollToRoute = (path: string, instant: boolean): void => {
+  const match = matchView(path);
+  if (match) {
+    scrollToView(match, { instant, focus: !instant });
+  } else if (normalizePath(path) === "") {
+    scrollToView(null, { instant, focus: false });
+  }
+};
+
+// First load in scroll mode: once all views are registered, jump (no
+// animation, no focus steal) to the URL's section.
+let initialScrollScheduled = false;
+const scheduleInitialScroll = (): void => {
+  if (initialScrollScheduled) return;
+  initialScrollScheduled = true;
+  requestAnimationFrame(() => scrollToRoute(Router.getPath(), true));
+};
+
 // Global route change handler - updates all views
-const handleGlobalRouteChange = (): void => {
+const handleGlobalRouteChange = (e: Event): void => {
   VIEWS.forEach((view) => {
     updateViewVisibility(view);
   });
+
+  if (!Router.settings.scroll) return;
+  const { to, source } = (e as CustomEvent<{ to: string; source: RouteSource }>)
+    .detail;
+  if (source === "scroll") return;
+  if (source === "init") scheduleInitialScroll();
+  else scrollToRoute(to, false);
 };
 
 // Update a single view's visibility based on current route
@@ -40,8 +80,11 @@ const updateViewVisibility = (view: ViewElement, forceUpdate = false): void => {
 
   if (forceUpdate || view.active !== shouldBeActive) {
     view.active = shouldBeActive;
-    view.hidden = !shouldBeActive;
-    view.style.display = shouldBeActive ? "block" : "none";
+    // Scroll mode: every section stays visible; `active` marks the current one
+    if (!Router.settings.scroll) {
+      view.hidden = !shouldBeActive;
+      view.style.display = shouldBeActive ? "block" : "none";
+    }
 
     // Dispatch visibility change event (only if not initial setup)
     if (!forceUpdate) {
@@ -70,6 +113,7 @@ defineComponent({
 
   styles: `
     w-view { display: block; }
+    w-view:focus:not(:focus-visible) { outline: none; }
   `,
 
   props: [
@@ -98,6 +142,7 @@ defineComponent({
 
     // Initial visibility check (force update to ensure correct initial state)
     updateViewVisibility(el, true);
+    if (Router.settings.scroll) scheduleInitialScroll();
 
     // Method to programmatically navigate to this view
     Object.assign(ctx.element, {
@@ -134,7 +179,7 @@ defineComponent({
         ) {
           updateViewVisibility(el);
         }
-        if (mutation.attributeName === "active") {
+        if (mutation.attributeName === "active" && !Router.settings.scroll) {
           el.hidden = !el.active;
           el.style.display = el.active ? "block" : "none";
         }

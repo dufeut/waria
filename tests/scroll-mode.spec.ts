@@ -13,11 +13,17 @@ const link = (page: Page, path: string) => page.locator(`w-link[href$="${path}"]
 const topOf = (page: Page, path: string) =>
   view(page, path).evaluate((el) => Math.round(el.getBoundingClientRect().top));
 
-/** Poll until a section sits just below the sticky header. */
-const expectAtTop = (page: Page, path: string) =>
-  expect.poll(() => topOf(page, path)).toBeGreaterThanOrEqual(HEADER - 2).then(() =>
-    expect.poll(() => topOf(page, path)).toBeLessThanOrEqual(HEADER + 2)
-  );
+/**
+ * Poll until a section sits just below the sticky header *because the page
+ * scrolled* (sections after the first start below the fold in scroll mode).
+ */
+const expectAtTop = async (page: Page, path: string) => {
+  if (path !== "/home") {
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  }
+  await expect.poll(() => topOf(page, path)).toBeGreaterThanOrEqual(HEADER - 2);
+  await expect.poll(() => topOf(page, path)).toBeLessThanOrEqual(HEADER + 2);
+};
 
 /** Wait until window.scrollY stops changing. */
 const settle = (page: Page) =>
@@ -107,5 +113,103 @@ test.describe("router", () => {
     await page.evaluate(() => window.Router.track("/about"));
     expect(await page.evaluate(() => location.pathname)).toMatch(/\/about$/);
     expect(await page.evaluate(() => history.length)).toBe(len);
+  });
+});
+
+/** True when the scroll jumped (no animation): once moved, it never moves again. */
+const scrollIsInstant = async (page: Page) => {
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  const first = await page.evaluate(() => window.scrollY);
+  await page.waitForTimeout(250);
+  return first === (await page.evaluate(() => window.scrollY));
+};
+
+test.describe("view", () => {
+  test("all views visible", async ({ page }) => {
+    await page.goto(HASH);
+    for (const p of SECTIONS) await expect(view(page, p)).toBeVisible();
+  });
+
+  test("click scrolls to section below sticky header", async ({ page }) => {
+    await page.goto(HASH);
+    await link(page, "/about").click();
+    await expectAtTop(page, "/about");
+    expect(await page.evaluate(() => location.hash)).toBe("#/about");
+  });
+
+  test("deep link jumps instantly without stealing focus", async ({ page }) => {
+    await page.goto(`${HASH}#/services`);
+    expect(await scrollIsInstant(page)).toBe(true);
+    await expectAtTop(page, "/services");
+    expect(await view(page, "/services").evaluate((el) => document.activeElement === el)).toBe(false);
+  });
+
+  test("focus moves to section after click", async ({ page }) => {
+    await page.goto(HASH);
+    await link(page, "/services").click();
+    await settle(page);
+    const v = view(page, "/services");
+    await expect.poll(() => v.evaluate((el) => document.activeElement === el)).toBe(true);
+    await expect(v).toHaveAttribute("tabindex", "-1");
+  });
+
+  test("reduced motion scrolls instantly", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(HASH);
+    await link(page, "/contact").click();
+    expect(await scrollIsInstant(page)).toBe(true);
+  });
+
+  test("smooth scroll by default", async ({ page }) => {
+    await page.goto(HASH);
+    await link(page, "/services").click();
+    expect(await scrollIsInstant(page)).toBe(false);
+  });
+
+  test("back returns to previous section", async ({ page }) => {
+    await page.goto(HASH);
+    await link(page, "/about").click();
+    await settle(page);
+    await link(page, "/services").click();
+    await settle(page);
+    await page.goBack();
+    await expectAtTop(page, "/about");
+  });
+
+  test("clicking current section re-scrolls", async ({ page }) => {
+    await page.goto(HASH);
+    await link(page, "/about").click();
+    await settle(page);
+    await page.evaluate(() => window.scrollBy(0, 300));
+    await link(page, "/about").click();
+    await expectAtTop(page, "/about");
+  });
+
+  test("unknown route does nothing", async ({ page }) => {
+    await page.goto(`${HASH}#/nope`);
+    await page.waitForTimeout(200);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    const active = await page.$$eval("w-view", (els) => els.filter((e) => (e as any).active).length);
+    expect(active).toBe(0);
+  });
+
+  test("root scrolls to top", async ({ page }) => {
+    await page.goto(`${HASH}#/services`);
+    await expectAtTop(page, "/services");
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+    await page.evaluate(() => window.Router.navigate("/"));
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  });
+
+  test("blocked route cancels", async ({ page }) => {
+    await page.goto(HASH);
+    await link(page, "/about").click();
+    await settle(page);
+    const y = await page.evaluate(() => window.scrollY);
+    expect(y).toBeGreaterThan(0);
+    await link(page, "/blocked").click();
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => location.hash)).toBe("#/about");
+    expect(await page.evaluate(() => window.scrollY)).toBe(y);
   });
 });
