@@ -36,6 +36,12 @@ Site navigation with URL synchronization and roving tabindex.
 | -------- | ----------- | ------------------------------ |
 | `change` | `{ value }` | Fired when active item changes |
 
+## Accessibility
+
+The current item gets `aria-current="page"`. In scroll mode
+(`App.start({ scroll: true })`) it gets `aria-current="location"` instead,
+since items point to sections of one page.
+
 ## Keyboard
 
 | Key                        | Action              |

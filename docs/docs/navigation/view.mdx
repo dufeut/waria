@@ -42,6 +42,13 @@ URL-based view container for single-page routing.
 | `isActive()` | Check if currently active      |
 | `refresh()`  | Force refresh visibility state |
 
+## Scroll Mode
+
+With `App.start({ scroll: true })`, views never hide: they stack down one long
+page and navigation scrolls to them (see [Routing](./routing.mdx#scroll-mode-single-long-page)).
+`active` and `view-change` mark the section the reader is on. Set
+`scroll-margin-top` on `w-view` if you have a sticky header.
+
 ## Examples
 
 ### With Navigation

@@ -329,3 +329,12 @@ test.describe("nav", () => {
     await expect(link(page, "/about").locator("..")).toHaveAttribute("aria-current", "page");
   });
 });
+
+test("demo page loads without errors and scrolls", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/src/_examples/scroll-demo.html");
+  await link(page, "/services").click();
+  await expectAtTop(page, "/services");
+  expect(errors).toEqual([]);
+});

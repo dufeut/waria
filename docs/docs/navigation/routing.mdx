@@ -62,6 +62,37 @@ App.start({ native: true });
 
 Links trigger full page loads. Use with Rails, Django, Laravel, etc.
 
+### Scroll Mode (single long page)
+
+```ts
+App.start({ hash: true, scroll: true });
+// URLs: example.com/#/about — every section stays on one page
+```
+
+All `w-view`s stay visible, stacked down the page. Use the same `w-nav` +
+`w-view` markup as other modes.
+
+- **Clicking a link** smooth-scrolls to its section, moves focus into it, and
+  adds a history entry (back/forward scroll between sections).
+- **Scrolling** updates the URL and the nav highlight to the section crossing
+  the line one-third down the screen (the last section at the very bottom).
+  It replaces the current history entry, so the back button isn't flooded,
+  and runs no `before`/`after` guards.
+- **Deep links** (`/#/contact`) jump straight to the section on load.
+  Landing on `/` never rewrites the URL.
+- **Clicking the current link** scrolls back to the top of its section.
+- Respects `prefers-reduced-motion` (no smooth scroll).
+- `w-nav` marks the current link with `aria-current="location"`.
+
+For a sticky header, offset sections with CSS:
+
+```css
+w-view { scroll-margin-top: 64px; } /* your header height */
+```
+
+Works with both hash and pathname mode (pathname deep links still need
+server-side rewriting).
+
 ## Route Guards
 
 ```ts
@@ -88,3 +119,17 @@ App.start({
 | `base`   | `string`  | `"/"`   | Base path prefix                   |
 | `sync`   | `boolean` | `true`  | Sync across all `w-nav` components |
 | `native` | `boolean` | `false` | Full page navigation               |
+| `scroll` | `boolean` | `false` | Single long page: views stay visible, nav scrolls to them |
+
+## Route Change Event
+
+Components listen to `w-route-change` on `window`:
+
+```ts
+window.addEventListener("w-route-change", (e) => {
+  const { from, to, source } = e.detail;
+  // source: "init" | "navigate" | "browser" | "scroll"
+});
+```
+
+`source` is `"scroll"` for scroll-mode updates while the reader scrolls.
