@@ -97,6 +97,13 @@ w-view { scroll-margin-top: 64px; } /* your header height */
 Works with both hash and pathname mode (pathname deep links still need
 server-side rewriting).
 
+:::caution Guards and scroll mode
+In scroll mode, `before` runs on link clicks, back/forward and the initial
+load, but **not** while the reader scrolls. Every section is already on the
+page, so a guard can't hide one. Don't render guarded content on a scroll page:
+gate it before it renders, or put it on its own non-scroll page.
+:::
+
 ## Route Guards
 
 ```ts

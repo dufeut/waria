@@ -13,7 +13,7 @@ also sets `role="region"`, because ARIA prohibits naming a generic element. #5
 uses `data-w-scroll`, not `data-scroll`, to avoid clashing with scroll
 libraries that own `data-scroll`. #6 keeps the fragment only for `track`
 (replace); a push goes to a new page, so it drops the fragment. #7's axe check
-is scoped to WCAG 2.1 AA tags. The product decision below is still open.
+is scoped to WCAG 2.1 AA tags. The product decision below is decided.
 
 **Where things live**
 - `src/components/view-scroll.ts`: scroll-to, focus, lock, scroll-spy
@@ -120,3 +120,6 @@ Scroll-spy can land on a guarded section's URL without running `before`. The
 spec says scroll tracking runs no guards. If a scroll page ever has
 auth-gated sections, decide whether `Router.track` should consult a guard, or
 whether gated content should simply not render.
+
+**Decided (2026-11-30):** keep `Router.track` guard-free. Guarded content
+must not render on a scroll page; documented in `routing.mdx` and `view.mdx`.

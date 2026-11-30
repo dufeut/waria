@@ -54,6 +54,9 @@ name. Give it a `label`; without one, the view is named by its first heading
 (`role="region"` plus `aria-labelledby`, with a generated `id` if the heading
 has none).
 
+Scrolling past a view updates the URL without running `before` guards, so don't
+put guarded content in a scroll-mode view.
+
 ## Examples
 
 ### With Navigation
