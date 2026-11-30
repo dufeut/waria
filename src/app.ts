@@ -18,11 +18,16 @@ type BeforeHook = (
 ) => void;
 type AfterHook = (from: RouteInfo, to: RouteInfo) => void;
 
+/** What caused a route change. "scroll" = scroll-spy in scroll mode. */
+export type RouteSource = "init" | "navigate" | "browser" | "scroll";
+
 interface RouterConfig {
   sync?: boolean;
   base?: string;
   hash?: boolean;
   native?: boolean;
+  /** Single long page: views stay visible and navigation scrolls to them. */
+  scroll?: boolean;
   before?: BeforeHook;
   after?: AfterHook;
   [key: string]: unknown;
@@ -45,7 +50,7 @@ export class App {
 }
 
 export class Router {
-  static settings: Required<Pick<RouterConfig, "sync" | "base" | "hash" | "native">> & {
+  static settings: Required<Pick<RouterConfig, "sync" | "base" | "hash" | "native" | "scroll">> & {
     before: BeforeHook;
     after: AfterHook;
   } & Record<string, unknown> = {
@@ -53,6 +58,7 @@ export class Router {
     sync: true,
     hash: false,
     native: false,
+    scroll: false,
     before: (_from, _to, { next }) => next(),
     after: () => {},
   };
@@ -63,6 +69,9 @@ export class Router {
 
   static config(props: RouterConfig = {}): void {
     this.settings = { ...this.settings, ...props };
+    if (this.settings.scroll && "scrollRestoration" in history) {
+      history.scrollRestoration = "manual";
+    }
     this.initListeners();
   }
 
@@ -143,15 +152,25 @@ export class Router {
   }
 
   // Actually update the browser URL (fullRoute includes query string)
-  private static updateBrowserUrl(fullRoute: string): void {
+  // replace=true rewrites the current history entry (used by scroll-spy)
+  private static updateBrowserUrl(fullRoute: string, replace = false): void {
     if (this.settings.hash) {
-      window.location.hash = "#" + fullRoute;
+      if (replace) {
+        // replaceState does not fire hashchange, so no re-entry into guards
+        window.history.replaceState(window.history.state, "", "#" + fullRoute);
+      } else {
+        window.location.hash = "#" + fullRoute;
+      }
     } else {
       const base = this.settings.base === "/" ? "" : this.settings.base;
       const path = this.normalizePath(fullRoute);
       const query = this.extractQueryString(fullRoute);
       const newPath = base + path + query;
-      window.history.pushState({}, "", newPath);
+      if (replace) {
+        window.history.replaceState(window.history.state, "", newPath);
+      } else {
+        window.history.pushState({}, "", newPath);
+      }
     }
   }
 
@@ -161,10 +180,14 @@ export class Router {
   }
 
   // Notify all components of route change
-  private static emitRouteChange(from: string, to: string): void {
+  private static emitRouteChange(
+    from: string,
+    to: string,
+    source: RouteSource
+  ): void {
     window.dispatchEvent(
       new CustomEvent(ROUTE_CHANGE_EVENT, {
-        detail: { from, to },
+        detail: { from, to, source },
       })
     );
   }
@@ -173,8 +196,15 @@ export class Router {
   private static setRoute(path: string, skipHook = false): void {
     const fullRoute = this.normalizeFullRoute(path);
 
-    // Don't navigate to current route (compare full route including query)
-    if (fullRoute === this.currentRoute) return;
+    // Don't navigate to current route (compare full route including query).
+    // In scroll mode, re-emit so the view scrolls back to its section top.
+    if (fullRoute === this.currentRoute) {
+      if (this.settings.scroll) {
+        const p = this.normalizePath(fullRoute);
+        this.emitRouteChange(p, p, "navigate");
+      }
+      return;
+    }
 
     const fromRoute = this.currentRoute;
     const toRoute = fullRoute;
@@ -186,7 +216,7 @@ export class Router {
       // Update currentRoute BEFORE browser URL to prevent hashchange double-fire
       this.currentRoute = fullRoute;
       this.updateBrowserUrl(fullRoute);
-      this.emitRouteChange(this.normalizePath(fromRoute), this.normalizePath(toRoute));
+      this.emitRouteChange(this.normalizePath(fromRoute), this.normalizePath(toRoute), "navigate");
       this.settings.after(fromInfo, toInfo);
       return;
     }
@@ -201,7 +231,7 @@ export class Router {
         // Update currentRoute BEFORE browser URL to prevent hashchange double-fire
         this.currentRoute = toRoute;
         this.updateBrowserUrl(fullRoute);
-        this.emitRouteChange(this.normalizePath(fromRoute), this.normalizePath(toRoute));
+        this.emitRouteChange(this.normalizePath(fromRoute), this.normalizePath(toRoute), "navigate");
         this.settings.after(fromInfo, toInfo);
       },
       cancel: () => {
@@ -235,7 +265,7 @@ export class Router {
     if (this.isRedirecting) {
       this.isRedirecting = false;
       this.currentRoute = newRoute;
-      this.emitRouteChange(this.normalizePath(fromRoute), this.normalizePath(toRoute));
+      this.emitRouteChange(this.normalizePath(fromRoute), this.normalizePath(toRoute), "browser");
       this.settings.after(fromInfo, toInfo);
       return;
     }
@@ -248,7 +278,7 @@ export class Router {
         if (handled) return;
         handled = true;
         this.currentRoute = toRoute;
-        this.emitRouteChange(this.normalizePath(fromRoute), this.normalizePath(toRoute));
+        this.emitRouteChange(this.normalizePath(fromRoute), this.normalizePath(toRoute), "browser");
         this.settings.after(fromInfo, toInfo);
       },
       cancel: () => {
@@ -271,7 +301,7 @@ export class Router {
         this.currentRoute = fullRedirect;
         this.updateBrowserUrl(fullRedirect);
         const redirectInfo = this.createRouteInfo(fullRedirect);
-        this.emitRouteChange(this.normalizePath(fromRoute), this.normalizePath(fullRedirect));
+        this.emitRouteChange(this.normalizePath(fromRoute), this.normalizePath(fullRedirect), "browser");
         this.settings.after(fromInfo, redirectInfo);
       },
     };
@@ -297,7 +327,7 @@ export class Router {
         if (handled) return;
         handled = true;
         this.currentRoute = initialRoute;
-        this.emitRouteChange("", this.normalizePath(initialRoute));
+        this.emitRouteChange("", this.normalizePath(initialRoute), "init");
         this.settings.after(fromInfo, toInfo);
       },
       cancel: () => {
@@ -312,7 +342,7 @@ export class Router {
         this.currentRoute = fullRedirect;
         this.updateBrowserUrl(fullRedirect);
         const redirectInfo = this.createRouteInfo(fullRedirect);
-        this.emitRouteChange("", this.normalizePath(fullRedirect));
+        this.emitRouteChange("", this.normalizePath(fullRedirect), "init");
         this.settings.after(fromInfo, redirectInfo);
       },
     };
@@ -322,5 +352,20 @@ export class Router {
 
   static navigate(path: string): void {
     this.setRoute(path);
+  }
+
+  /**
+   * Scroll-spy update (scroll mode only): swap the path, keep the current
+   * query, replace the history entry, and run no before/after hooks.
+   */
+  static track(path: string): void {
+    if (!this.settings.scroll) return;
+    const next =
+      this.normalizePath(path) + this.extractQueryString(this.currentRoute);
+    if (next === this.currentRoute) return;
+    const from = this.normalizePath(this.currentRoute);
+    this.currentRoute = next;
+    this.updateBrowserUrl(next, true);
+    this.emitRouteChange(from, this.normalizePath(next), "scroll");
   }
 }

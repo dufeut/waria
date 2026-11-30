@@ -170,6 +170,6 @@ import "./components";
 
 // App & Router
 export { App, Router } from "./app";
-export type { RouteInfo, RouteControls } from "./app";
+export type { RouteInfo, RouteControls, RouteSource } from "./app";
 import { App } from "./app";
 export const start = (args: any) => App.start(args);
