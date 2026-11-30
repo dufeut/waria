@@ -7,7 +7,7 @@ review's three important findings were fixed (SSR-safe import, async init
 redirect, scroll-container layouts). The items below are the deferred minors,
 ordered by user impact.
 
-**Status (2026-11-29):** items 1–7 are done on `fix/scroll-mode-followups`,
+**Status (2026-11-30): closed.** Items 1–7 shipped in 12f4cba (released in v0.1.6),
 with tests under `follow-ups` in `tests/scroll-mode.spec.ts`. Deviations: #2
 also sets `role="region"`, because ARIA prohibits naming a generic element. #5
 uses `data-w-scroll`, not `data-scroll`, to avoid clashing with scroll
@@ -25,7 +25,7 @@ is scoped to WCAG 2.1 AA tags. The product decision below is still open.
 - `src/components/navigation.ts`: `aria-current="location"` and re-clicking
   the current link.
 - Tests: `tests/scroll-mode.spec.ts` with fixtures in `tests/fixtures/`. Run
-  `npm test` (Playwright, Edge channel, Vite dev server auto-starts).
+  `pnpm test` (Playwright, Edge channel, Vite dev server auto-starts).
 
 **Rules for every fix:** write a failing Playwright test first. Keep
 `scroll: false` behavior unchanged, which the `scroll off` test guards. Run
@@ -106,7 +106,7 @@ tests can be flaky.
 
 ## 7. Housekeeping
 
-- `package-lock.json` was regenerated. It dropped stale `@axe-core/playwright`
+- (Historical: the repo has since moved to pnpm only; `package-lock.json` is gone.) `package-lock.json` was regenerated. It dropped stale `@axe-core/playwright`
   and `alpinejs` entries, which aren't in `package.json`. Playwright 1.65
   needs Node ≥ 20. If `@axe-core/playwright` was meant to be used, add it to
   `devDependencies`. It would also be a good fit for an automated a11y check

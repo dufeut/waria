@@ -145,3 +145,4 @@ test-results/*
 # Ai
 # .claude/
 .cursor/
+.playwright-mcp/
