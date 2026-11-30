@@ -1,7 +1,13 @@
 /**
- * Scroll-mode helpers for <w-view>: scrolling to a section and moving focus.
+ * Scroll-mode helpers for <w-view>: scrolling to a section, moving focus,
+ * and scroll-spy (URL + nav follow the reader's scroll).
  * Only used when Router.settings.scroll is true.
  */
+import { Router } from "../app";
+
+type ViewLike = HTMLElement & { path?: string };
+
+// ─── Scroll-to ───────────────────────────────────────────────────────────────
 
 const prefersReducedMotion = (): boolean =>
   typeof window.matchMedia === "function" &&
@@ -12,6 +18,7 @@ const prefersReducedMotion = (): boolean =>
  * or to the page top when view is null.
  * - instant: jump without animation (first load). Reduced motion also jumps.
  * - focus: move focus into the section (WCAG 2.4.3) without re-scrolling.
+ * Scroll-spy is locked until this programmatic scroll ends.
  */
 export function scrollToView(
   view: HTMLElement | null,
@@ -19,6 +26,8 @@ export function scrollToView(
 ): void {
   const behavior: ScrollBehavior =
     opts.instant || prefersReducedMotion() ? "auto" : "smooth";
+
+  lock();
 
   if (!view) {
     window.scrollTo({ top: 0, behavior });
@@ -31,4 +40,163 @@ export function scrollToView(
     if (!view.hasAttribute("tabindex")) view.setAttribute("tabindex", "-1");
     view.focus({ preventScroll: true });
   }
+}
+
+// ─── Lock: ignore scroll-spy while a programmatic scroll runs ────────────────
+
+/** No scroll event for this long = the programmatic scroll is over. */
+const IDLE_MS = 150;
+const HAS_SCROLLEND = "onscrollend" in window;
+
+let locked = false;
+let releasedAt = 0;
+let idleTimer: ReturnType<typeof setTimeout> | undefined;
+
+const armIdle = (): void => {
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(unlock, IDLE_MS);
+};
+
+function lock(): void {
+  ensureListeners();
+  locked = true;
+  // Covers "already at target" (no scroll, so no scrollend) and browsers
+  // without scrollend; each scroll event pushes the deadline back.
+  armIdle();
+}
+
+function unlock(): void {
+  if (!locked) return;
+  locked = false;
+  clearTimeout(idleTimer);
+  // Intersection entries computed during the scroll may arrive after this;
+  // they must not override the clicked route.
+  releasedAt = performance.now();
+}
+
+// Reader input during a programmatic scroll hands control back to them.
+const SCROLL_KEYS = new Set([
+  "PageUp",
+  "PageDown",
+  "ArrowUp",
+  "ArrowDown",
+  "Home",
+  "End",
+  " ",
+]);
+
+const onUserInput = (e: Event): void => {
+  if (!locked) return;
+  if (e instanceof KeyboardEvent) {
+    if (!SCROLL_KEYS.has(e.key)) return;
+    // Arrow/Home/End inside a nav move focus between items, not the page
+    if ((e.target as Element | null)?.closest?.("w-nav")) return;
+  }
+  locked = false;
+  clearTimeout(idleTimer);
+};
+
+// ─── Scroll-spy ──────────────────────────────────────────────────────────────
+
+const tracked = new Set<ViewLike>();
+const seen = new WeakSet<Element>();
+let observer: IntersectionObserver | null = null;
+let fallbackTimer: ReturnType<typeof setTimeout> | undefined;
+
+const pathOf = (view: ViewLike): string =>
+  view.path ?? view.getAttribute("path") ?? "";
+
+const inDomOrder = (): ViewLike[] =>
+  Array.from(tracked).sort((a, b) =>
+    a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
+  );
+
+/**
+ * The section the reader is on: at the very bottom of the page, the last
+ * one (short final sections never reach the line); otherwise the one
+ * spanning the line 1/3 down the viewport; above all sections, the first.
+ */
+export function computeActive(views: HTMLElement[]): HTMLElement | null {
+  if (views.length === 0) return null;
+  const doc = document.documentElement;
+  if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) {
+    return views[views.length - 1];
+  }
+  const line = window.innerHeight / 3;
+  for (const view of views) {
+    const r = view.getBoundingClientRect();
+    if (r.top <= line && r.bottom > line) return view;
+  }
+  return views[0].getBoundingClientRect().top > line ? views[0] : null;
+}
+
+const recompute = (): void => {
+  if (locked) return;
+  const active = computeActive(inDomOrder()) as ViewLike | null;
+  if (active) Router.track(pathOf(active));
+};
+
+const onIntersect = (entries: IntersectionObserverEntry[]): void => {
+  let relevant = false;
+  for (const entry of entries) {
+    // IntersectionObserver reports every element once on observe(); that is
+    // page layout, not the reader scrolling — don't rewrite the landing URL.
+    if (!seen.has(entry.target)) {
+      seen.add(entry.target);
+      continue;
+    }
+    if (entry.time <= releasedAt) continue;
+    relevant = true;
+  }
+  if (relevant) recompute();
+};
+
+const onScrollEnd = (): void => {
+  if (locked) {
+    // End of our own scroll: keep the clicked route (no recompute)
+    unlock();
+    return;
+  }
+  recompute();
+};
+
+const onScroll = (): void => {
+  if (locked) {
+    armIdle();
+    return;
+  }
+  if (!HAS_SCROLLEND) {
+    clearTimeout(fallbackTimer);
+    fallbackTimer = setTimeout(onScrollEnd, 100);
+  }
+};
+
+let listening = false;
+function ensureListeners(): void {
+  if (listening) return;
+  listening = true;
+  const passive = { passive: true } as const;
+  window.addEventListener("scroll", onScroll, passive);
+  if (HAS_SCROLLEND) window.addEventListener("scrollend", onScrollEnd, passive);
+  window.addEventListener("wheel", onUserInput, passive);
+  window.addEventListener("touchstart", onUserInput, passive);
+  window.addEventListener("keydown", onUserInput, passive);
+}
+
+/** Start tracking a view for scroll-spy. */
+export function observeView(view: HTMLElement): void {
+  ensureListeners();
+  observer ??= new IntersectionObserver(onIntersect, {
+    rootMargin: "-33% 0px -66% 0px",
+    threshold: 0,
+  });
+  tracked.add(view);
+  observer.observe(view);
+}
+
+/** Stop tracking a view (on disconnect). */
+export function unobserveView(view: HTMLElement): void {
+  tracked.delete(view);
+  observer?.unobserve(view);
+  seen.delete(view);
 }

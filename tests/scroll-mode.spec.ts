@@ -213,3 +213,107 @@ test.describe("view", () => {
     expect(await page.evaluate(() => window.scrollY)).toBe(y);
   });
 });
+
+/**
+ * The deep-link jump runs on the first animation frame after load and holds
+ * the scroll-spy lock for ~150ms; a reader can't scroll before that.
+ */
+const afterInitialJump = (page: Page) => page.waitForTimeout(300);
+
+/** Wheel-scroll (reader input) until a section crosses the 1/3 line. */
+const wheelTo = async (page: Page, path: string) => {
+  await page.mouse.move(400, 300);
+  const dy = await view(page, path).evaluate(
+    (el) => el.getBoundingClientRect().top - window.innerHeight / 3 + 20
+  );
+  await page.mouse.wheel(0, dy);
+  await settle(page);
+};
+
+test.describe("scroll-spy", () => {
+  test("scrolling updates URL via replace", async ({ page }) => {
+    await page.goto(HASH);
+    const len = await page.evaluate(() => history.length);
+    await wheelTo(page, "/services");
+    await expect.poll(() => page.evaluate(() => location.hash)).toBe("#/services");
+    expect(await page.evaluate(() => history.length)).toBe(len);
+    await expect(link(page, "/services").locator("..")).toHaveAttribute("aria-current", /.+/);
+    expect(await lastEvent(page)).toMatchObject({ to: "/services", source: "scroll" });
+  });
+
+  test("scroll runs no guards", async ({ page }) => {
+    await page.goto(HASH);
+    const bf = await page.evaluate(() => window.__before);
+    for (const p of ["/about", "/services", "/pricing"]) await wheelTo(page, p);
+    await expect.poll(() => page.evaluate(() => location.hash)).not.toBe("");
+    expect(await page.evaluate(() => window.__before)).toBe(bf);
+  });
+
+  test("no flicker on long click", async ({ page }) => {
+    await page.goto(HASH);
+    await page.evaluate(() => (window.__events = []));
+    await link(page, "/contact").click();
+    await settle(page);
+    await page.waitForTimeout(300);
+    const events = await page.evaluate(() => window.__events);
+    expect(events).toEqual([{ from: "/", to: "/contact", source: "navigate" }]);
+  });
+
+  test("click short section keeps route", async ({ page }) => {
+    await page.goto(HASH);
+    await link(page, "/pricing").click();
+    await settle(page);
+    await page.waitForTimeout(1200);
+    expect(await page.evaluate(() => location.hash)).toBe("#/pricing");
+  });
+
+  test("bottom selects last section", async ({ page }) => {
+    await page.goto(`${HASH}#/home`);
+    await afterInitialJump(page);
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect.poll(() => page.evaluate(() => location.hash)).toBe("#/contact");
+  });
+
+  test("landing does not rewrite URL", async ({ page }) => {
+    await page.goto(HASH);
+    await page.waitForTimeout(500);
+    expect(await page.evaluate(() => location.hash)).toBe("");
+    expect(await page.evaluate(() => window.__events.map((e) => e.source))).toEqual(["init"]);
+  });
+
+  test("user interrupt releases lock", async ({ page }) => {
+    // Contrast with "no flicker on long click": the same click, but reader
+    // input mid-scroll hands control back, so scroll-spy reports again.
+    await page.goto(HASH);
+    await page.mouse.move(400, 300);
+    await page.evaluate(() => (window.__events = []));
+    await link(page, "/contact").click();
+    await page.waitForTimeout(50);
+    await page.mouse.wheel(0, -400);
+    await page.waitForTimeout(1500);
+    const sources = await page.evaluate(() => window.__events.map((e) => e.source));
+    expect(sources[0]).toBe("navigate");
+    expect(sources.slice(1)).toContain("scroll");
+  });
+
+  test("dynamic view is tracked", async ({ page }) => {
+    await page.goto(HASH);
+    await page.evaluate(() => {
+      const v = document.createElement("w-view");
+      v.setAttribute("path", "/extra");
+      v.style.minHeight = "120vh";
+      document.querySelector("main")!.append(v);
+    });
+    await afterInitialJump(page);
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect.poll(() => page.evaluate(() => location.hash)).toBe("#/extra");
+  });
+
+  test("path mode scroll-spy", async ({ page }) => {
+    await page.goto(PATH);
+    const len = await page.evaluate(() => history.length);
+    await wheelTo(page, "/about");
+    await expect.poll(() => page.evaluate(() => location.pathname)).toMatch(/\/about$/);
+    expect(await page.evaluate(() => history.length)).toBe(len);
+  });
+});

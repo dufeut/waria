@@ -1,6 +1,6 @@
 import { defineComponent } from "../factory";
 import { Router, ROUTE_CHANGE_EVENT, type RouteSource } from "../app";
-import { scrollToView } from "./view-scroll";
+import { scrollToView, observeView, unobserveView } from "./view-scroll";
 
 interface ViewElement extends HTMLElement {
   path: string;
@@ -142,7 +142,10 @@ defineComponent({
 
     // Initial visibility check (force update to ensure correct initial state)
     updateViewVisibility(el, true);
-    if (Router.settings.scroll) scheduleInitialScroll();
+    if (Router.settings.scroll) {
+      observeView(el);
+      scheduleInitialScroll();
+    }
 
     // Method to programmatically navigate to this view
     Object.assign(ctx.element, {
@@ -201,6 +204,7 @@ defineComponent({
     ctx.onCleanup(() => {
       observer.disconnect();
       VIEWS.delete(el);
+      unobserveView(el);
 
       // Remove global listeners if no more views
       if (VIEWS.size === 0) {
