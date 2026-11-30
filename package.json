@@ -1,6 +1,6 @@
 {
   "name": "@dufeut/waria",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "type": "module",
   "description": "Accessible Web Components Library - Framework-agnostic, performant, WCAG 2.1 AA compliant UI primitives",
   "author": "dufeut",
