@@ -27,7 +27,7 @@ export function scrollToView(
   const behavior: ScrollBehavior =
     opts.instant || prefersReducedMotion() ? "auto" : "smooth";
 
-  lock();
+  lock(view);
 
   if (!view) {
     window.scrollTo({ top: 0, behavior });
@@ -46,22 +46,55 @@ export function scrollToView(
 
 /** No scroll event for this long = the programmatic scroll is over. */
 const IDLE_MS = 150;
+/**
+ * Without scrollend, idle can also mean jank (scroll events stalled). Until
+ * this long after lock(), idle releases only once the target is reached.
+ */
+const MAX_LOCK_MS = 1000;
 // Feature-detected lazily (in ensureListeners) so importing the library
 // never touches `window` (SSR / prerender safe).
 let hasScrollEnd = false;
 
 let locked = false;
+let lockedAt = 0;
+let lockTarget: HTMLElement | null = null;
 let releasedAt = 0;
 let idleTimer: ReturnType<typeof setTimeout> | undefined;
 
-const armIdle = (): void => {
-  clearTimeout(idleTimer);
-  idleTimer = setTimeout(unlock, IDLE_MS);
+/**
+ * The programmatic scroll can't go further: the target sits at its
+ * scroll-margin-top (±2px), or the scroller hit the edge it was moving to.
+ */
+const reachedTarget = (): boolean => {
+  const s = lockTarget ? scrollerOf(lockTarget) : document.scrollingElement ?? document.documentElement;
+  if (!lockTarget) return s.scrollTop <= 2;
+  const root = document.scrollingElement ?? document.documentElement;
+  const top = s === root ? 0 : s.getBoundingClientRect().top;
+  const margin = parseFloat(getComputedStyle(lockTarget).scrollMarginTop) || 0;
+  const delta = lockTarget.getBoundingClientRect().top - top - margin;
+  if (Math.abs(delta) <= 2) return true;
+  if (delta > 0) return s.scrollTop + s.clientHeight >= s.scrollHeight - 2;
+  return s.scrollTop <= 2;
 };
 
-function lock(): void {
+const onIdle = (): void => {
+  if (!hasScrollEnd && performance.now() - lockedAt < MAX_LOCK_MS && !reachedTarget()) {
+    armIdle();
+    return;
+  }
+  unlock();
+};
+
+const armIdle = (): void => {
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(onIdle, IDLE_MS);
+};
+
+function lock(target: HTMLElement | null): void {
   ensureListeners();
   locked = true;
+  lockedAt = performance.now();
+  lockTarget = target;
   // Covers "already at target" (no scroll, so no scrollend) and browsers
   // without scrollend; each scroll event pushes the deadline back.
   armIdle();
@@ -70,6 +103,7 @@ function lock(): void {
 function unlock(): void {
   if (!locked) return;
   locked = false;
+  lockTarget = null;
   clearTimeout(idleTimer);
   // Intersection entries computed during the scroll may arrive after this;
   // they must not override the clicked route.
@@ -95,6 +129,7 @@ const onUserInput = (e: Event): void => {
     if ((e.target as Element | null)?.closest?.("w-nav")) return;
   }
   locked = false;
+  lockTarget = null;
   clearTimeout(idleTimer);
 };
 
@@ -189,20 +224,38 @@ const onScroll = (): void => {
   }
 };
 
+const passive = { passive: true } as const;
+// Capture on document: element scroll events don't bubble, so this catches
+// both the page scrolling and a scrolling container (app-shell layouts).
+const captured = { passive: true, capture: true } as const;
+
 let listening = false;
 function ensureListeners(): void {
   if (listening) return;
   listening = true;
   hasScrollEnd = "onscrollend" in window;
-  const passive = { passive: true } as const;
-  // Capture on document: element scroll events don't bubble, so this catches
-  // both the page scrolling and a scrolling container (app-shell layouts).
-  const captured = { passive: true, capture: true } as const;
   document.addEventListener("scroll", onScroll, captured);
   if (hasScrollEnd) document.addEventListener("scrollend", onScrollEnd, captured);
   window.addEventListener("wheel", onUserInput, passive);
   window.addEventListener("touchstart", onUserInput, passive);
   window.addEventListener("keydown", onUserInput, passive);
+}
+
+/** Last view gone: drop listeners, observer and any pending lock/timers. */
+function teardown(): void {
+  observer?.disconnect();
+  observer = null;
+  clearTimeout(idleTimer);
+  clearTimeout(fallbackTimer);
+  locked = false;
+  lockTarget = null;
+  if (!listening) return;
+  listening = false;
+  document.removeEventListener("scroll", onScroll, captured);
+  if (hasScrollEnd) document.removeEventListener("scrollend", onScrollEnd, captured);
+  window.removeEventListener("wheel", onUserInput);
+  window.removeEventListener("touchstart", onUserInput);
+  window.removeEventListener("keydown", onUserInput);
 }
 
 /** Start tracking a view for scroll-spy. */
@@ -221,4 +274,5 @@ export function unobserveView(view: HTMLElement): void {
   tracked.delete(view);
   observer?.unobserve(view);
   seen.delete(view);
+  if (tracked.size === 0) teardown();
 }

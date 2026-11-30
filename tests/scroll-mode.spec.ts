@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 
 const HASH = "/tests/fixtures/scroll.html";
 const PATH = "/tests/fixtures/scroll-path.html";
@@ -382,5 +383,139 @@ test.describe("review fixes", () => {
     await expect.poll(() => page.evaluate(() => location.hash)).toBe("#/services");
     await page.evaluate(() => document.querySelector("main")!.scrollTo(0, 0));
     await expect.poll(() => page.evaluate(() => location.hash)).toBe("#/home");
+  });
+});
+
+test.describe("follow-ups", () => {
+  test("late-rendered view gets the deep-link jump", async ({ page }) => {
+    await page.goto(`${HASH}?late#/services`);
+    await expect(view(page, "/services")).toBeAttached();
+    await expectAtTop(page, "/services");
+    expect(await view(page, "/services").evaluate((el) => document.activeElement === el)).toBe(false);
+  });
+
+  test("unlabelled view is named by its first heading", async ({ page }) => {
+    await page.goto(HASH);
+    const id = await page.evaluate(() => {
+      const v = document.createElement("w-view");
+      v.setAttribute("path", "/nolabel");
+      v.innerHTML = "<p>intro</p><h2>No label</h2>";
+      document.querySelector("main")!.append(v);
+      return new Promise<string | null>((r) =>
+        requestAnimationFrame(() => r(v.getAttribute("aria-labelledby")))
+      );
+    });
+    expect(id).toBeTruthy();
+    expect(await page.locator(`w-view[path="/nolabel"] h2`).getAttribute("id")).toBe(id);
+    await expect(view(page, "/nolabel")).toHaveAttribute("role", "region");
+  });
+
+  test("lock holds through a scroll-event stall without scrollend", async ({ page }) => {
+    await page.addInitScript(() => {
+      for (const o of [window, Window.prototype, Document.prototype, Element.prototype, HTMLElement.prototype]) {
+        delete (o as any).onscrollend;
+      }
+      // Jank: swallow scroll events (before the library sees them) while stalled
+      (window as any).__stall = false;
+      document.addEventListener(
+        "scroll",
+        (e) => { if ((window as any).__stall) e.stopImmediatePropagation(); },
+        { capture: true }
+      );
+    });
+    await page.goto(HASH);
+    expect(await page.evaluate(() => "onscrollend" in window)).toBe(false);
+    await page.evaluate(() => (window.__events = []));
+    await link(page, "/contact").click();
+    await page.waitForTimeout(60);
+    await page.evaluate(() => {
+      (window as any).__stall = true;
+      setTimeout(() => ((window as any).__stall = false), 300);
+    });
+    await settle(page);
+    await page.waitForTimeout(400);
+    expect(await page.evaluate(() => window.__events)).toEqual([
+      { from: "/", to: "/contact", source: "navigate" },
+    ]);
+  });
+
+  test("listeners are torn down with the last view and resume when re-added", async ({ page }) => {
+    await page.addInitScript(() => {
+      const live = new Map<string, number>();
+      const key = (t: EventTarget, type: string, o?: boolean | AddEventListenerOptions) =>
+        `${t === window ? "window" : t === document ? "document" : "other"}|${type}|${
+          typeof o === "boolean" ? o : !!o?.capture
+        }`;
+      const add = EventTarget.prototype.addEventListener;
+      const remove = EventTarget.prototype.removeEventListener;
+      EventTarget.prototype.addEventListener = function (type: string, l: any, o?: any) {
+        const k = key(this, type, o);
+        live.set(k, (live.get(k) ?? 0) + 1);
+        return add.call(this, type, l, o);
+      };
+      EventTarget.prototype.removeEventListener = function (type: string, l: any, o?: any) {
+        const k = key(this, type, o);
+        live.set(k, (live.get(k) ?? 0) - 1);
+        return remove.call(this, type, l, o);
+      };
+      (window as any).__live = (k: string) => live.get(k) ?? 0;
+    });
+    await page.goto(HASH);
+    const counts = () =>
+      page.evaluate(() =>
+        ["document|scroll|true", "document|scrollend|true", "window|wheel|false", "window|touchstart|false"].map(
+          (k) => (window as any).__live(k)
+        )
+      );
+    expect((await counts()).every((n) => n > 0)).toBe(true);
+
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.evaluate(() => {
+      const main = document.querySelector("main")!;
+      (window as any).__views = Array.from(main.children);
+      main.replaceChildren();
+    });
+    expect(await counts()).toEqual([0, 0, 0, 0]);
+
+    await page.evaluate(() => {
+      window.__events = [];
+      window.scrollTo(0, 500);
+    });
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => window.__events)).toEqual([]);
+
+    await page.evaluate(() => {
+      window.scrollTo(0, 0);
+      document.querySelector("main")!.append(...(window as any).__views);
+    });
+    await afterInitialJump(page);
+    await wheelTo(page, "/services");
+    await expect.poll(() => page.evaluate(() => location.hash)).toBe("#/services");
+    expect(errors).toEqual([]);
+  });
+
+  test("focus CSS is scoped to scroll mode", async ({ page }) => {
+    await page.goto(SHOW_HIDE);
+    await expect(page.locator("html")).not.toHaveAttribute("data-w-scroll");
+    await page.goto(HASH);
+    await expect(page.locator("html")).toHaveAttribute("data-w-scroll", "");
+  });
+
+  test("path-mode track keeps the #fragment", async ({ page }) => {
+    await page.goto(`${PATH}#frag`);
+    await page.evaluate(() => window.Router.track("/about"));
+    expect(await page.evaluate(() => location.pathname)).toMatch(/\/about$/);
+    expect(await page.evaluate(() => location.hash)).toBe("#frag");
+  });
+
+  test("scroll page has no axe violations after a click", async ({ page }) => {
+    await page.goto(HASH);
+    await link(page, "/services").click();
+    await settle(page);
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
   });
 });

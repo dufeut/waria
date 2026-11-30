@@ -49,6 +49,11 @@ page and navigation scrolls to them (see [Routing](./routing.mdx#scroll-mode-sin
 `active` and `view-change` mark the section the reader is on. Set
 `scroll-margin-top` on `w-view` if you have a sticky header.
 
+Clicking a link moves focus into its section, so each view needs an accessible
+name. Give it a `label`; without one, the view is named by its first heading
+(`role="region"` plus `aria-labelledby`, with a generated `id` if the heading
+has none).
+
 ## Examples
 
 ### With Navigation

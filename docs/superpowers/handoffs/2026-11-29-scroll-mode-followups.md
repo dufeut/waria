@@ -7,6 +7,14 @@ review's three important findings were fixed (SSR-safe import, async init
 redirect, scroll-container layouts). The items below are the deferred minors,
 ordered by user impact.
 
+**Status (2026-11-29):** items 1–7 are done on `fix/scroll-mode-followups`,
+with tests under `follow-ups` in `tests/scroll-mode.spec.ts`. Deviations: #2
+also sets `role="region"`, because ARIA prohibits naming a generic element. #5
+uses `data-w-scroll`, not `data-scroll`, to avoid clashing with scroll
+libraries that own `data-scroll`. #6 keeps the fragment only for `track`
+(replace); a push goes to a new page, so it drops the fragment. #7's axe check
+is scoped to WCAG 2.1 AA tags. The product decision below is still open.
+
 **Where things live**
 - `src/components/view-scroll.ts`: scroll-to, focus, lock, scroll-spy
   (`IntersectionObserver`, `computeActive`, `scrollerOf`).

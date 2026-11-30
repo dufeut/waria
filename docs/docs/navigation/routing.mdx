@@ -78,11 +78,15 @@ All `w-view`s stay visible, stacked down the page. Use the same `w-nav` +
   the line one-third down the screen (the last section at the very bottom).
   It replaces the current history entry, so the back button isn't flooded,
   and runs no `before`/`after` guards.
-- **Deep links** (`/#/contact`) jump straight to the section on load.
+- **Deep links** (`/#/contact`) jump straight to the section on load, even
+  when that section renders late (framework mount, lazy content).
   Landing on `/` never rewrites the URL.
 - **Clicking the current link** scrolls back to the top of its section.
 - Respects `prefers-reduced-motion` (no smooth scroll).
 - `w-nav` marks the current link with `aria-current="location"`.
+- Sections receive focus, so give each `w-view` a `label` (or a heading, which
+  names it as a fallback).
+- `<html>` gets a `data-w-scroll` attribute you can use to scope styles.
 
 For a sticky header, offset sections with CSS:
 

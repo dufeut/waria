@@ -37,22 +37,47 @@ export const matchView = (path: string): ViewElement | null => {
 
 // Scroll mode: scroll to the route's section ("/" with no view = page top;
 // any other unknown route = no scroll).
-const scrollToRoute = (path: string, instant: boolean): void => {
+// Returns whether it landed (scrolled to a section or the page top).
+const scrollToRoute = (path: string, instant: boolean): boolean => {
   const match = matchView(path);
   if (match) {
+    if (!instant) nameFromHeading(match);
     scrollToView(match, { instant, focus: !instant });
-  } else if (normalizePath(path) === "") {
-    scrollToView(null, { instant, focus: false });
+    return true;
   }
+  if (normalizePath(path) === "") {
+    scrollToView(null, { instant, focus: false });
+    return true;
+  }
+  return false;
+};
+
+// Scroll mode: an unlabelled view receives focus, so give it a name from its
+// first heading (WCAG 4.1.2). An explicit `label` always wins.
+let headingIds = 0;
+const nameFromHeading = (view: ViewElement): void => {
+  if (!Router.settings.scroll || view.label) return;
+  const heading = view.querySelector<HTMLElement>("h1, h2, h3, h4, h5, h6");
+  if (!heading) return;
+  if (!heading.id) heading.id = `w-view-heading-${++headingIds}`;
+  view.setAttribute("role", "region");
+  view.setAttribute("aria-labelledby", heading.id);
 };
 
 // First load in scroll mode: once all views are registered, jump (no
 // animation, no focus steal) to the URL's section.
 let initialScrollScheduled = false;
+// Until the first jump lands, a view rendered later (framework mount, lazy
+// content) that matches the URL still gets it.
+let initialLanded = false;
+const landInitial = (path: string): void => {
+  if (initialLanded) return;
+  if (scrollToRoute(path, true)) initialLanded = true;
+};
 const scheduleInitialScroll = (): void => {
   if (initialScrollScheduled) return;
   initialScrollScheduled = true;
-  requestAnimationFrame(() => scrollToRoute(Router.getPath(), true));
+  requestAnimationFrame(() => landInitial(Router.getPath()));
 };
 
 // Global route change handler - updates all views
@@ -69,8 +94,14 @@ const handleGlobalRouteChange = (e: Event): void => {
     // The init route can resolve after views registered (async guard
     // redirect on landing): always jump to it, not only the first time.
     scheduleInitialScroll();
-    requestAnimationFrame(() => scrollToRoute(to, true));
-  } else scrollToRoute(to, false);
+    requestAnimationFrame(() => {
+      if (scrollToRoute(to, true)) initialLanded = true;
+    });
+  } else {
+    // The reader navigated: a late view must not yank them back.
+    initialLanded = true;
+    scrollToRoute(to, false);
+  }
 };
 
 // Update a single view's visibility based on current route
@@ -117,7 +148,7 @@ defineComponent({
 
   styles: `
     w-view { display: block; }
-    w-view:focus:not(:focus-visible) { outline: none; }
+    [data-w-scroll] w-view:focus:not(:focus-visible) { outline: none; }
   `,
 
   props: [
@@ -149,6 +180,13 @@ defineComponent({
     if (Router.settings.scroll) {
       observeView(el);
       scheduleInitialScroll();
+      // Rendered after the first jump ran and missed: this may be its target
+      requestAnimationFrame(() => {
+        nameFromHeading(el);
+        if (initialScrollScheduled && !initialLanded && matchView(Router.getPath()) === el) {
+          landInitial(Router.getPath());
+        }
+      });
     }
 
     // Method to programmatically navigate to this view
@@ -194,9 +232,11 @@ defineComponent({
           if (el.label) {
             el.setAttribute("role", "region");
             el.setAttribute("aria-label", el.label);
+            el.removeAttribute("aria-labelledby");
           } else {
             el.removeAttribute("role");
             el.removeAttribute("aria-label");
+            nameFromHeading(el);
           }
         }
       }

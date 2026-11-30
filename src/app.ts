@@ -72,6 +72,8 @@ export class Router {
     if (this.settings.scroll && "scrollRestoration" in history) {
       history.scrollRestoration = "manual";
     }
+    // Scopes scroll-mode-only CSS so non-scroll apps get zero change
+    document.documentElement.toggleAttribute("data-w-scroll", this.settings.scroll);
     this.initListeners();
   }
 
@@ -167,7 +169,8 @@ export class Router {
       const query = this.extractQueryString(fullRoute);
       const newPath = base + path + query;
       if (replace) {
-        window.history.replaceState(window.history.state, "", newPath);
+        // Scroll-spy stays on the same page: keep a real #fragment
+        window.history.replaceState(window.history.state, "", newPath + window.location.hash);
       } else {
         window.history.pushState({}, "", newPath);
       }

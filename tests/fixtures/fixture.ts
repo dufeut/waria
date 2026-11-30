@@ -21,6 +21,14 @@ export function start(opts: { hash: boolean; scroll: boolean; base?: string }): 
   window.addEventListener("w-route-change", (e) => {
     window.__events.push({ ...(e as CustomEvent<Detail>).detail });
   });
+  // ?late: the /services view renders 200ms after load (framework mount)
+  if (new URLSearchParams(location.search).has("late")) {
+    const late = document.querySelector('w-view[path="/services"]')!;
+    const parent = late.parentElement!;
+    const next = late.nextElementSibling;
+    late.remove();
+    setTimeout(() => parent.insertBefore(late, next), 200);
+  }
   App.start({
     ...opts,
     before: (_from, to, { next, cancel, redirect }) => {
