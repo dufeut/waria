@@ -98,7 +98,11 @@ defineComponent({
       items.forEach((item) => {
         const itemValue = getItemValue(item);
         if (currentValue && itemValue === currentValue) {
-          item.setAttribute("aria-current", "page");
+          // WAI-ARIA: "location" = current spot within one page (scroll mode)
+          item.setAttribute(
+            "aria-current",
+            Router.settings.scroll ? "location" : "page"
+          );
         } else {
           item.removeAttribute("aria-current");
         }

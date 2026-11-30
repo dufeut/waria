@@ -317,3 +317,15 @@ test.describe("scroll-spy", () => {
     expect(await page.evaluate(() => history.length)).toBe(len);
   });
 });
+
+test.describe("nav", () => {
+  test("nav uses aria-current=location in scroll mode", async ({ page }) => {
+    await page.goto(HASH);
+    await link(page, "/about").click();
+    await expect(link(page, "/about").locator("..")).toHaveAttribute("aria-current", "location");
+
+    await page.goto(`${SHOW_HIDE}#/home`);
+    await link(page, "/about").click();
+    await expect(link(page, "/about").locator("..")).toHaveAttribute("aria-current", "page");
+  });
+});
