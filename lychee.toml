@@ -1,0 +1,15 @@
+# Link checker config: https://lychee.cli.rs
+# Internal doc links are already enforced by Docusaurus (onBrokenLinks: "throw");
+# lychee additionally checks external URLs and the built HTML's assets.
+
+max_concurrency = 16
+max_retries = 3
+timeout = 20
+accept = ["200..=299", "429"]
+
+exclude = [
+  # npm blocks automated clients with 403
+  '^https://(www\.)?npmjs\.com/',
+  # Template examples in the docs, not real links
+  '^https?://(localhost|127\.0\.0\.1|example\.com)',
+]

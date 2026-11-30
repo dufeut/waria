@@ -25,6 +25,13 @@ const config: Config = {
   projectName: "waria",
 
   onBrokenLinks: "throw",
+  onBrokenAnchors: "throw",
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: "throw",
+      onBrokenMarkdownImages: "throw",
+    },
+  },
 
   // Even if you don't use internationalization, you can use this field to set
   // useful metadata like html lang. For example, if your site is Chinese, you
@@ -72,7 +79,9 @@ const config: Config = {
       title: "Waria",
       logo: {
         alt: "Waria Logo",
-        src: "img/logo.png",
+        src: "img/logo-64.png",
+        width: 32,
+        height: 32,
       },
       items: [
         {

@@ -2,7 +2,7 @@
 
 <div align="center">
 
-  <img height="140px" src="https://raw.githubusercontent.com/dufeut/waria/main/docs/static/img/logo.png" alt="logo"/>
+  <img height="140px" src="https://raw.githubusercontent.com/dufeutech/waria/main/docs/static/img/logo.webp" alt="logo"/>
 
 **Framework-agnostic UI primitives via native Web Components (ESM).**
 
@@ -18,7 +18,7 @@
 
 ## Features
 
-- **30+ Accessible Components** - WCAG 2.1 Level AA compliant UI primitives
+- **33 Accessible Components** - WCAG 2.1 Level AA compliant UI primitives
 - **Zero Dependencies** - Pure vanilla JavaScript
 - **Unstyled & Composable** - Bring your own styles, complete design freedom
 - **Framework Agnostic** - Works with Vue, Svelte, React, Preact, Alpine.js, or vanilla JS
@@ -123,15 +123,15 @@ dialog.addEventListener("open", (e) => console.log("opened"));
 
 ## Components
 
-| Category | Components                                                                 |
-| -------- | -------------------------------------------------------------------------- |
-| Core     | Accordion, Collapsible, Tabs, Tree                                         |
-| Form     | Choice (Radio/Checkbox), Label, Range, Select, Spinbutton, Switch, Toggles |
-| Overlay  | Context Menu, Dialog, Hover Card, Menu, Popover, Toast, Tooltip            |
-| Layout   | Aspect Ratio, Avatar, Carousel, Link, Scrollbar, Separator                 |
-| Data     | Feed, Grid, Treegrid                                                       |
-| Feedback | Progressbar                                                                |
-| Utility  | Breadcrumb, Navigation, Toolbar, View                                      |
+| Category   | Components                                                                 |
+| ---------- | -------------------------------------------------------------------------- |
+| Core       | Accordion, Collapsible, Tabs, Tree                                         |
+| Form       | Choice (Radio/Checkbox), Label, Range, Select, Spinbutton, Switch, Toggles |
+| Overlay    | Context Menu, Dialog, Hover Card, Menu, Popover, Toast, Tooltip            |
+| Layout     | Aspect Ratio, Avatar, Carousel, Link, Scrollbar, Separator, Split          |
+| Data       | Feed, Grid, Treegrid                                                       |
+| Feedback   | Progressbar                                                                |
+| Navigation | Breadcrumb, Nav, Routing, Toolbar, View                                    |
 
 ## License
 
