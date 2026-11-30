@@ -46,7 +46,7 @@ ROOT_N="$(native "$ROOT")"
 cd "$SITE"
 # Raw GitHub URLs on main (e.g. README logo) resolve to the working tree instead.
 if lychee --no-progress --config "$ROOT_N/lychee.toml" --root-dir "$SITE_N" \
-  --remap "https://raw\.githubusercontent\.com/dufeutech/waria/main/(.*) file:///${ROOT_N#/}/\$1" \
+  --remap "https://raw\.githubusercontent\.com/dufeut/waria/main/(.*) file:///${ROOT_N#/}/\$1" \
   'waria/**/*.html' "$ROOT/README.md"; then
   echo -e "${GREEN}All checks passed.${NC}"
 else

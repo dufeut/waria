@@ -58,7 +58,7 @@ jobs:
             --no-progress
             --config lychee.toml
             --root-dir ${{ github.workspace }}/_site
-            --remap 'https://raw\.githubusercontent\.com/dufeutech/waria/main/(.*) file://${{ github.workspace }}/$1'
+            --remap 'https://raw\.githubusercontent\.com/dufeut/waria/main/(.*) file://${{ github.workspace }}/$1'
             '_site/waria/**/*.html'
             README.md
           fail: true

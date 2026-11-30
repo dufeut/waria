@@ -3,14 +3,14 @@
   "version": "0.1.5",
   "type": "module",
   "description": "Accessible Web Components Library - Framework-agnostic, performant, WCAG 2.1 AA compliant UI primitives",
-  "author": "dufeutech",
+  "author": "dufeut",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dufeutech/waria.git"
+    "url": "git+https://github.com/dufeut/waria.git"
   },
-  "homepage": "https://github.com/dufeutech/waria#readme",
+  "homepage": "https://github.com/dufeut/waria#readme",
   "bugs": {
-    "url": "https://github.com/dufeutech/waria/issues"
+    "url": "https://github.com/dufeut/waria/issues"
   },
   "main": "./dist/index.js",
   "module": "./dist/index.js",

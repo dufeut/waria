@@ -2,7 +2,7 @@
 
 <div align="center">
 
-  <img height="140px" src="https://raw.githubusercontent.com/dufeutech/waria/main/docs/static/img/logo.webp" alt="logo"/>
+  <img height="140px" src="https://raw.githubusercontent.com/dufeut/waria/main/docs/static/img/logo.webp" alt="logo"/>
 
 **Framework-agnostic UI primitives via native Web Components (ESM).**
 
@@ -11,8 +11,8 @@
 [![License](https://img.shields.io/badge/License-BSD--3--Clause-blue.svg)](LICENSE)
 [![npm](https://img.shields.io/npm/v/@dufeut/waria)](https://www.npmjs.com/package/@dufeut/waria)
 
-[Documentation](https://dufeutech.github.io/waria/) |
-[GitHub](https://github.com/dufeutech/waria)
+[Documentation](https://dufeut.github.io/waria/) |
+[GitHub](https://github.com/dufeut/waria)
 
 </div>
 
