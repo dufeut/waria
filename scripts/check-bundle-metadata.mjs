@@ -1,14 +1,13 @@
 // Fails if any description text from custom-elements.json appears in the
 // shipped bundles. The strip-api-metadata Vite plugin removes it at build time.
+// Run by `pnpm build` after scripts/manifest.mjs, so the manifest is current.
 import { readFileSync } from "node:fs";
 
 const BUNDLES = ["dist/index.js", "dist/waria.iife.js"];
 
-// Descriptions that legitimately match unrelated runtime text. Each entry
-// is named in the report. Keep this empty unless a real collision appears.
-const ALLOW = new Set([
-  "Size variant", // w-avatar's styles contain the CSS comment "/* Size variants */"
-]);
+// Descriptions that legitimately equal a runtime string. Each entry is named
+// in the report. Keep this empty unless a real collision appears.
+const ALLOW = new Set([]);
 
 const manifest = JSON.parse(readFileSync("custom-elements.json", "utf8"));
 const descriptions = new Set();
@@ -24,13 +23,24 @@ for (const mod of manifest.modules ?? []) {
   }
 }
 
+// A leaked description survives as a whole string literal. The minifier picks
+// whichever quote needs the fewest escapes (a description containing `"` comes
+// out in single quotes), so look for the literal in each quote style.
+function literals(text) {
+  const body = text.replace(/\\/g, "\\\\").replace(/\n/g, "\\n");
+  return [
+    `"${body.replace(/"/g, '\\"')}"`,
+    `'${body.replace(/'/g, "\\'")}'`,
+    `\`${body.replace(/`/g, "\\`").replace(/\$\{/g, "\\${")}\``,
+  ];
+}
+
 const leaks = [];
 const allowed = [];
 for (const file of BUNDLES) {
   const code = readFileSync(file, "utf8");
   for (const text of descriptions) {
-    // JSON-escaped string body, as a minifier would emit it inside quotes
-    if (!code.includes(JSON.stringify(text).slice(1, -1))) continue;
+    if (!literals(text).some((lit) => code.includes(lit))) continue;
     (ALLOW.has(text) ? allowed : leaks).push(`${file}: ${JSON.stringify(text)}`);
   }
 }

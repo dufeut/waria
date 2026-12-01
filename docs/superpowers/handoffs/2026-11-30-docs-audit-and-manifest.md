@@ -88,6 +88,8 @@ Plan: `docs/superpowers/plans/2026-11-30-custom-elements-manifest.md`.
   description strings ship but nothing reads them.
 - **Release note.** `ctx.emit<T>(…)`'s type argument is now the event name
   rather than the detail type. Untyped `ctx.emit("x", d)` still works.
+  Done: it's under `Unreleased` in `CHANGELOG.md`, which the release
+  workflow now puts above the generated notes.
 - **Typings limits** (documented on the concepts page):
   - Solid 2.x isn't supported by the converter.
   - Including both the `jsx` and `vue` entries may conflict.

@@ -4,9 +4,13 @@ import { existsSync, readFileSync } from "node:fs";
 // Every other e2e test runs from source through the dev server; this is the
 // only check that the built bundle, with API metadata stripped, still works.
 const BUNDLE = "dist/waria.iife.js";
+const BUILT = existsSync(BUNDLE);
+
+// A skip reason isn't printed by the list reporter, so say it on stderr.
+if (!BUILT) console.warn(`dist-bundle.spec.ts: ${BUNDLE} not found, run \`pnpm build\` to test the bundle`);
 
 test("built IIFE bundle registers every component and keeps runtime defaults", async ({ page }) => {
-  test.skip(!existsSync(BUNDLE), `${BUNDLE} not built`);
+  test.skip(!BUILT, `${BUNDLE} not built; run \`pnpm build\` first`);
 
   const manifest = JSON.parse(readFileSync("custom-elements.json", "utf8"));
   const tags: string[] = manifest.modules.flatMap((m: { declarations?: { tagName?: string }[] }) =>
