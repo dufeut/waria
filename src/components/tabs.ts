@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { common, defineComponent, emits, prop } from "../factory";
 import { ensureId } from "../aria";
 import { createRovingTabindex } from "../infra/focus";
 import { SLOT, ARIA, getSlotName } from "../constants";
@@ -11,6 +11,7 @@ interface TabsElement extends HTMLElement {
 
 defineComponent({
   tag: "w-tabs",
+  description: "A tab list where each tab shows its own panel",
 
   styles: `
     w-tabs { display: block; }
@@ -21,9 +22,23 @@ defineComponent({
   `,
 
   props: [
-    { name: "value", type: String, default: "" },
-    { name: "orientation", type: String, default: "horizontal" },
-    { name: "activation", type: String, default: "automatic" },
+    common.value("Name of the selected tab"),
+    common.orientation("horizontal", "Tab list orientation"),
+    prop.oneOf(
+      "activation",
+      ["automatic", "manual"],
+      "automatic",
+      "Whether tabs activate on focus or on Enter and Space",
+    ),
+  ],
+
+  emits: emits.change({ value: "string" }, "Fired when the selected tab changes"),
+
+  slots: [
+    "list",
+    ["tab", "Tab button inside the list (requires a name attribute)"],
+    "panels",
+    ["panel", "Tab panel inside the panels container (requires a name matching its tab)"],
   ],
 
   children: {

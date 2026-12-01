@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { common, defineComponent, event, prop } from "../factory";
 import { ensureId } from "../aria";
 import { SLOT, ARIA, KEY, getSlotName } from "../constants";
 
@@ -6,16 +6,27 @@ const TOGGLE_ATTR: string = "toggle";
 
 defineComponent({
   tag: "w-tree",
+  description: "A hierarchical list of items that expand and collapse",
 
   styles: `
     w-tree { display: block; }
   `,
 
   props: [
-    { name: "value", type: String, default: "" },
-    { name: "expanded", type: String, default: "" }, // Comma-separated expanded item names
-    { name: "multiselect", type: Boolean, default: false },
+    common.value("Selected item names, comma-separated when multiselect"),
+    prop.string("expanded", "Expanded item names, comma-separated"),
+    prop.boolean("multiselect", "Allows more than one item to be selected"),
   ],
+
+  emits: {
+    select: event("Fired when the selection changes", { value: "string" }),
+    toggle: event("Fired when an item is expanded or collapsed", {
+      item: "string",
+      expanded: "boolean",
+    }),
+  },
+
+  slots: [["item", "Tree item (requires a name attribute); nest items to add children"]],
 
   children: {
     items: { selector: SLOT.item, multiple: true, observe: true },

@@ -1,18 +1,30 @@
-import { defineComponent } from "../factory";
+import { common, defineComponent, emits, prop } from "../factory";
 import { ensureId } from "../aria";
 import { SLOT, ARIA, getSlotName } from "../constants";
 
 defineComponent({
   tag: "w-accordion",
+  description: "Expandable sections with headings that show and hide their panels",
 
   styles: `
     w-accordion { display: block; }
   `,
 
   props: [
-    { name: "value", type: String, default: "" }, // Comma-separated for multiple
-    { name: "multiple", type: Boolean, default: false },
-    { name: "collapsible", type: Boolean, default: true },
+    common.value("Expanded item names, comma-separated when multiple"),
+    prop.boolean("multiple", "Allows more than one item to be expanded at once"),
+    prop.boolean("collapsible", "Allows every item to be collapsed", true),
+  ],
+
+  emits: emits.change(
+    { value: "string", expanded: "string[]", toggled: "string", isExpanded: "boolean" },
+    "Fired when an item is expanded or collapsed",
+  ),
+
+  slots: [
+    ["item", "Wrapper for each section (requires a name attribute)"],
+    ["trigger", "Header button that toggles its section"],
+    ["body", "Content shown when its section is expanded"],
   ],
 
   children: {

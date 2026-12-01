@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { common, defineComponent, event } from "../factory";
 import { ensureId } from "../aria";
 import { onAttributeChange } from "../core/observe";
 import { SLOT, ARIA, KEY } from "../constants";
@@ -12,14 +12,24 @@ interface CollapsibleElement extends HTMLElement {
 
 defineComponent({
   tag: "w-collapsible",
+  description: "A single section whose content a trigger shows and hides",
 
   styles: `
     w-collapsible { display: block; }
   `,
 
   props: [
-    { name: "open", type: Boolean, default: false },
-    { name: "disabled", type: Boolean, default: false },
+    common.open("Whether the content is visible"),
+    common.disabled("Prevents the trigger from toggling the content"),
+  ],
+
+  emits: {
+    toggle: event("Fired when the content is shown or hidden", { open: "boolean" }),
+  },
+
+  slots: [
+    ["trigger", "Element that toggles the content"],
+    ["body", "Content that is shown and hidden"],
   ],
 
   children: {

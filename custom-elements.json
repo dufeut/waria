@@ -10,6 +10,7 @@
           "customElement": true,
           "name": "WAccordion",
           "tagName": "w-accordion",
+          "description": "Expandable sections with headings that show and hide their panels",
           "attributes": [
             {
               "name": "value",
@@ -17,7 +18,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Expanded item names, comma-separated when multiple"
             },
             {
               "name": "multiple",
@@ -25,7 +27,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Allows more than one item to be expanded at once"
             },
             {
               "name": "collapsible",
@@ -33,7 +36,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Allows every item to be collapsed"
             }
           ],
           "members": [
@@ -44,7 +48,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Expanded item names, comma-separated when multiple"
             },
             {
               "kind": "field",
@@ -53,7 +58,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Allows more than one item to be expanded at once"
             },
             {
               "kind": "field",
@@ -62,7 +68,31 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Allows every item to be collapsed"
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "description": "Fired when an item is expanded or collapsed",
+              "type": {
+                "text": "CustomEvent<{ value: string; expanded: string[]; toggled: string; isExpanded: boolean }>"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "item",
+              "description": "Wrapper for each section (requires a name attribute)"
+            },
+            {
+              "name": "trigger",
+              "description": "Header button that toggles its section"
+            },
+            {
+              "name": "body",
+              "description": "Content shown when its section is expanded"
             }
           ]
         },
@@ -444,6 +474,7 @@
           "customElement": true,
           "name": "WCollapsible",
           "tagName": "w-collapsible",
+          "description": "A single section whose content a trigger shows and hides",
           "attributes": [
             {
               "name": "open",
@@ -451,7 +482,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Whether the content is visible"
             },
             {
               "name": "disabled",
@@ -459,7 +491,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Prevents the trigger from toggling the content"
             }
           ],
           "members": [
@@ -470,7 +503,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Whether the content is visible"
             },
             {
               "kind": "field",
@@ -479,7 +513,27 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Prevents the trigger from toggling the content"
+            }
+          ],
+          "events": [
+            {
+              "name": "toggle",
+              "description": "Fired when the content is shown or hidden",
+              "type": {
+                "text": "CustomEvent<{ open: boolean }>"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "trigger",
+              "description": "Element that toggles the content"
+            },
+            {
+              "name": "body",
+              "description": "Content that is shown and hidden"
             }
           ]
         },
@@ -2650,6 +2704,7 @@
           "customElement": true,
           "name": "WTabs",
           "tagName": "w-tabs",
+          "description": "A tab list where each tab shows its own panel",
           "attributes": [
             {
               "name": "value",
@@ -2657,23 +2712,26 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Name of the selected tab"
             },
             {
               "name": "orientation",
               "fieldName": "orientation",
               "type": {
-                "text": "string"
+                "text": "\"horizontal\" | \"vertical\""
               },
-              "default": "\"horizontal\""
+              "default": "\"horizontal\"",
+              "description": "Tab list orientation"
             },
             {
               "name": "activation",
               "fieldName": "activation",
               "type": {
-                "text": "string"
+                "text": "\"automatic\" | \"manual\""
               },
-              "default": "\"automatic\""
+              "default": "\"automatic\"",
+              "description": "Whether tabs activate on focus or on Enter and Space"
             }
           ],
           "members": [
@@ -2684,25 +2742,55 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Name of the selected tab"
             },
             {
               "kind": "field",
               "name": "orientation",
               "attribute": "orientation",
               "type": {
-                "text": "string"
+                "text": "\"horizontal\" | \"vertical\""
               },
-              "default": "\"horizontal\""
+              "default": "\"horizontal\"",
+              "description": "Tab list orientation"
             },
             {
               "kind": "field",
               "name": "activation",
               "attribute": "activation",
               "type": {
-                "text": "string"
+                "text": "\"automatic\" | \"manual\""
               },
-              "default": "\"automatic\""
+              "default": "\"automatic\"",
+              "description": "Whether tabs activate on focus or on Enter and Space"
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "description": "Fired when the selected tab changes",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "list",
+              "description": "Container for the tabs"
+            },
+            {
+              "name": "tab",
+              "description": "Tab button inside the list (requires a name attribute)"
+            },
+            {
+              "name": "panels",
+              "description": "Container for the tab panels"
+            },
+            {
+              "name": "panel",
+              "description": "Tab panel inside the panels container (requires a name matching its tab)"
             }
           ]
         },
@@ -3040,6 +3128,7 @@
           "customElement": true,
           "name": "WTree",
           "tagName": "w-tree",
+          "description": "A hierarchical list of items that expand and collapse",
           "attributes": [
             {
               "name": "value",
@@ -3047,7 +3136,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Selected item names, comma-separated when multiselect"
             },
             {
               "name": "expanded",
@@ -3055,7 +3145,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Expanded item names, comma-separated"
             },
             {
               "name": "multiselect",
@@ -3063,7 +3154,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Allows more than one item to be selected"
             }
           ],
           "members": [
@@ -3074,7 +3166,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Selected item names, comma-separated when multiselect"
             },
             {
               "kind": "field",
@@ -3083,7 +3176,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Expanded item names, comma-separated"
             },
             {
               "kind": "field",
@@ -3092,7 +3186,30 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Allows more than one item to be selected"
+            }
+          ],
+          "events": [
+            {
+              "name": "select",
+              "description": "Fired when the selection changes",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              }
+            },
+            {
+              "name": "toggle",
+              "description": "Fired when an item is expanded or collapsed",
+              "type": {
+                "text": "CustomEvent<{ item: string; expanded: boolean }>"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "item",
+              "description": "Tree item (requires a name attribute); nest items to add children"
             }
           ]
         },
