@@ -27,6 +27,10 @@ const pendingStyles: string[] = [];
 // The single CSSStyleSheet adopted by the document. Created on first init().
 let wariaSheet: CSSStyleSheet | null = null;
 
+// Every schema passed to defineComponent, in call order. Read by tooling
+// (e.g. the manifest generator) via getDefinitions().
+const definitions: ComponentSchema[] = [];
+
 // Whether the library has been initialized
 let initialized = false;
 
@@ -378,6 +382,13 @@ function registerComponent<T extends HTMLElement = HTMLElement & WComponent>(
 }
 
 /**
+ * All schemas registered through defineComponent so far (internal).
+ */
+export function getDefinitions(): readonly ComponentSchema[] {
+  return definitions;
+}
+
+/**
  * Define a custom element from a schema.
  *
  * If the library hasn't been initialized yet, the component is queued
@@ -389,6 +400,8 @@ export function defineComponent<
   T extends HTMLElement = HTMLElement & WComponent,
   const E extends EmitMap = EmitMap,
 >(schema: ComponentSchema<T, E>): void {
+  definitions.push(schema as unknown as ComponentSchema);
+
   if (schema.styles) {
     if (initialized && wariaSheet) {
       // Library already running — append to the live stylesheet.

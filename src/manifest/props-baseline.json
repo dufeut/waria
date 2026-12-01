@@ -1,0 +1,915 @@
+{
+  "w-accordion": [
+    {
+      "name": "value",
+      "type": "String",
+      "default": ""
+    },
+    {
+      "name": "multiple",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "collapsible",
+      "type": "Boolean",
+      "default": true
+    }
+  ],
+  "w-aspect-ratio": [
+    {
+      "name": "ratio",
+      "type": "String",
+      "default": "1/1"
+    }
+  ],
+  "w-avatar": [
+    {
+      "name": "src",
+      "type": "String",
+      "default": ""
+    },
+    {
+      "name": "fallback",
+      "type": "String",
+      "default": ""
+    },
+    {
+      "name": "size",
+      "type": "String",
+      "default": "medium"
+    },
+    {
+      "name": "shape",
+      "type": "String",
+      "default": "circle"
+    },
+    {
+      "name": "decorative",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "label",
+      "type": "String",
+      "default": ""
+    }
+  ],
+  "w-breadcrumb": [
+    {
+      "name": "separator",
+      "type": "String",
+      "default": "/"
+    },
+    {
+      "name": "label",
+      "type": "String",
+      "default": ""
+    }
+  ],
+  "w-carousel": [
+    {
+      "name": "label",
+      "type": "String",
+      "default": "Carousel"
+    },
+    {
+      "name": "current",
+      "type": "Number",
+      "default": 0
+    },
+    {
+      "name": "autoplay",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "interval",
+      "type": "Number",
+      "default": 5000
+    },
+    {
+      "name": "loop",
+      "type": "Boolean",
+      "default": true
+    }
+  ],
+  "w-choice": [
+    {
+      "name": "value",
+      "type": "String",
+      "default": ""
+    },
+    {
+      "name": "mode",
+      "type": "String",
+      "default": "radio"
+    },
+    {
+      "name": "required",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "disabled",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "orientation",
+      "type": "String",
+      "default": "vertical"
+    }
+  ],
+  "w-collapsible": [
+    {
+      "name": "open",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "disabled",
+      "type": "Boolean",
+      "default": false
+    }
+  ],
+  "w-context-menu": [
+    {
+      "name": "open",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "closeOnSelect",
+      "type": "Boolean",
+      "default": true
+    },
+    {
+      "name": "portal",
+      "type": "Boolean",
+      "default": true
+    }
+  ],
+  "w-dialog": [
+    {
+      "name": "open",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "modal",
+      "type": "Boolean",
+      "default": true
+    },
+    {
+      "name": "persistent",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "closeOnEscape",
+      "type": "Boolean",
+      "default": true
+    },
+    {
+      "name": "closeOnOutsideClick",
+      "type": "Boolean",
+      "default": true
+    },
+    {
+      "name": "returnFocus",
+      "type": "Boolean",
+      "default": true
+    },
+    {
+      "name": "label",
+      "type": "String",
+      "default": ""
+    }
+  ],
+  "w-feed": [
+    {
+      "name": "label",
+      "type": "String",
+      "default": "Feed"
+    },
+    {
+      "name": "busy",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "loading",
+      "type": "Boolean",
+      "default": false
+    }
+  ],
+  "w-grid": [
+    {
+      "name": "label",
+      "type": "String",
+      "default": "Grid"
+    },
+    {
+      "name": "selectionMode",
+      "type": "String",
+      "default": "cell"
+    },
+    {
+      "name": "multiSelect",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "height",
+      "type": "String",
+      "default": null
+    }
+  ],
+  "w-hover-card": [
+    {
+      "name": "open",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "placement",
+      "type": "String",
+      "default": "bottom"
+    },
+    {
+      "name": "openDelay",
+      "type": "Number",
+      "default": 500
+    },
+    {
+      "name": "closeDelay",
+      "type": "Number",
+      "default": 300
+    },
+    {
+      "name": "portal",
+      "type": "Boolean",
+      "default": true
+    }
+  ],
+  "w-label": [
+    {
+      "name": "for",
+      "type": "String",
+      "default": ""
+    },
+    {
+      "name": "required",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "disabled",
+      "type": "Boolean",
+      "default": false
+    }
+  ],
+  "w-link": [
+    {
+      "name": "href",
+      "type": "String",
+      "default": ""
+    },
+    {
+      "name": "external",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "disabled",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "variant",
+      "type": "String",
+      "default": "default"
+    }
+  ],
+  "w-menu": [
+    {
+      "name": "open",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "placement",
+      "type": "String",
+      "default": "bottom-start"
+    },
+    {
+      "name": "persistent",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "closeOnSelect",
+      "type": "Boolean",
+      "default": true
+    },
+    {
+      "name": "portal",
+      "type": "Boolean",
+      "default": true
+    }
+  ],
+  "w-nav": [
+    {
+      "name": "label",
+      "type": "String",
+      "default": "Navigation"
+    },
+    {
+      "name": "orientation",
+      "type": "String",
+      "default": "horizontal"
+    },
+    {
+      "name": "value",
+      "type": "String",
+      "default": ""
+    }
+  ],
+  "w-popover": [
+    {
+      "name": "open",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "placement",
+      "type": "String",
+      "default": "bottom"
+    },
+    {
+      "name": "persistent",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "closeOnOutsideClick",
+      "type": "Boolean",
+      "default": true
+    },
+    {
+      "name": "closeOnEscape",
+      "type": "Boolean",
+      "default": true
+    },
+    {
+      "name": "returnFocus",
+      "type": "Boolean",
+      "default": true
+    },
+    {
+      "name": "portal",
+      "type": "Boolean",
+      "default": true
+    },
+    {
+      "name": "label",
+      "type": "String",
+      "default": ""
+    }
+  ],
+  "w-progressbar": [
+    {
+      "name": "value",
+      "type": "Number",
+      "default": 0
+    },
+    {
+      "name": "min",
+      "type": "Number",
+      "default": 0
+    },
+    {
+      "name": "max",
+      "type": "Number",
+      "default": 100
+    },
+    {
+      "name": "indeterminate",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "label",
+      "type": "String",
+      "default": ""
+    }
+  ],
+  "w-range": [
+    {
+      "name": "min",
+      "type": "Number",
+      "default": 0
+    },
+    {
+      "name": "max",
+      "type": "Number",
+      "default": 100
+    },
+    {
+      "name": "value",
+      "type": "Number",
+      "default": 0
+    },
+    {
+      "name": "step",
+      "type": "Number",
+      "default": 1
+    },
+    {
+      "name": "orientation",
+      "type": "String",
+      "default": "horizontal"
+    },
+    {
+      "name": "disabled",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "label",
+      "type": "String",
+      "default": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "default": ""
+    }
+  ],
+  "w-scrollbar": [
+    {
+      "name": "orientation",
+      "type": "String",
+      "default": "vertical"
+    }
+  ],
+  "w-select": [
+    {
+      "name": "value",
+      "type": "String",
+      "default": ""
+    },
+    {
+      "name": "open",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "disabled",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "persistent",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "placeholder",
+      "type": "String",
+      "default": "Select..."
+    },
+    {
+      "name": "portal",
+      "type": "Boolean",
+      "default": true
+    },
+    {
+      "name": "label",
+      "type": "String",
+      "default": ""
+    }
+  ],
+  "w-separator": [
+    {
+      "name": "orientation",
+      "type": "String",
+      "default": "horizontal"
+    },
+    {
+      "name": "decorative",
+      "type": "Boolean",
+      "default": false
+    }
+  ],
+  "w-slot": [
+    {
+      "name": "trigger",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "body",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "close",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "item",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "label",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "docs",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "icon",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "head",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "foot",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "opt",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "sep",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "msg",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "list",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "tab",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "panels",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "panel",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "prev",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "next",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "dots",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "dot",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "cell",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "row",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "knob",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "fill",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "rail",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "input",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "value",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "up",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "down",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "menu",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "img",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "alt",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "sub",
+      "type": "Boolean",
+      "default": false
+    }
+  ],
+  "w-spinbutton": [
+    {
+      "name": "min",
+      "type": "Number",
+      "default": 0
+    },
+    {
+      "name": "max",
+      "type": "Number",
+      "default": 100
+    },
+    {
+      "name": "value",
+      "type": "Number",
+      "default": 0
+    },
+    {
+      "name": "step",
+      "type": "Number",
+      "default": 1
+    },
+    {
+      "name": "pageStep",
+      "type": "Number",
+      "default": 10
+    },
+    {
+      "name": "disabled",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "label",
+      "type": "String",
+      "default": ""
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "default": ""
+    },
+    {
+      "name": "wrap",
+      "type": "Boolean",
+      "default": false
+    }
+  ],
+  "w-split": [
+    {
+      "name": "direction",
+      "type": "String",
+      "default": "horizontal"
+    },
+    {
+      "name": "min",
+      "type": "Number",
+      "default": 0
+    },
+    {
+      "name": "step",
+      "type": "Number",
+      "default": 10
+    }
+  ],
+  "w-switch": [
+    {
+      "name": "pressed",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "disabled",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "label",
+      "type": "String",
+      "default": ""
+    }
+  ],
+  "w-tabs": [
+    {
+      "name": "value",
+      "type": "String",
+      "default": ""
+    },
+    {
+      "name": "orientation",
+      "type": "String",
+      "default": "horizontal"
+    },
+    {
+      "name": "activation",
+      "type": "String",
+      "default": "automatic"
+    }
+  ],
+  "w-toast": [
+    {
+      "name": "open",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "variant",
+      "type": "String",
+      "default": "info"
+    },
+    {
+      "name": "dismissible",
+      "type": "Boolean",
+      "default": true
+    },
+    {
+      "name": "duration",
+      "type": "Number",
+      "default": 0
+    },
+    {
+      "name": "portal",
+      "type": "Boolean",
+      "default": true
+    },
+    {
+      "name": "label",
+      "type": "String",
+      "default": ""
+    }
+  ],
+  "w-toggles": [
+    {
+      "name": "value",
+      "type": "String",
+      "default": ""
+    },
+    {
+      "name": "multiple",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "disabled",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "label",
+      "type": "String",
+      "default": ""
+    }
+  ],
+  "w-toolbar": [
+    {
+      "name": "label",
+      "type": "String",
+      "default": "Toolbar"
+    },
+    {
+      "name": "orientation",
+      "type": "String",
+      "default": "horizontal"
+    }
+  ],
+  "w-tooltip": [
+    {
+      "name": "open",
+      "type": "Boolean",
+      "default": false
+    },
+    {
+      "name": "placement",
+      "type": "String",
+      "default": "top"
+    },
+    {
+      "name": "delay",
+      "type": "Number",
+      "default": 300
+    },
+    {
+      "name": "closeDelay",
+      "type": "Number",
+      "default": 100
+    },
+    {
+      "name": "portal",
+      "type": "Boolean",
+      "default": true
+    }
+  ],
+  "w-tree": [
+    {
+      "name": "value",
+      "type": "String",
+      "default": ""
+    },
+    {
+      "name": "expanded",
+      "type": "String",
+      "default": ""
+    },
+    {
+      "name": "multiselect",
+      "type": "Boolean",
+      "default": false
+    }
+  ],
+  "w-treegrid": [
+    {
+      "name": "label",
+      "type": "String",
+      "default": "Tree Grid"
+    },
+    {
+      "name": "selectionMode",
+      "type": "String",
+      "default": "single"
+    },
+    {
+      "name": "height",
+      "type": "String",
+      "default": null
+    }
+  ],
+  "w-view": [
+    {
+      "name": "path",
+      "type": "String",
+      "default": ""
+    },
+    {
+      "name": "label",
+      "type": "String",
+      "default": ""
+    },
+    {
+      "name": "active",
+      "type": "Boolean",
+      "default": false
+    }
+  ]
+}

@@ -2,7 +2,7 @@
  * Component Factory - Declarative component definition
  */
 
-export { defineComponent, init, isInitialized } from './define';
+export { defineComponent, init, isInitialized, getDefinitions } from './define';
 export { createContext, invalidateChildCache } from './context';
 export * from './api';
 export type {
