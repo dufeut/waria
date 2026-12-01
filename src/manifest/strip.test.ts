@@ -70,8 +70,16 @@ describe("stripApiMetadata", () => {
   });
 
   it("throws on a non-literal description", () => {
-    expect(() => strip(`prop.string("a", desc)`)).toThrow(/non-literal description.*:1/);
+    expect(() => strip(`prop.string("a", desc)`)).toThrow(/non-literal description.*transformed line 1/);
     expect(() => strip(`prop.string("a", "x" + y)`)).toThrow(/non-literal description/);
+  });
+
+  it("names the call and argument in the error, since the line is of transformed JS", () => {
+    expect(() => strip(`
+
+prop.number("current", DESC)`)).toThrow(
+      /prop\.number\(\) argument `DESC` at \/repo\/src\/components\/x\.ts \(transformed line 3\)/,
+    );
   });
 
   it("ignores other files", () => {

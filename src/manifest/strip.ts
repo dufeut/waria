@@ -92,8 +92,13 @@ export function stripApiMetadata(
   if (!SCOPE.test(path)) return null;
 
   const s = new MagicString(code);
-  const fail = (n: Node): never => {
-    throw new Error(`stripApiMetadata: non-literal description at ${path}:${lineOf(code, n.start)}`);
+  // The line refers to esbuild's output (types and comments gone), so the
+  // message also quotes the call and argument to find it in the source.
+  const fail = (n: Node, callee: string): never => {
+    throw new Error(
+      `stripApiMetadata: non-literal description in ${callee}() argument \`${code.slice(n.start, n.end)}\` ` +
+        `at ${path} (transformed line ${lineOf(code, n.start)})`,
+    );
   };
 
   const removed = new Set<Node>();
@@ -129,7 +134,7 @@ export function stripApiMetadata(
       } else if (!(arg.type === "Identifier" && arg.name === "description")) {
         // A forwarded `description` parameter is fine: its sources (defaults,
         // SLOT_DESCRIPTIONS values, call-site literals) are blanked here too.
-        fail(arg);
+        fail(arg, name as string);
       }
       return;
     }
