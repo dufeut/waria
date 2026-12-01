@@ -125,10 +125,12 @@ dialog.addEventListener("open", (e) => console.log("opened"));
 
 Waria ships a Custom Elements Manifest plus generated typings and editor data:
 
-- **JSX** (Preact, React, Solid 1.x): `import "@dufeut/waria/jsx"`
-- **Vue**: `import "@dufeut/waria/vue"`
+- **JSX** (Preact, React, Solid 1.x): put `import "@dufeut/waria/jsx";` in a `.d.ts` file such as `src/waria.d.ts`
+- **Vue**: same, with `import "@dufeut/waria/vue";`
 - **VS Code**: add `./node_modules/@dufeut/waria/dist/vscode.html-custom-data.json` to `html.customData`
 - **JetBrains**: reads `web-types.json` automatically
+
+The `jsx` and `vue` entries are types only: import them from a `.d.ts` file, never from runtime code.
 
 See [TypeScript & Editors](https://dufeut.github.io/waria/docs/concepts/typescript-and-editors) for details and limitations.
 

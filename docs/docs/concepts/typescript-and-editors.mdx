@@ -22,10 +22,16 @@ Editors with a Custom Elements language server read the manifest directly, so no
 
 ## JSX: Preact, React and Solid
 
-Import the typings once, anywhere in your project, for example in a `.d.ts` file or your entry module:
+The `@dufeut/waria/jsx` entry is **types only**: it has no runtime code, so never import it from a runtime module (a bundler cannot resolve it). Add it from a declaration file instead. Create `src/waria.d.ts` (any `.d.ts` file your `tsconfig.json` includes works):
+
+```ts title="src/waria.d.ts"
+import "@dufeut/waria/jsx";
+```
+
+Alternatively, use a triple-slash directive in any `.d.ts` file:
 
 ```ts
-import "@dufeut/waria/jsx";
+/// <reference types="@dufeut/waria/jsx" />
 ```
 
 All `w-*` tags then type-check in JSX, with exact prop and event types:
@@ -38,7 +44,9 @@ Invalid values such as `direction="diagonal"` are reported as errors.
 
 ## Vue
 
-```ts
+`@dufeut/waria/vue` is also **types only**. Reference it from a declaration file the same way:
+
+```ts title="src/waria.d.ts"
 import "@dufeut/waria/vue";
 ```
 
@@ -65,5 +73,5 @@ WebStorm and other JetBrains IDEs read `web-types.json` automatically through th
 ## Limitations
 
 - **Solid:** only Solid 1.x works, because the augmentation targets `solid-js`. Your app must import `solid-js` somewhere, which normal apps do. Solid 2.x moved JSX to `@solidjs/web` and is not covered yet.
-- **One framework per project:** importing both `@dufeut/waria/jsx` and `@dufeut/waria/vue` may conflict, because both augment the global `JSX.IntrinsicElements`. Import only the one for your framework.
+- **One framework per project:** projects that include both `@dufeut/waria/jsx` and `@dufeut/waria/vue` may hit conflicts, because both augment the global `JSX.IntrinsicElements`. Include only the one for your framework.
 - **Refs:** element `ref`s are typed as the generic component interface, not per-element classes. Props and events are typed exactly.

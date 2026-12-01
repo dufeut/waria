@@ -1,5 +1,4 @@
 // React 19: the generated typings augment React.JSX.IntrinsicElements.
-import type {} from "@dufeut/waria/jsx";
 
 export const tree = <w-tree multiselect value="a" />;
 export const split = <w-split direction="vertical" min={10} />;
