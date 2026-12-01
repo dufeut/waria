@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tabs below the fold</title>
+<style>
+  body { margin: 0; font-family: sans-serif; }
+  .spacer { height: 150vh; }
+</style>
+</head>
+<body>
+<h1>Top of page</h1>
+<div class="spacer"></div>
+<w-tabs value="tab-2">
+  <w-slot list>
+    <div>
+      <w-slot tab name="tab-1"><button>One</button></w-slot>
+      <w-slot tab name="tab-2"><button>Two</button></w-slot>
+      <w-slot tab name="tab-3"><button>Three</button></w-slot>
+    </div>
+  </w-slot>
+  <w-slot panels>
+    <div>
+      <w-slot panel name="tab-1"><p>Panel one</p></w-slot>
+      <w-slot panel name="tab-2"><p>Panel two</p></w-slot>
+      <w-slot panel name="tab-3"><p>Panel three</p></w-slot>
+    </div>
+  </w-slot>
+</w-tabs>
+<script type="module">
+import { start } from "./fixture.ts";
+start({ hash: true, scroll: false });
+</script>
+</body>
+</html>
