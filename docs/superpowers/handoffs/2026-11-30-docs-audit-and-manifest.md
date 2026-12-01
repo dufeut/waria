@@ -9,7 +9,7 @@ The fix-only phase that began 2026-11-30 has ended; the user confirmed this.
 
 ## Start here
 
-1. `git switch feat/cem-manifest` (27 commits ahead of `main` at `5dee15e`).
+1. `git switch feat/cem-manifest`.
 2. Execute `docs/superpowers/plans/2026-11-30-strip-api-metadata.md`, which
    has its spec at `docs/superpowers/specs/2026-11-30-strip-api-metadata-design.md`.
    - Two tasks: a pure transform `src/manifest/strip.ts`, then a build-only
