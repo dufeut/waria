@@ -17,7 +17,7 @@ const declarations: Declaration[] = (
 
 const Dash = () => <>—</>;
 const code = (text?: string): ReactNode =>
-  text ? <code>{text}</code> : <Dash />;
+  text === undefined || text === null ? <Dash /> : <code>{text}</code>;
 
 /** `CustomEvent<{ value: string }>` -> `{ value: string }`; none -> undefined. */
 const detail = (text?: string) => {
