@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { common, defineComponent, prop } from "../factory";
 import { onAttributeChange } from "../core/observe";
 import { SLOT, ARIA } from "../constants";
 
@@ -9,6 +9,7 @@ interface BreadcrumbElement extends HTMLElement {
 
 defineComponent({
   tag: "w-breadcrumb",
+  description: "A trail of links showing the current page's location",
 
   styles: `
     w-breadcrumb { display: block; }
@@ -24,8 +25,16 @@ defineComponent({
   `,
 
   props: [
-    { name: "separator", type: String, default: "/" },
-    { name: "label", type: String, default: "" },
+    prop.string("separator", "Separator character between items", "/"),
+    common.label("Accessible label (defaults to \"Breadcrumb\")"),
+  ],
+
+  emits: {},
+
+  slots: [
+    ["list", "Container for the breadcrumb items"],
+    ["item", "Breadcrumb item; add a current attribute to mark the current page"],
+    ["sep", "Visual separator between items"],
   ],
 
   children: {

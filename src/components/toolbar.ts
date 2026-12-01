@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { common, defineComponent, event, prop } from "../factory";
 import { setAriaLabel, setAriaOrientation } from "../aria";
 import { createRovingTabindex } from "../infra/focus";
 import { SLOT, ARIA, KEY, getSlotName } from "../constants";
@@ -10,6 +10,7 @@ interface ToolbarElement extends HTMLElement {
 
 defineComponent({
   tag: "w-toolbar",
+  description: "A group of controls with roving keyboard navigation",
 
   styles: `
     w-toolbar { display: flex; gap: 0.25rem; }
@@ -18,8 +19,20 @@ defineComponent({
   `,
 
   props: [
-    { name: "label", type: String, default: "Toolbar" },
-    { name: "orientation", type: String, default: "horizontal" },
+    prop.string("label", "Accessible label", "Toolbar"),
+    common.orientation("horizontal", "Toolbar direction"),
+  ],
+
+  emits: {
+    action: event("Fired when a toolbar item is clicked", {
+      item: "unknown",
+      element: "HTMLElement",
+    }),
+  },
+
+  slots: [
+    ["item", "Toolbar control, such as a button"],
+    "sep",
   ],
 
   children: {

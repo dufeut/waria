@@ -5,7 +5,16 @@ import { propsSnapshot } from "./test-utils";
 import baseline from "./props-baseline.json";
 
 /** Tags whose schemas declare full API metadata. Later groups extend this. */
-const CONVERTED = ["w-accordion", "w-collapsible", "w-tabs", "w-tree"];
+const CONVERTED = [
+  "w-accordion",
+  "w-collapsible",
+  "w-tabs",
+  "w-tree",
+  "w-breadcrumb",
+  "w-nav",
+  "w-toolbar",
+  "w-view",
+];
 
 const SOURCES = import.meta.glob<string>("../components/*.ts", {
   query: "?raw",

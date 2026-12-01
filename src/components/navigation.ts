@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { common, defineComponent, emits, prop } from "../factory";
 import { setAriaLabel } from "../aria";
 import { createRovingTabindex } from "../infra/focus";
 import { SLOT, KEY } from "../constants";
@@ -40,6 +40,7 @@ const normalizePath = (path: string): string => {
 
 defineComponent({
   tag: "w-nav",
+  description: "Site navigation that stays in sync with the URL",
 
   styles: `
     w-nav { display: flex; }
@@ -49,10 +50,14 @@ defineComponent({
   `,
 
   props: [
-    { name: "label", type: String, default: "Navigation" },
-    { name: "orientation", type: String, default: "horizontal" },
-    { name: "value", type: String, default: "" },
+    prop.string("label", "Accessible label", "Navigation"),
+    common.orientation("horizontal", "Navigation layout"),
+    common.value("Value of the active item"),
   ],
+
+  emits: emits.change({ value: "string" }, "Fired when the active item changes"),
+
+  slots: [["item", "Navigation item; its value comes from data-value or href"]],
 
   children: {
     items: { selector: SLOT.item, multiple: true },

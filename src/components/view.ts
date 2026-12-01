@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { common, defineComponent, event, prop } from "../factory";
 import { Router, ROUTE_CHANGE_EVENT, type RouteSource } from "../app";
 import { scrollToView, observeView, unobserveView } from "./view-scroll";
 
@@ -145,6 +145,7 @@ const setupGlobalListeners = (): void => {
 
 defineComponent({
   tag: "w-view",
+  description: "A container shown only when the URL matches its path",
 
   styles: `
     w-view { display: block; }
@@ -152,10 +153,17 @@ defineComponent({
   `,
 
   props: [
-    { name: "path", type: String, default: "" },
-    { name: "label", type: String, default: "" },
-    { name: "active", type: Boolean, default: false },
+    prop.string("path", "URL path that activates this view"),
+    common.label("Accessible label (adds a region landmark)"),
+    prop.boolean("active", "Whether the view is currently visible"),
   ],
+
+  emits: {
+    "view-change": event("Fired when the view's visibility changes", {
+      active: "boolean",
+      path: "string",
+    }),
+  },
 
   // No default role - views are structural containers
   // If label is provided, we'll add role="region" with aria-label

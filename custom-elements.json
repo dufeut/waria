@@ -240,6 +240,7 @@
           "customElement": true,
           "name": "WBreadcrumb",
           "tagName": "w-breadcrumb",
+          "description": "A trail of links showing the current page's location",
           "attributes": [
             {
               "name": "separator",
@@ -247,7 +248,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"/\""
+              "default": "\"/\"",
+              "description": "Separator character between items"
             },
             {
               "name": "label",
@@ -255,7 +257,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Accessible label (defaults to \"Breadcrumb\")"
             }
           ],
           "members": [
@@ -266,7 +269,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"/\""
+              "default": "\"/\"",
+              "description": "Separator character between items"
             },
             {
               "kind": "field",
@@ -275,7 +279,22 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Accessible label (defaults to \"Breadcrumb\")"
+            }
+          ],
+          "slots": [
+            {
+              "name": "list",
+              "description": "Container for the breadcrumb items"
+            },
+            {
+              "name": "item",
+              "description": "Breadcrumb item; add a current attribute to mark the current page"
+            },
+            {
+              "name": "sep",
+              "description": "Visual separator between items"
             }
           ]
         },
@@ -1200,6 +1219,7 @@
           "customElement": true,
           "name": "WNav",
           "tagName": "w-nav",
+          "description": "Site navigation that stays in sync with the URL",
           "attributes": [
             {
               "name": "label",
@@ -1207,15 +1227,17 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"Navigation\""
+              "default": "\"Navigation\"",
+              "description": "Accessible label"
             },
             {
               "name": "orientation",
               "fieldName": "orientation",
               "type": {
-                "text": "string"
+                "text": "\"horizontal\" | \"vertical\""
               },
-              "default": "\"horizontal\""
+              "default": "\"horizontal\"",
+              "description": "Navigation layout"
             },
             {
               "name": "value",
@@ -1223,7 +1245,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Value of the active item"
             }
           ],
           "members": [
@@ -1234,16 +1257,18 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"Navigation\""
+              "default": "\"Navigation\"",
+              "description": "Accessible label"
             },
             {
               "kind": "field",
               "name": "orientation",
               "attribute": "orientation",
               "type": {
-                "text": "string"
+                "text": "\"horizontal\" | \"vertical\""
               },
-              "default": "\"horizontal\""
+              "default": "\"horizontal\"",
+              "description": "Navigation layout"
             },
             {
               "kind": "field",
@@ -1252,7 +1277,23 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Value of the active item"
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "description": "Fired when the active item changes",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "item",
+              "description": "Navigation item; its value comes from data-value or href"
             }
           ]
         },
@@ -2989,6 +3030,7 @@
           "customElement": true,
           "name": "WToolbar",
           "tagName": "w-toolbar",
+          "description": "A group of controls with roving keyboard navigation",
           "attributes": [
             {
               "name": "label",
@@ -2996,15 +3038,17 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"Toolbar\""
+              "default": "\"Toolbar\"",
+              "description": "Accessible label"
             },
             {
               "name": "orientation",
               "fieldName": "orientation",
               "type": {
-                "text": "string"
+                "text": "\"horizontal\" | \"vertical\""
               },
-              "default": "\"horizontal\""
+              "default": "\"horizontal\"",
+              "description": "Toolbar direction"
             }
           ],
           "members": [
@@ -3015,16 +3059,37 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"Toolbar\""
+              "default": "\"Toolbar\"",
+              "description": "Accessible label"
             },
             {
               "kind": "field",
               "name": "orientation",
               "attribute": "orientation",
               "type": {
-                "text": "string"
+                "text": "\"horizontal\" | \"vertical\""
               },
-              "default": "\"horizontal\""
+              "default": "\"horizontal\"",
+              "description": "Toolbar direction"
+            }
+          ],
+          "events": [
+            {
+              "name": "action",
+              "description": "Fired when a toolbar item is clicked",
+              "type": {
+                "text": "CustomEvent<{ item: unknown; element: HTMLElement }>"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "item",
+              "description": "Toolbar control, such as a button"
+            },
+            {
+              "name": "sep",
+              "description": "Separator between items"
             }
           ]
         },
@@ -3279,6 +3344,7 @@
           "customElement": true,
           "name": "WView",
           "tagName": "w-view",
+          "description": "A container shown only when the URL matches its path",
           "attributes": [
             {
               "name": "path",
@@ -3286,7 +3352,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "URL path that activates this view"
             },
             {
               "name": "label",
@@ -3294,7 +3361,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Accessible label (adds a region landmark)"
             },
             {
               "name": "active",
@@ -3302,7 +3370,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Whether the view is currently visible"
             }
           ],
           "members": [
@@ -3313,7 +3382,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "URL path that activates this view"
             },
             {
               "kind": "field",
@@ -3322,7 +3392,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Accessible label (adds a region landmark)"
             },
             {
               "kind": "field",
@@ -3331,7 +3402,17 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Whether the view is currently visible"
+            }
+          ],
+          "events": [
+            {
+              "name": "view-change",
+              "description": "Fired when the view's visibility changes",
+              "type": {
+                "text": "CustomEvent<{ active: boolean; path: string }>"
+              }
             }
           ]
         }
