@@ -20,6 +20,12 @@ The package ships a standard [Custom Elements Manifest](https://github.com/webco
 
 Editors with a Custom Elements language server read the manifest directly, so nothing needs configuring. The API tables in these docs are rendered from the same file.
 
+The manifest's `slots` list waria slots, which you write as `<w-slot name>` child elements (for example `<w-slot trigger>`), not with the native `slot="name"` attribute.
+
+## Module resolution
+
+The `@dufeut/waria/jsx` and `@dufeut/waria/vue` entries are subpath exports, so TypeScript can only resolve them when `moduleResolution` in your `tsconfig.json` is `bundler`, `node16` or `nodenext`. The legacy `node` (also called `node10`) setting does not read the `exports` field and reports the import as not found.
+
 ## JSX: Preact, React and Solid
 
 The `@dufeut/waria/jsx` entry is **types only**: it has no runtime code, so never import it from a runtime module (a bundler cannot resolve it). Add it from a declaration file instead. Create `src/waria.d.ts` (any `.d.ts` file your `tsconfig.json` includes works):
@@ -64,11 +70,11 @@ Point VS Code at the generated HTML data in `.vscode/settings.json`:
 }
 ```
 
-You get tag, attribute and value completion plus hover docs in HTML files.
+You get tag, attribute and value completion plus hover docs in HTML files. The hover docs list each element's slots under a heading that reminds you to write them as `<w-slot name>` children.
 
 ## JetBrains IDEs
 
-WebStorm and other JetBrains IDEs read `web-types.json` automatically through the `web-types` field in `package.json`. No setup is required.
+WebStorm and other JetBrains IDEs read `web-types.json` automatically through the `web-types` field in `package.json`. No setup is required. The file leaves slots out on purpose, so the IDE does not suggest native `slot="name"` attributes, which waria ignores.
 
 ## Limitations
 
