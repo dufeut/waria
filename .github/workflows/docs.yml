@@ -49,7 +49,9 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm build
 
-      # Site is served under /waria/, so stage it there to resolve root-relative links
+      # Site is served under /waria/, so stage it there to resolve root-relative links.
+      # Links to the live site (canonical/og:url tags, README) are remapped to this
+      # staged build, so new or renamed pages pass before they've ever been deployed.
       - name: Stage site for link check
         run: mkdir -p _site && cp -r docs/build _site/waria
 
@@ -61,6 +63,7 @@ jobs:
             --config lychee.toml
             --root-dir ${{ github.workspace }}/_site
             --remap 'https://raw\.githubusercontent\.com/dufeut/waria/main/(.*) file://${{ github.workspace }}/$1'
+            --remap 'https://dufeut\.github\.io/waria/(.*) file://${{ github.workspace }}/_site/waria/$1'
             '_site/waria/**/*.html'
             README.md
           fail: true

@@ -132,7 +132,7 @@ Waria ships a Custom Elements Manifest plus generated typings and editor data:
 
 The `jsx` and `vue` entries are types only: import them from a `.d.ts` file, never from runtime code.
 
-See [TypeScript & Editors](https://dufeut.github.io/waria/docs/concepts/typescript-and-editors) for details and limitations.
+See [TypeScript & Editors](https://dufeut.github.io/waria/concepts/typescript-and-editors) for details and limitations.
 
 ## Components
 
