@@ -124,7 +124,15 @@ defineComponent({
         rovingTabindex.destroy();
       }
 
+      // The selected tab is the tab stop. Setup and programmatic value changes
+      // must not move focus (that would scroll the page to the tabs on load);
+      // clicks and arrow keys already focus the tab themselves.
+      const selectedIndex = tabs.findIndex(
+        (t) => getSlotName(t) === el.value
+      );
+
       rovingTabindex = createRovingTabindex(tabs, {
+        initialIndex: Math.max(0, selectedIndex),
         orientation: el.orientation === "vertical" ? "vertical" : "horizontal",
         wrap: true,
         onFocus: (index) => {
@@ -139,13 +147,6 @@ defineComponent({
           }
         },
       });
-
-      const selectedIndex = tabs.findIndex(
-        (t) => getSlotName(t) === el.value
-      );
-      if (selectedIndex >= 0) {
-        rovingTabindex.focus(selectedIndex);
-      }
 
       ctx.onCleanup(() => rovingTabindex?.destroy());
     };

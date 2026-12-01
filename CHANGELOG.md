@@ -64,6 +64,11 @@ of the GitHub Release, above the generated list of changes.
   re-assigned the same `src`, which restarted the load (hundreds of
   thousands of `load` events a second), kept the CPU busy and stopped the
   page's `load` event from ever firing.
+- `w-tabs` no longer moves focus to the selected tab on setup or when
+  `value` changes from code. A page with tabs below the fold used to jump
+  to them on load, and in scroll mode the URL and nav switched to that
+  section. The selected tab is still the tab stop, and arrow keys still move
+  focus between tabs.
 
 ### Added
 
