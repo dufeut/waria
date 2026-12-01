@@ -42,10 +42,18 @@ Some slots need a `name` attribute to identify them:
 
 ```html
 <w-tabs value="one">
-  <w-slot tab name="one"><button>First</button></w-slot>
-  <w-slot tab name="two"><button>Second</button></w-slot>
-  <w-slot panel name="one"><div>Content 1</div></w-slot>
-  <w-slot panel name="two"><div>Content 2</div></w-slot>
+  <w-slot list>
+    <div>
+      <w-slot tab name="one"><button>First</button></w-slot>
+      <w-slot tab name="two"><button>Second</button></w-slot>
+    </div>
+  </w-slot>
+  <w-slot panels>
+    <div>
+      <w-slot panel name="one"><div>Content 1</div></w-slot>
+      <w-slot panel name="two"><div>Content 2</div></w-slot>
+    </div>
+  </w-slot>
 </w-tabs>
 ```
 

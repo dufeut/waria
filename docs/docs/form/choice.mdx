@@ -12,9 +12,9 @@ Radio or checkbox group selection.
 
 ```html
 <w-choice value="option1" label="Select an option">
-  <w-slot opt data-value="option1"><button>Option 1</button></w-slot>
-  <w-slot opt data-value="option2"><button>Option 2</button></w-slot>
-  <w-slot opt data-value="option3"><button>Option 3</button></w-slot>
+  <w-slot opt name="option1"><button>Option 1</button></w-slot>
+  <w-slot opt name="option2"><button>Option 2</button></w-slot>
+  <w-slot opt name="option3"><button>Option 3</button></w-slot>
 </w-choice>
 ```
 
@@ -44,9 +44,9 @@ Radio or checkbox group selection.
 
 ```html
 <w-choice mode="checkbox" value="opt1,opt3" label="Select features">
-  <w-slot opt data-value="opt1"><button>Feature A</button></w-slot>
-  <w-slot opt data-value="opt2"><button>Feature B</button></w-slot>
-  <w-slot opt data-value="opt3"><button>Feature C</button></w-slot>
+  <w-slot opt name="opt1"><button>Feature A</button></w-slot>
+  <w-slot opt name="opt2"><button>Feature B</button></w-slot>
+  <w-slot opt name="opt3"><button>Feature C</button></w-slot>
 </w-choice>
 ```
 

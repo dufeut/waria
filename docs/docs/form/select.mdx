@@ -12,19 +12,25 @@ Custom select dropdown with full keyboard support.
 
 ```html
 <w-select value="option1">
-  <w-slot trigger>
-    <button>
-      <w-slot value><span>Option 1</span></w-slot>
-    </button>
-  </w-slot>
+  <w-slot trigger><button>Option 1</button></w-slot>
   <w-slot menu>
     <div>
-      <w-slot opt data-value="option1"><div>Option 1</div></w-slot>
-      <w-slot opt data-value="option2"><div>Option 2</div></w-slot>
-      <w-slot opt data-value="option3"><div>Option 3</div></w-slot>
+      <w-slot opt><div value="option1">Option 1</div></w-slot>
+      <w-slot opt><div value="option2">Option 2</div></w-slot>
+      <w-slot opt><div value="option3">Option 3</div></w-slot>
     </div>
   </w-slot>
 </w-select>
+```
+
+Each option's `value` attribute goes on the option element itself. The select
+does not rewrite the trigger's text, so update it when the value changes:
+
+```js
+const select = document.querySelector("w-select");
+select.addEventListener("change", (e) => {
+  select.querySelector("w-slot[trigger] > *").textContent = e.detail.value;
+});
 ```
 
 ## Props

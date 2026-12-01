@@ -12,9 +12,9 @@ Single or multiple toggle button group.
 
 ```html
 <w-toggles value="bold" label="Text formatting">
-  <w-slot item data-value="bold"><button>B</button></w-slot>
-  <w-slot item data-value="italic"><button>I</button></w-slot>
-  <w-slot item data-value="underline"><button>U</button></w-slot>
+  <w-slot item name="bold"><button>B</button></w-slot>
+  <w-slot item name="italic"><button>I</button></w-slot>
+  <w-slot item name="underline"><button>U</button></w-slot>
 </w-toggles>
 ```
 
@@ -36,8 +36,8 @@ Single or multiple toggle button group.
 
 ```html
 <w-toggles multiple value="bold,italic" label="Formatting">
-  <w-slot item data-value="bold"><button>B</button></w-slot>
-  <w-slot item data-value="italic"><button>I</button></w-slot>
+  <w-slot item name="bold"><button>B</button></w-slot>
+  <w-slot item name="italic"><button>I</button></w-slot>
 </w-toggles>
 ```
 

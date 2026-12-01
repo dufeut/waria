@@ -30,12 +30,6 @@ Site navigation with URL synchronization and roving tabindex.
 
 <ApiTable tag="w-nav" kind="events" />
 
-## Accessibility
-
-The current item gets `aria-current="page"`. In scroll mode
-(`App.start({ scroll: true })`) it gets `aria-current="location"` instead,
-since items point to sections of one page.
-
 ## Keyboard
 
 | Key                        | Action              |
@@ -79,7 +73,7 @@ since items point to sections of one page.
 
 ## Styling
 
-The host gets `display: flex` with row/column direction set automatically by `[orientation]`. Vertical nav also stretches each item to full width. The active item carries `aria-current="page"`.
+The host gets `display: flex` with row/column direction set automatically by `[orientation]`. Vertical nav also stretches each item to full width. The active item carries `aria-current`: `"page"` normally, `"location"` in scroll mode. Select `[aria-current]` without a value so one rule covers both.
 
 ```css
 w-nav {
@@ -96,21 +90,21 @@ w-nav w-slot[item] > * {
   color: inherit;
 }
 
-/* Active page */
-w-nav [aria-current="page"] {
+/* Active item (any routing mode) */
+w-nav [aria-current] {
   background: #6366f1;
   color: white;
 }
 
 /* Hover (not on active) */
-w-nav w-slot[item] > *:hover:not([aria-current="page"]) {
+w-nav w-slot[item] > *:hover:not([aria-current]) {
   background: rgba(0, 0, 0, 0.05);
 }
 ```
 
 | Selector                        | Targets              |
 | ------------------------------- | -------------------- |
-| `w-nav [aria-current="page"]`   | Active item          |
+| `w-nav [aria-current]`          | Active item          |
 | `w-nav[orientation="vertical"]` | Sidebar-style layout |
 | `w-nav w-slot[item] > *`        | Each navigation item |
 
@@ -133,10 +127,59 @@ Navigation works with `w-view` for single-page routing:
 </w-view>
 ```
 
+## One-Page Site (Scroll Mode)
+
+For a landing page where every section stays on the page, start the router in
+scroll mode and use the same `w-nav` + `w-view` markup:
+
+```ts
+App.start({ hash: true, scroll: true });
+```
+
+```html
+<header class="site-header">
+  <w-nav label="Sections">
+    <w-slot item><w-link href="/">Home</w-link></w-slot>
+    <w-slot item><w-link href="/features">Features</w-link></w-slot>
+    <w-slot item><w-link href="/pricing">Pricing</w-link></w-slot>
+  </w-nav>
+</header>
+
+<w-view path="/" label="Home">...</w-view>
+<w-view path="/features" label="Features">...</w-view>
+<w-view path="/pricing" label="Pricing">...</w-view>
+```
+
+```css
+.site-header {
+  position: sticky;
+  top: 0;
+}
+
+/* Keep section tops clear of the sticky header */
+w-view {
+  scroll-margin-top: 64px;
+}
+```
+
+What changes in scroll mode:
+
+- Clicking an item smooth-scrolls to its section and moves focus into it;
+  clicking the current item scrolls back to the top of its section.
+- Scrolling updates the URL and moves the highlight to the section in view.
+- The active item gets `aria-current="location"` instead of `"page"`.
+- Give each `w-view` a `label` (or start it with a heading): sections receive
+  focus and need an accessible name.
+- `<html>` gets a `data-w-scroll` attribute for scroll-only styles.
+
+See [Routing](routing#scroll-mode-single-long-page) for deep links, history and
+route guards.
+
 ## Accessibility
 
 - `role="navigation"` on container
 - `aria-label` from `label` prop
-- `aria-current="page"` on active item
+- The active item gets `aria-current="page"`, or `aria-current="location"` in
+  scroll mode, since its items point to sections of one page
 - Roving tabindex for keyboard navigation
 - Works with both `w-link` and buttons
