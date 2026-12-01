@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { defineComponent, event, prop } from "../factory";
 import { setAriaLabel, ensureId, announcePolite } from "../aria";
 import { SLOT, ARIA, KEY } from "../constants";
 
@@ -12,6 +12,7 @@ interface CarouselElement extends HTMLElement {
 
 defineComponent({
   tag: "w-carousel",
+  description: "A slideshow that shows one slide at a time",
 
   styles: `
     w-carousel { display: block; position: relative; }
@@ -33,11 +34,27 @@ defineComponent({
   `,
 
   props: [
-    { name: "label", type: String, default: "Carousel" },
-    { name: "current", type: Number, default: 0 },
-    { name: "autoplay", type: Boolean, default: false },
-    { name: "interval", type: Number, default: 5000 },
-    { name: "loop", type: Boolean, default: true },
+    prop.string("label", "Accessible label (sets aria-label)", "Carousel"),
+    prop.number("current", "Index of the visible slide"),
+    prop.boolean("autoplay", "Advances slides automatically"),
+    prop.number("interval", "Autoplay delay in milliseconds", 5000),
+    prop.boolean("loop", "Wraps from the last slide to the first and back", true),
+  ],
+
+  emits: {
+    change: event("Fired when the visible slide changes", {
+      current: "number",
+      previous: "number",
+      slide: "HTMLElement",
+    }),
+  },
+
+  slots: [
+    "body",
+    ["item", "Carousel slide"],
+    ["prev", "Button that shows the previous slide"],
+    ["next", "Button that shows the next slide"],
+    "dots",
   ],
 
   children: {

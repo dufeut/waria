@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { defineComponent, prop } from "../factory";
 
 interface AspectRatioElement extends HTMLElement {
   ratio: string;
@@ -6,6 +6,8 @@ interface AspectRatioElement extends HTMLElement {
 
 defineComponent({
   tag: "w-aspect-ratio",
+
+  description: "A container that keeps its content at a fixed aspect ratio",
 
   styles: `
     w-aspect-ratio { display: block; position: relative; width: 100%; }
@@ -15,7 +17,11 @@ defineComponent({
     }
   `,
 
-  props: [{ name: "ratio", type: String, default: "1/1" }],
+  props: [prop.string("ratio", "Aspect ratio as width/height or a decimal", "1/1")],
+
+  slots: [["body", "Content sized to the ratio"]],
+
+  emits: {},
 
   aria: {
     role: "none",

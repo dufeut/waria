@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { defineComponent, prop } from "../factory";
 
 interface ScrollbarElement extends HTMLElement {
   orientation: "horizontal" | "vertical" | "both";
@@ -6,6 +6,7 @@ interface ScrollbarElement extends HTMLElement {
 
 defineComponent({
   tag: "w-scrollbar",
+  description: "A keyboard-focusable scroll container",
 
   styles: `
     w-scrollbar { display: block; }
@@ -14,7 +15,16 @@ defineComponent({
     w-scrollbar[orientation="both"]       { overflow: auto; }
   `,
 
-  props: [{ name: "orientation", type: String, default: "vertical" }],
+  props: [
+    prop.oneOf(
+      "orientation",
+      ["horizontal", "vertical", "both"],
+      "vertical",
+      "Axis that scrolls",
+    ),
+  ],
+
+  emits: {},
 
   aria: {
     role: "none",

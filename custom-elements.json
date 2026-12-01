@@ -101,6 +101,7 @@
           "customElement": true,
           "name": "WAspectRatio",
           "tagName": "w-aspect-ratio",
+          "description": "A container that keeps its content at a fixed aspect ratio",
           "attributes": [
             {
               "name": "ratio",
@@ -108,7 +109,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"1/1\""
+              "default": "\"1/1\"",
+              "description": "Aspect ratio as width/height or a decimal"
             }
           ],
           "members": [
@@ -119,7 +121,14 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"1/1\""
+              "default": "\"1/1\"",
+              "description": "Aspect ratio as width/height or a decimal"
+            }
+          ],
+          "slots": [
+            {
+              "name": "body",
+              "description": "Content sized to the ratio"
             }
           ]
         },
@@ -128,6 +137,7 @@
           "customElement": true,
           "name": "WAvatar",
           "tagName": "w-avatar",
+          "description": "A user image with a text fallback",
           "attributes": [
             {
               "name": "src",
@@ -135,7 +145,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Image URL"
             },
             {
               "name": "fallback",
@@ -143,23 +154,26 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Text shown when the image is missing or fails to load"
             },
             {
               "name": "size",
               "fieldName": "size",
               "type": {
-                "text": "string"
+                "text": "\"small\" | \"medium\" | \"large\""
               },
-              "default": "\"medium\""
+              "default": "\"medium\"",
+              "description": "Size variant"
             },
             {
               "name": "shape",
               "fieldName": "shape",
               "type": {
-                "text": "string"
+                "text": "\"circle\" | \"square\" | \"rounded\""
               },
-              "default": "\"circle\""
+              "default": "\"circle\"",
+              "description": "Corner shape"
             },
             {
               "name": "decorative",
@@ -167,7 +181,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Hides the avatar from assistive technology"
             },
             {
               "name": "label",
@@ -175,7 +190,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Accessible label (sets aria-label)"
             }
           ],
           "members": [
@@ -186,7 +202,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Image URL"
             },
             {
               "kind": "field",
@@ -195,25 +212,28 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Text shown when the image is missing or fails to load"
             },
             {
               "kind": "field",
               "name": "size",
               "attribute": "size",
               "type": {
-                "text": "string"
+                "text": "\"small\" | \"medium\" | \"large\""
               },
-              "default": "\"medium\""
+              "default": "\"medium\"",
+              "description": "Size variant"
             },
             {
               "kind": "field",
               "name": "shape",
               "attribute": "shape",
               "type": {
-                "text": "string"
+                "text": "\"circle\" | \"square\" | \"rounded\""
               },
-              "default": "\"circle\""
+              "default": "\"circle\"",
+              "description": "Corner shape"
             },
             {
               "kind": "field",
@@ -222,7 +242,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Hides the avatar from assistive technology"
             },
             {
               "kind": "field",
@@ -231,7 +252,18 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Accessible label (sets aria-label)"
+            }
+          ],
+          "slots": [
+            {
+              "name": "img",
+              "description": "Custom image element, used instead of src"
+            },
+            {
+              "name": "alt",
+              "description": "Custom fallback content, shown when the image is missing or fails to load"
             }
           ]
         },
@@ -303,6 +335,7 @@
           "customElement": true,
           "name": "WCarousel",
           "tagName": "w-carousel",
+          "description": "A slideshow that shows one slide at a time",
           "attributes": [
             {
               "name": "label",
@@ -310,7 +343,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"Carousel\""
+              "default": "\"Carousel\"",
+              "description": "Accessible label (sets aria-label)"
             },
             {
               "name": "current",
@@ -318,7 +352,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "0"
+              "default": "0",
+              "description": "Index of the visible slide"
             },
             {
               "name": "autoplay",
@@ -326,7 +361,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Advances slides automatically"
             },
             {
               "name": "interval",
@@ -334,7 +370,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "5000"
+              "default": "5000",
+              "description": "Autoplay delay in milliseconds"
             },
             {
               "name": "loop",
@@ -342,7 +379,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Wraps from the last slide to the first and back"
             }
           ],
           "members": [
@@ -353,7 +391,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"Carousel\""
+              "default": "\"Carousel\"",
+              "description": "Accessible label (sets aria-label)"
             },
             {
               "kind": "field",
@@ -362,7 +401,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "0"
+              "default": "0",
+              "description": "Index of the visible slide"
             },
             {
               "kind": "field",
@@ -371,7 +411,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Advances slides automatically"
             },
             {
               "kind": "field",
@@ -380,7 +421,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "5000"
+              "default": "5000",
+              "description": "Autoplay delay in milliseconds"
             },
             {
               "kind": "field",
@@ -389,7 +431,39 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Wraps from the last slide to the first and back"
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "description": "Fired when the visible slide changes",
+              "type": {
+                "text": "CustomEvent<{ current: number; previous: number; slide: HTMLElement }>"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "body",
+              "description": "Main content area"
+            },
+            {
+              "name": "item",
+              "description": "Carousel slide"
+            },
+            {
+              "name": "prev",
+              "description": "Button that shows the previous slide"
+            },
+            {
+              "name": "next",
+              "description": "Button that shows the next slide"
+            },
+            {
+              "name": "dots",
+              "description": "Container for the pagination dots"
             }
           ]
         },
@@ -1046,6 +1120,7 @@
           "customElement": true,
           "name": "WLink",
           "tagName": "w-link",
+          "description": "A styled anchor with external and disabled handling",
           "attributes": [
             {
               "name": "href",
@@ -1053,7 +1128,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Link destination"
             },
             {
               "name": "external",
@@ -1061,7 +1137,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Opens the link in a new tab with rel noopener noreferrer"
             },
             {
               "name": "disabled",
@@ -1069,15 +1146,17 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Disables the link"
             },
             {
               "name": "variant",
               "fieldName": "variant",
               "type": {
-                "text": "string"
+                "text": "\"default\" | \"subtle\" | \"underline\""
               },
-              "default": "\"default\""
+              "default": "\"default\"",
+              "description": "Link style"
             }
           ],
           "members": [
@@ -1088,7 +1167,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Link destination"
             },
             {
               "kind": "field",
@@ -1097,7 +1177,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Opens the link in a new tab with rel noopener noreferrer"
             },
             {
               "kind": "field",
@@ -1106,16 +1187,18 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Disables the link"
             },
             {
               "kind": "field",
               "name": "variant",
               "attribute": "variant",
               "type": {
-                "text": "string"
+                "text": "\"default\" | \"subtle\" | \"underline\""
               },
-              "default": "\"default\""
+              "default": "\"default\"",
+              "description": "Link style"
             }
           ]
         },
@@ -1689,14 +1772,16 @@
           "customElement": true,
           "name": "WScrollbar",
           "tagName": "w-scrollbar",
+          "description": "A keyboard-focusable scroll container",
           "attributes": [
             {
               "name": "orientation",
               "fieldName": "orientation",
               "type": {
-                "text": "string"
+                "text": "\"horizontal\" | \"vertical\" | \"both\""
               },
-              "default": "\"vertical\""
+              "default": "\"vertical\"",
+              "description": "Axis that scrolls"
             }
           ],
           "members": [
@@ -1705,9 +1790,10 @@
               "name": "orientation",
               "attribute": "orientation",
               "type": {
-                "text": "string"
+                "text": "\"horizontal\" | \"vertical\" | \"both\""
               },
-              "default": "\"vertical\""
+              "default": "\"vertical\"",
+              "description": "Axis that scrolls"
             }
           ]
         },
@@ -1845,14 +1931,16 @@
           "customElement": true,
           "name": "WSeparator",
           "tagName": "w-separator",
+          "description": "A visual divider between content",
           "attributes": [
             {
               "name": "orientation",
               "fieldName": "orientation",
               "type": {
-                "text": "string"
+                "text": "\"horizontal\" | \"vertical\""
               },
-              "default": "\"horizontal\""
+              "default": "\"horizontal\"",
+              "description": "Separator direction"
             },
             {
               "name": "decorative",
@@ -1860,7 +1948,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Hides the separator from assistive technology"
             }
           ],
           "members": [
@@ -1869,9 +1958,10 @@
               "name": "orientation",
               "attribute": "orientation",
               "type": {
-                "text": "string"
+                "text": "\"horizontal\" | \"vertical\""
               },
-              "default": "\"horizontal\""
+              "default": "\"horizontal\"",
+              "description": "Separator direction"
             },
             {
               "kind": "field",
@@ -1880,7 +1970,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Hides the separator from assistive technology"
             }
           ]
         },
@@ -1889,6 +1980,7 @@
           "customElement": true,
           "name": "WSlot",
           "tagName": "w-slot",
+          "description": "The named slot container used inside waria components",
           "attributes": [
             {
               "name": "trigger",
@@ -1896,7 +1988,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Element that opens or toggles the component"
             },
             {
               "name": "body",
@@ -1904,7 +1997,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Main content area"
             },
             {
               "name": "close",
@@ -1912,7 +2006,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Element that closes the component"
             },
             {
               "name": "item",
@@ -1920,7 +2015,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Repeated item"
             },
             {
               "name": "label",
@@ -1928,7 +2024,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Visible label"
             },
             {
               "name": "docs",
@@ -1936,7 +2033,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Documentation or help content"
             },
             {
               "name": "icon",
@@ -1944,7 +2042,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Icon content"
             },
             {
               "name": "head",
@@ -1952,7 +2051,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Header content"
             },
             {
               "name": "foot",
@@ -1960,7 +2060,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Footer content"
             },
             {
               "name": "opt",
@@ -1968,7 +2069,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Selectable option"
             },
             {
               "name": "sep",
@@ -1976,7 +2078,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Separator between items"
             },
             {
               "name": "msg",
@@ -1984,7 +2087,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Message content"
             },
             {
               "name": "list",
@@ -1992,7 +2096,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Container for the tabs"
             },
             {
               "name": "tab",
@@ -2000,7 +2105,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Tab button"
             },
             {
               "name": "panels",
@@ -2008,7 +2114,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Container for the tab panels"
             },
             {
               "name": "panel",
@@ -2016,7 +2123,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Tab panel content"
             },
             {
               "name": "prev",
@@ -2024,7 +2132,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Previous control"
             },
             {
               "name": "next",
@@ -2032,7 +2141,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Next control"
             },
             {
               "name": "dots",
@@ -2040,7 +2150,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Container for the pagination dots"
             },
             {
               "name": "dot",
@@ -2048,7 +2159,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Pagination dot"
             },
             {
               "name": "cell",
@@ -2056,7 +2168,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Grid cell"
             },
             {
               "name": "row",
@@ -2064,7 +2177,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Grid row"
             },
             {
               "name": "knob",
@@ -2072,7 +2186,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Draggable thumb"
             },
             {
               "name": "fill",
@@ -2080,7 +2195,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Filled portion of the track"
             },
             {
               "name": "rail",
@@ -2088,7 +2204,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Track the knob moves along"
             },
             {
               "name": "input",
@@ -2096,7 +2213,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Text input element"
             },
             {
               "name": "value",
@@ -2104,7 +2222,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Displayed value"
             },
             {
               "name": "up",
@@ -2112,7 +2231,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Increment control"
             },
             {
               "name": "down",
@@ -2120,7 +2240,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Decrement control"
             },
             {
               "name": "menu",
@@ -2128,7 +2249,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Menu content"
             },
             {
               "name": "img",
@@ -2136,7 +2258,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Image element"
             },
             {
               "name": "alt",
@@ -2144,7 +2267,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Alternative content"
             },
             {
               "name": "sub",
@@ -2152,7 +2276,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Nested submenu or sub content"
             }
           ],
           "members": [
@@ -2163,7 +2288,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Element that opens or toggles the component"
             },
             {
               "kind": "field",
@@ -2172,7 +2298,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Main content area"
             },
             {
               "kind": "field",
@@ -2181,7 +2308,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Element that closes the component"
             },
             {
               "kind": "field",
@@ -2190,7 +2318,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Repeated item"
             },
             {
               "kind": "field",
@@ -2199,7 +2328,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Visible label"
             },
             {
               "kind": "field",
@@ -2208,7 +2338,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Documentation or help content"
             },
             {
               "kind": "field",
@@ -2217,7 +2348,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Icon content"
             },
             {
               "kind": "field",
@@ -2226,7 +2358,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Header content"
             },
             {
               "kind": "field",
@@ -2235,7 +2368,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Footer content"
             },
             {
               "kind": "field",
@@ -2244,7 +2378,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Selectable option"
             },
             {
               "kind": "field",
@@ -2253,7 +2388,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Separator between items"
             },
             {
               "kind": "field",
@@ -2262,7 +2398,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Message content"
             },
             {
               "kind": "field",
@@ -2271,7 +2408,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Container for the tabs"
             },
             {
               "kind": "field",
@@ -2280,7 +2418,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Tab button"
             },
             {
               "kind": "field",
@@ -2289,7 +2428,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Container for the tab panels"
             },
             {
               "kind": "field",
@@ -2298,7 +2438,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Tab panel content"
             },
             {
               "kind": "field",
@@ -2307,7 +2448,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Previous control"
             },
             {
               "kind": "field",
@@ -2316,7 +2458,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Next control"
             },
             {
               "kind": "field",
@@ -2325,7 +2468,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Container for the pagination dots"
             },
             {
               "kind": "field",
@@ -2334,7 +2478,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Pagination dot"
             },
             {
               "kind": "field",
@@ -2343,7 +2488,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Grid cell"
             },
             {
               "kind": "field",
@@ -2352,7 +2498,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Grid row"
             },
             {
               "kind": "field",
@@ -2361,7 +2508,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Draggable thumb"
             },
             {
               "kind": "field",
@@ -2370,7 +2518,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Filled portion of the track"
             },
             {
               "kind": "field",
@@ -2379,7 +2528,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Track the knob moves along"
             },
             {
               "kind": "field",
@@ -2388,7 +2538,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Text input element"
             },
             {
               "kind": "field",
@@ -2397,7 +2548,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Displayed value"
             },
             {
               "kind": "field",
@@ -2406,7 +2558,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Increment control"
             },
             {
               "kind": "field",
@@ -2415,7 +2568,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Decrement control"
             },
             {
               "kind": "field",
@@ -2424,7 +2578,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Menu content"
             },
             {
               "kind": "field",
@@ -2433,7 +2588,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Image element"
             },
             {
               "kind": "field",
@@ -2442,7 +2598,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Alternative content"
             },
             {
               "kind": "field",
@@ -2451,7 +2608,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Nested submenu or sub content"
             }
           ]
         },
@@ -2623,14 +2781,16 @@
           "customElement": true,
           "name": "WSplit",
           "tagName": "w-split",
+          "description": "Resizable panes divided by draggable handles",
           "attributes": [
             {
               "name": "direction",
               "fieldName": "direction",
               "type": {
-                "text": "string"
+                "text": "\"horizontal\" | \"vertical\""
               },
-              "default": "\"horizontal\""
+              "default": "\"horizontal\"",
+              "description": "Split direction"
             },
             {
               "name": "min",
@@ -2638,7 +2798,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "0"
+              "default": "0",
+              "description": "Default minimum pane size in pixels"
             },
             {
               "name": "step",
@@ -2646,7 +2807,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "10"
+              "default": "10",
+              "description": "Keyboard resize step in pixels"
             }
           ],
           "members": [
@@ -2655,9 +2817,10 @@
               "name": "direction",
               "attribute": "direction",
               "type": {
-                "text": "string"
+                "text": "\"horizontal\" | \"vertical\""
               },
-              "default": "\"horizontal\""
+              "default": "\"horizontal\"",
+              "description": "Split direction"
             },
             {
               "kind": "field",
@@ -2666,7 +2829,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "0"
+              "default": "0",
+              "description": "Default minimum pane size in pixels"
             },
             {
               "kind": "field",
@@ -2675,7 +2839,23 @@
               "type": {
                 "text": "number"
               },
-              "default": "10"
+              "default": "10",
+              "description": "Keyboard resize step in pixels"
+            }
+          ],
+          "events": [
+            {
+              "name": "resize",
+              "description": "Fired after a pane resize ends",
+              "type": {
+                "text": "CustomEvent<{ sizes: unknown }>"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "item",
+              "description": "Resizable pane"
             }
           ]
         },

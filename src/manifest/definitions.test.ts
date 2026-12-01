@@ -14,7 +14,21 @@ const CONVERTED = [
   "w-nav",
   "w-toolbar",
   "w-view",
+  "w-aspect-ratio",
+  "w-avatar",
+  "w-carousel",
+  "w-link",
+  "w-scrollbar",
+  "w-separator",
+  "w-split",
+  "w-slot",
 ];
+
+/** Slot references in a component's source that are not slots it owns. */
+const IGNORED_SLOTS: Record<string, string[]> = {
+  // w-slot only mentions w-slot[trigger] in its usage doc comment
+  "w-slot": ["trigger"],
+};
 
 const SOURCES = import.meta.glob<string>("../components/*.ts", {
   query: "?raw",
@@ -92,6 +106,7 @@ describe.each(CONVERTED)("%s metadata", (tag) => {
   it("declares every referenced slot", () => {
     const declared = slotNames(def);
     for (const name of referencedSlots(src)) {
+      if (IGNORED_SLOTS[tag]?.includes(name)) continue;
       expect(declared, `${tag} uses slot "${name}"`).toContain(name);
     }
   });

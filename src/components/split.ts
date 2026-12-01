@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { defineComponent, event, prop } from "../factory";
 import { SLOT, ARIA } from "../constants";
 import { ensureId } from "../aria";
 
@@ -22,6 +22,7 @@ const RESIZER_SIZE = 8;
 
 defineComponent({
   tag: "w-split",
+  description: "Resizable panes divided by draggable handles",
 
   styles: `
     w-split { display: grid; --w-split-template: 1fr; }
@@ -39,10 +40,16 @@ defineComponent({
   `,
 
   props: [
-    { name: "direction", type: String, default: "horizontal" },
-    { name: "min", type: Number, default: 0 },
-    { name: "step", type: Number, default: 10 },
+    prop.oneOf("direction", ["horizontal", "vertical"], "horizontal", "Split direction"),
+    prop.number("min", "Default minimum pane size in pixels"),
+    prop.number("step", "Keyboard resize step in pixels", 10),
   ],
+
+  emits: {
+    resize: event("Fired after a pane resize ends", { sizes: "unknown" }),
+  },
+
+  slots: [["item", "Resizable pane"]],
 
   children: {
     panes: { selector: SLOT.item, multiple: true, observe: true },

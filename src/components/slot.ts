@@ -1,4 +1,5 @@
-import { defineComponent } from "../factory";
+import { defineComponent, prop } from "../factory";
+import { SLOT_DESCRIPTIONS } from "../factory/api/slots";
 
 /**
  * w-slot - A slot container component for waria
@@ -15,53 +16,17 @@ import { defineComponent } from "../factory";
  */
 defineComponent({
   tag: "w-slot",
+  description: "The named slot container used inside waria components",
 
   styles: `
     w-slot { display: contents; }
   `,
 
-  props: [
-    // Universal slots (12)
-    { name: "trigger", type: Boolean, default: false },
-    { name: "body", type: Boolean, default: false },
-    { name: "close", type: Boolean, default: false },
-    { name: "item", type: Boolean, default: false },
-    { name: "label", type: Boolean, default: false },
-    { name: "docs", type: Boolean, default: false },
-    { name: "icon", type: Boolean, default: false },
-    { name: "head", type: Boolean, default: false },
-    { name: "foot", type: Boolean, default: false },
-    { name: "opt", type: Boolean, default: false },
-    { name: "sep", type: Boolean, default: false },
-    { name: "msg", type: Boolean, default: false },
-    // Tabs slots (4)
-    { name: "list", type: Boolean, default: false },
-    { name: "tab", type: Boolean, default: false },
-    { name: "panels", type: Boolean, default: false },
-    { name: "panel", type: Boolean, default: false },
-    // Carousel slots (4)
-    { name: "prev", type: Boolean, default: false },
-    { name: "next", type: Boolean, default: false },
-    { name: "dots", type: Boolean, default: false },
-    { name: "dot", type: Boolean, default: false },
-    // Grid slots (2)
-    { name: "cell", type: Boolean, default: false },
-    { name: "row", type: Boolean, default: false },
-    // Range slots (3)
-    { name: "knob", type: Boolean, default: false },
-    { name: "fill", type: Boolean, default: false },
-    { name: "rail", type: Boolean, default: false },
-    // Spinbutton slots (4)
-    { name: "input", type: Boolean, default: false },
-    { name: "value", type: Boolean, default: false },
-    { name: "up", type: Boolean, default: false },
-    { name: "down", type: Boolean, default: false },
-    // Other slots (4)
-    { name: "menu", type: Boolean, default: false },
-    { name: "img", type: Boolean, default: false },
-    { name: "alt", type: Boolean, default: false },
-    { name: "sub", type: Boolean, default: false },
-  ],
+  props: Object.entries(SLOT_DESCRIPTIONS).map(([name, description]) =>
+    prop.boolean(name, description),
+  ),
+
+  emits: {},
 
   // No setup needed: layout is owned by the @layer waria stylesheet
   // (display: contents on w-slot keeps it transparent for layout purposes).

@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { common, defineComponent, prop } from "../factory";
 import { ARIA } from "../constants";
 
 interface SeparatorElement extends HTMLElement {
@@ -8,6 +8,7 @@ interface SeparatorElement extends HTMLElement {
 
 defineComponent({
   tag: "w-separator",
+  description: "A visual divider between content",
 
   styles: `
     w-separator { display: block; flex-shrink: 0; background: currentColor; opacity: 0.2; }
@@ -16,9 +17,11 @@ defineComponent({
   `,
 
   props: [
-    { name: "orientation", type: String, default: "horizontal" },
-    { name: "decorative", type: Boolean, default: false },
+    common.orientation("horizontal", "Separator direction"),
+    prop.boolean("decorative", "Hides the separator from assistive technology"),
   ],
+
+  emits: {},
 
   setup(ctx) {
     const el = ctx.element as unknown as SeparatorElement;

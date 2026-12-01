@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { common, defineComponent, prop } from "../factory";
 import { observeAttributes } from "../core/observe";
 import { SLOT, ARIA } from "../constants";
 
@@ -13,6 +13,7 @@ interface AvatarElement extends HTMLElement {
 
 defineComponent({
   tag: "w-avatar",
+  description: "A user image with a text fallback",
 
   styles: `
     w-avatar {
@@ -42,13 +43,20 @@ defineComponent({
   `,
 
   props: [
-    { name: "src", type: String, default: "" },
-    { name: "fallback", type: String, default: "" },
-    { name: "size", type: String, default: "medium" },
-    { name: "shape", type: String, default: "circle" },
-    { name: "decorative", type: Boolean, default: false },
-    { name: "label", type: String, default: "" },
+    prop.string("src", "Image URL"),
+    prop.string("fallback", "Text shown when the image is missing or fails to load"),
+    prop.oneOf("size", ["small", "medium", "large"], "medium", "Size variant"),
+    prop.oneOf("shape", ["circle", "square", "rounded"], "circle", "Corner shape"),
+    prop.boolean("decorative", "Hides the avatar from assistive technology"),
+    common.label("Accessible label (sets aria-label)"),
   ],
+
+  slots: [
+    ["img", "Custom image element, used instead of src"],
+    ["alt", "Custom fallback content, shown when the image is missing or fails to load"],
+  ],
+
+  emits: {},
 
   children: {
     image: SLOT.img,

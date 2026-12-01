@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { common, defineComponent, prop } from "../factory";
 import { ARIA } from "../constants";
 import { forwardClasses } from "../core/forward-class";
 
@@ -11,6 +11,7 @@ interface LinkElement extends HTMLElement {
 
 defineComponent({
   tag: "w-link",
+  description: "A styled anchor with external and disabled handling",
 
   styles: `
     w-link { display: inline; }
@@ -25,11 +26,13 @@ defineComponent({
   `,
 
   props: [
-    { name: "href", type: String, default: "" },
-    { name: "external", type: Boolean, default: false },
-    { name: "disabled", type: Boolean, default: false },
-    { name: "variant", type: String, default: "default" },
+    prop.string("href", "Link destination"),
+    prop.boolean("external", "Opens the link in a new tab with rel noopener noreferrer"),
+    common.disabled("Disables the link"),
+    prop.oneOf("variant", ["default", "subtle", "underline"], "default", "Link style"),
   ],
+
+  emits: {},
 
   setup(ctx) {
     const el = ctx.element as unknown as LinkElement;
