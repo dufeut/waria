@@ -121,6 +121,17 @@ Or use `addEventListener`:
 dialog.addEventListener("open", (e) => console.log("opened"));
 ```
 
+## Editor & framework support
+
+Waria ships a Custom Elements Manifest plus generated typings and editor data:
+
+- **JSX** (Preact, React, Solid 1.x): `import "@dufeut/waria/jsx"`
+- **Vue**: `import "@dufeut/waria/vue"`
+- **VS Code**: add `./node_modules/@dufeut/waria/dist/vscode.html-custom-data.json` to `html.customData`
+- **JetBrains**: reads `web-types.json` automatically
+
+See [TypeScript & Editors](https://dufeut.github.io/waria/docs/concepts/typescript-and-editors) for details and limitations.
+
 ## Components
 
 | Category   | Components                                                                 |

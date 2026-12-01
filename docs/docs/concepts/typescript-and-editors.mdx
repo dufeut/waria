@@ -1,0 +1,69 @@
+---
+sidebar_position: 4
+title: TypeScript & Editors
+---
+
+# TypeScript & Editors
+
+Waria publishes machine-readable descriptions of every component, generated from the same definitions that build the elements. Editors and type checkers use them for autocomplete, attribute validation and event typing, with no handwritten typings to maintain.
+
+## The manifest
+
+The package ships a standard [Custom Elements Manifest](https://github.com/webcomponents/custom-elements-manifest) at `@dufeut/waria/custom-elements.json`. `package.json` points to it through the `customElements` field, which is how tools discover it:
+
+```json
+{
+  "customElements": "dist/custom-elements.json",
+  "web-types": "dist/web-types.json"
+}
+```
+
+Editors with a Custom Elements language server read the manifest directly, so nothing needs configuring. The API tables in these docs are rendered from the same file.
+
+## JSX: Preact, React and Solid
+
+Import the typings once, anywhere in your project, for example in a `.d.ts` file or your entry module:
+
+```ts
+import "@dufeut/waria/jsx";
+```
+
+All `w-*` tags then type-check in JSX, with exact prop and event types:
+
+```tsx
+<w-split direction="vertical" min={10} onresize={(e) => console.log(e.detail.sizes)} />
+```
+
+Invalid values such as `direction="diagonal"` are reported as errors.
+
+## Vue
+
+```ts
+import "@dufeut/waria/vue";
+```
+
+This registers the `w-*` elements as global components, with typed props and events.
+
+## VS Code
+
+Point VS Code at the generated HTML data in `.vscode/settings.json`:
+
+```json
+{
+  "html.customData": [
+    "./node_modules/@dufeut/waria/dist/vscode.html-custom-data.json"
+  ]
+}
+```
+
+You get tag, attribute and value completion plus hover docs in HTML files.
+
+## JetBrains IDEs
+
+WebStorm and other JetBrains IDEs read `web-types.json` automatically through the `web-types` field in `package.json`. No setup is required.
+
+## Limitations
+
+- **Solid:** only Solid 1.x works, because the augmentation targets `solid-js`. Your app must import `solid-js` somewhere, which normal apps do. Solid 2.x moved JSX to `@solidjs/web` and is not covered yet.
+- **One framework per project:** importing both `@dufeut/waria/jsx` and `@dufeut/waria/vue` may conflict, because both augment the global `JSX.IntrinsicElements`. Import only the one for your framework.
+- **Refs:** element `ref`s are typed as the generic component interface, not per-element classes. Props and events are typed exactly.
