@@ -20,7 +20,7 @@ defineComponent({
 
   styles: `
     w-grid[height] { display: block; overflow: auto; }
-    w-grid > w-slot[row] > * { display: flex; }
+    w-grid > w-slot[row] > :not([hidden]) { display: flex; }
     w-grid w-slot[cell] > * { flex: 1; min-width: 0; }
     w-grid > w-slot[row][sticky] > * {
       position: sticky; top: 0; z-index: 1;

@@ -402,14 +402,16 @@ export function defineComponent<
 >(schema: ComponentSchema<T, E>): void {
   definitions.push(schema as unknown as ComponentSchema);
 
-  if (schema.styles) {
-    if (initialized && wariaSheet) {
-      // Library already running — append to the live stylesheet.
-      appendToWariaSheet(schema.styles);
-    } else {
-      // Queue for the first init() flush.
-      pendingStyles.push(schema.styles);
-    }
+  // Author-origin `display` on a host (even `display: contents` on w-slot)
+  // beats the UA's `[hidden] { display: none }`, so every host needs its own
+  // hidden rule. hidden="until-found" is left to the browser.
+  const css = `${schema.tag}[hidden]:not([hidden="until-found"]) { display: none; }\n${schema.styles ?? ""}`;
+  if (initialized && wariaSheet) {
+    // Library already running — append to the live stylesheet.
+    appendToWariaSheet(css);
+  } else {
+    // Queue for the first init() flush.
+    pendingStyles.push(css);
   }
 
   if (initialized) {

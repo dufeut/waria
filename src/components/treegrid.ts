@@ -18,7 +18,7 @@ defineComponent({
 
   styles: `
     w-treegrid[height] { display: block; overflow: auto; }
-    w-treegrid > w-slot[row] > * { display: flex; }
+    w-treegrid > w-slot[row] > :not([hidden]) { display: flex; }
     w-treegrid w-slot[cell] > * { flex: 1; min-width: 0; }
     w-treegrid > w-slot[row][sticky] > * {
       position: sticky; top: 0; z-index: 1;
