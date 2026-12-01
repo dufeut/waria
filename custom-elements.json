@@ -2846,7 +2846,7 @@
           "events": [
             {
               "name": "resize",
-              "description": "Fired after a pane resize ends",
+              "description": "Fired after a pointer drag ends; sizes maps pane name to size",
               "type": {
                 "text": "CustomEvent<{ sizes: unknown }>"
               }

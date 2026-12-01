@@ -22,6 +22,7 @@ defineComponent({
     w-slot { display: contents; }
   `,
 
+  // Order follows SLOT_DESCRIPTIONS key order; the baseline test pins it
   props: Object.entries(SLOT_DESCRIPTIONS).map(([name, description]) =>
     prop.boolean(name, description),
   ),

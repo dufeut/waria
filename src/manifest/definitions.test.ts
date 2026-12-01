@@ -24,12 +24,6 @@ const CONVERTED = [
   "w-slot",
 ];
 
-/** Slot references in a component's source that are not slots it owns. */
-const IGNORED_SLOTS: Record<string, string[]> = {
-  // w-slot only mentions w-slot[trigger] in its usage doc comment
-  "w-slot": ["trigger"],
-};
-
 const SOURCES = import.meta.glob<string>("../components/*.ts", {
   query: "?raw",
   import: "default",
@@ -49,13 +43,20 @@ function matchAll(src: string, re: RegExp): string[] {
   return [...src.matchAll(re)].map((m) => m[1]);
 }
 
+/** Source with block and line comments removed (keeps `://` inside URLs). */
+function stripComments(src: string): string {
+  return src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|\s)\/\/.*$/gm, "$1");
+}
+
 /** Event names passed to ctx.emit as string literals. */
-function emittedEvents(src: string): Set<string> {
+function emittedEvents(source: string): Set<string> {
+  const src = stripComments(source);
   return new Set(matchAll(src, /emit\("([^"]+)"/g));
 }
 
 /** Slot names referenced via SLOT.x, a raw w-slot[x] selector, or querySlot("x"). */
-function referencedSlots(src: string): Set<string> {
+function referencedSlots(source: string): Set<string> {
+  const src = stripComments(source);
   const names = [
     ...matchAll(src, /SLOT\.(\w+)/g),
     ...matchAll(src, /w-slot\[(\w+)\]/g),
@@ -106,7 +107,6 @@ describe.each(CONVERTED)("%s metadata", (tag) => {
   it("declares every referenced slot", () => {
     const declared = slotNames(def);
     for (const name of referencedSlots(src)) {
-      if (IGNORED_SLOTS[tag]?.includes(name)) continue;
       expect(declared, `${tag} uses slot "${name}"`).toContain(name);
     }
   });
