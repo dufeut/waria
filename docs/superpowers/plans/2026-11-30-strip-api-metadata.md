@@ -1,5 +1,7 @@
 # Strip API Metadata Implementation Plan
 
+> **Superseded 2026-12-01.** The strip was removed: custom AST rewriting at build time was judged too fragile for ~4.4 kB gzip. API descriptions ship in the bundle.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Remove API description text (component and prop descriptions, `emits`, `slots`) from the shipped `dist/` bundles, leaving every generated output byte-identical.

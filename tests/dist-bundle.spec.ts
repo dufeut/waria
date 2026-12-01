@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { existsSync, readFileSync } from "node:fs";
 
 // Every other e2e test runs from source through the dev server; this is the
-// only check that the built bundle, with API metadata stripped, still works.
+// only check that the built, minified bundle still works.
 const BUNDLE = "dist/waria.iife.js";
 const BUILT = existsSync(BUNDLE);
 

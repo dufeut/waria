@@ -38,7 +38,7 @@
   "sideEffects": true,
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build && tsc -p tsconfig.build.json && node scripts/manifest.mjs --dist && node scripts/check-bundle-metadata.mjs",
+    "build": "tsc && vite build && tsc -p tsconfig.build.json && node scripts/manifest.mjs --dist",
     "preview": "vite preview",
     "test": "playwright test",
     "test:unit": "vitest run",
@@ -68,7 +68,6 @@
     "custom-element-vuejs-integration": "^1.4.0",
     "custom-elements-manifest": "^2.1.0",
     "esbuild": "0.25.12",
-    "magic-string": "^1.4.5",
     "preact": "^11.2.0",
     "terser": "^5.44.1",
     "typescript": "~5.9.3",

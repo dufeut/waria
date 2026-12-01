@@ -215,9 +215,6 @@ importers:
       esbuild:
         specifier: 0.25.12
         version: 0.25.12
-      magic-string:
-        specifier: ^1.4.5
-        version: 1.4.5
       preact:
         specifier: ^11.2.0
         version: 11.2.0

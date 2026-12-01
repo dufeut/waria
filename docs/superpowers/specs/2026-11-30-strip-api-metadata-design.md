@@ -1,5 +1,7 @@
 # Strip API metadata from the shipped bundle: design
 
+> **Superseded 2026-12-01.** The strip was removed: custom AST rewriting at build time was judged too fragile for ~4.4 kB gzip. API descriptions ship in the bundle.
+
 ## Intent
 
 The Custom Elements Manifest work put the API metadata (component and prop

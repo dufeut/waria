@@ -77,8 +77,9 @@ of the GitHub Release, above the generated list of changes.
 
 ### Changed
 
-- API descriptions are stripped from the shipped bundle:
-  `dist/index.js` is 122.57 kB / 32.56 kB gzip.
+- The build uses no custom code transforms and terser's default options
+  (no unsafe compression, no property mangling): `dist/index.js` is
+  136.62 kB / 37.01 kB gzip.
 
 ### Fixed
 
