@@ -30,7 +30,8 @@
     "build": "tsc && vite build && tsc -p tsconfig.build.json",
     "preview": "vite preview",
     "test": "playwright test",
-    "test:unit": "vitest run"
+    "test:unit": "vitest run",
+    "manifest": "node scripts/manifest.mjs"
   },
   "keywords": [
     "web-components",
