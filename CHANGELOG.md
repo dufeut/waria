@@ -60,6 +60,10 @@ of the GitHub Release, above the generated list of changes.
   hidden; waria's own `display` rules used to override the browser's
   `[hidden]` rule. Collapsed `w-treegrid` rows were visible unless the page
   added its own `[hidden] { display: none }`.
+- `w-avatar` with `src` no longer reloads its image forever. Each load
+  re-assigned the same `src`, which restarted the load (hundreds of
+  thousands of `load` events a second), kept the CPU busy and stopped the
+  page's `load` event from ever firing.
 
 ### Added
 

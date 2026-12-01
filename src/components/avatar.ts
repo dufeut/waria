@@ -100,7 +100,9 @@ defineComponent({
           el.insertBefore(imgElement, el.firstChild);
         }
 
-        imgElement.src = el.src;
+        // updateDisplay also runs from onload; re-assigning the same src
+        // restarts the load, which would fire onload again forever.
+        if (imgElement.getAttribute("src") !== el.src) imgElement.src = el.src;
         imgElement.hidden = imageFailed;
       } else if (imgElement && !el.src) {
         imgElement.remove();
