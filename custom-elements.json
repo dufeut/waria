@@ -249,7 +249,7 @@
                 "text": "string"
               },
               "default": "\"/\"",
-              "description": "Separator character between items"
+              "description": "Reserved; currently has no effect, use the sep slot"
             },
             {
               "name": "label",
@@ -270,7 +270,7 @@
                 "text": "string"
               },
               "default": "\"/\"",
-              "description": "Separator character between items"
+              "description": "Reserved; currently has no effect, use the sep slot"
             },
             {
               "kind": "field",
@@ -3076,7 +3076,7 @@
           "events": [
             {
               "name": "action",
-              "description": "Fired when a toolbar item is clicked",
+              "description": "Fired when a toolbar item is clicked; item is the item's slot name or null",
               "type": {
                 "text": "CustomEvent<{ item: unknown; element: HTMLElement }>"
               }

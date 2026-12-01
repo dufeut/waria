@@ -25,7 +25,7 @@ defineComponent({
   `,
 
   props: [
-    prop.string("separator", "Separator character between items", "/"),
+    prop.string("separator", "Reserved; currently has no effect, use the sep slot", "/"),
     common.label("Accessible label (defaults to \"Breadcrumb\")"),
   ],
 

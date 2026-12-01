@@ -24,7 +24,7 @@ defineComponent({
   ],
 
   emits: {
-    action: event("Fired when a toolbar item is clicked", {
+    action: event("Fired when a toolbar item is clicked; item is the item's slot name or null", {
       item: "unknown",
       element: "HTMLElement",
     }),
