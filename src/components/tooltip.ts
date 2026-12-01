@@ -18,7 +18,7 @@ defineComponent({
     common.placement("top"),
     prop.number("delay", "Delay in ms before showing on hover", 300),
     prop.number("closeDelay", "Delay in ms before hiding after the pointer leaves", 100),
-    prop.boolean("portal", "Render the tooltip content in a portal at the document body", true),
+    common.portal(true, "Render the tooltip content in a portal at the document body"),
   ],
 
   emits: {

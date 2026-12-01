@@ -46,7 +46,7 @@ defineComponent({
   ],
 
   emits: {
-    resize: event("Fired after a pointer drag ends; sizes maps pane name to size", { sizes: "unknown" }),
+    resize: event("Fired after a pointer drag ends; sizes maps pane name to size", { sizes: "Record<string, string>" }),
   },
 
   slots: [["item", "Resizable pane"]],

@@ -23,13 +23,13 @@ defineComponent({
     common.placement("bottom-start"),
     prop.boolean("persistent", "Prevents closing via outside click or Escape"),
     prop.boolean("closeOnSelect", "Closes the menu after an item is selected", true),
-    prop.boolean("portal", "Render the menu content in a portal at the document body", true),
+    common.portal(true, "Render the menu content in a portal at the document body"),
   ],
 
   emits: {
     ...emits.openClose(),
     select: event("Fired when an item is selected", {
-      item: "unknown",
+      item: "string | null",
       element: "HTMLElement",
     }),
   },

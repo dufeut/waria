@@ -34,8 +34,8 @@ defineComponent({
     prop.boolean("closeOnOutsideClick", "Closes the popover when clicking outside", true),
     prop.boolean("closeOnEscape", "Closes the popover when Escape is pressed", true),
     prop.boolean("returnFocus", "Returns focus to the previously focused element on close", true),
-    prop.boolean("portal", "Render the content in a portal; placement only applies when true", true),
-    common.label("Accessible label for the popover (sets aria-label on the content)"),
+    common.portal(true, "Render the content in a portal; placement only applies when true"),
+    common.label("", "Accessible label for the popover (sets aria-label on the content)"),
   ],
 
   emits: emits.openClose(),

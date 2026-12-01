@@ -1,4 +1,4 @@
-import { defineComponent, event, prop } from "../factory";
+import { common, defineComponent, event, prop } from "../factory";
 import { createRovingTabindex } from "../infra/focus";
 import { SLOT, ARIA, getSlotName } from "../constants";
 
@@ -22,11 +22,11 @@ defineComponent({
   `,
 
   props: [
-    prop.string("value", "Selected option name, or comma-separated names in checkbox mode"),
+    common.value("Selected option name, or comma-separated names in checkbox mode"),
     prop.oneOf("mode", ["radio", "checkbox"], "radio", "Selection mode: one option or many"),
-    prop.boolean("required", "Marks the group as required"),
-    prop.boolean("disabled", "Disables the group and all its options"),
-    prop.oneOf("orientation", ["horizontal", "vertical"], "vertical", "Layout orientation"),
+    common.required("Reserved; currently has no effect"),
+    common.disabled("Disables the group and all its options"),
+    common.orientation("vertical"),
   ],
 
   emits: {

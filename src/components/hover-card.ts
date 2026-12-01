@@ -18,7 +18,7 @@ defineComponent({
     common.placement("bottom"),
     prop.number("openDelay", "Delay in ms before showing on hover", 500),
     prop.number("closeDelay", "Delay in ms before hiding after the pointer leaves", 300),
-    prop.boolean("portal", "Render the card content in a portal at the document body", true),
+    common.portal(true, "Render the card content in a portal at the document body"),
   ],
 
   emits: {

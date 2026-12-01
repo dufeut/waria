@@ -37,14 +37,14 @@ export const prop = {
 
 export const common = {
   value: (description = "Current value") => prop.string("value", description),
-  label: (description = "Accessible label (sets aria-label)") =>
-    prop.string("label", description),
+  label: (def = "", description = "Accessible label (sets aria-label)") =>
+    prop.string("label", description, def),
   disabled: (description = "Disables the component") =>
     prop.boolean("disabled", description),
   open: (description = "Whether the component is open") =>
     prop.boolean("open", description),
-  portal: (description = "Render the content in a portal at the document body") =>
-    prop.boolean("portal", description),
+  portal: (def = false, description = "Render the content in a portal at the document body") =>
+    prop.boolean("portal", description, def),
   required: (description = "Marks the field as required") =>
     prop.boolean("required", description),
   name: (description = "Form field name") => prop.string("name", description),

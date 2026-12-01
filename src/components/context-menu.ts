@@ -16,14 +16,14 @@ defineComponent({
   props: [
     common.open("Whether the menu is open"),
     prop.boolean("closeOnSelect", "Closes the menu after an item is selected", true),
-    prop.boolean("portal", "Render the menu content in a portal at the document body", true),
+    common.portal(true, "Render the menu content in a portal at the document body"),
   ],
 
   emits: {
     open: event("Fired when the menu opens", { x: "number", y: "number" }),
     close: event("Fired when the menu closes"),
     select: event("Fired when an item is selected", {
-      item: "unknown",
+      item: "string | null",
       element: "HTMLElement",
     }),
   },

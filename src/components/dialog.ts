@@ -42,7 +42,7 @@ defineComponent({
     prop.boolean("closeOnEscape", "Closes the dialog when Escape is pressed", true),
     prop.boolean("closeOnOutsideClick", "Closes the dialog when clicking outside the content", true),
     prop.boolean("returnFocus", "Returns focus to the previously focused element on close", true),
-    common.label("Accessible label for the dialog (sets aria-label on the content)"),
+    common.label("", "Accessible label for the dialog (sets aria-label on the content)"),
   ],
 
   emits: emits.openClose(),

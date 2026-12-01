@@ -1,4 +1,4 @@
-import { defineComponent, event, prop } from "../factory";
+import { common, defineComponent, event, prop } from "../factory";
 import { setAriaLabel, ensureId, announcePolite } from "../aria";
 import { SLOT, ARIA, KEY } from "../constants";
 
@@ -34,7 +34,7 @@ defineComponent({
   `,
 
   props: [
-    prop.string("label", "Accessible label (sets aria-label)", "Carousel"),
+    common.label("Carousel"),
     prop.number("current", "Index of the visible slide"),
     prop.boolean("autoplay", "Advances slides automatically"),
     prop.number("interval", "Autoplay delay in milliseconds", 5000),

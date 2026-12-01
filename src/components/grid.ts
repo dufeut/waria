@@ -1,4 +1,4 @@
-import { defineComponent, event, prop } from "../factory";
+import { common, defineComponent, event, prop } from "../factory";
 import { setAriaLabel, ensureId } from "../aria";
 import { SLOT, ARIA, KEY } from "../constants";
 
@@ -29,7 +29,7 @@ defineComponent({
   `,
 
   props: [
-    prop.string("label", "Accessible label (sets aria-label)", "Grid"),
+    common.label("Grid"),
     prop.oneOf("selectionMode", ["none", "cell", "row"], "cell", "What receives aria-selected: the cell, the whole row, or nothing"),
     prop.boolean("multiSelect", "Allows several cells or rows to be selected at once"),
     // No default: with no height attribute the grid does not scroll
@@ -39,7 +39,7 @@ defineComponent({
   emits: {
     select: event("Fired when a cell or row is selected or toggled; row is null if the cell is outside a row, rowIndex and cellIndex are the grid's current focus indices", {
       cell: "HTMLElement",
-      row: "unknown",
+      row: "HTMLElement | null",
       rowIndex: "number",
       cellIndex: "number",
     }),

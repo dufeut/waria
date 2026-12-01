@@ -1,4 +1,4 @@
-import { defineComponent, prop } from "../factory";
+import { common, defineComponent, prop } from "../factory";
 import { ensureId } from "../aria";
 import { forwardClasses } from "../core/forward-class";
 
@@ -85,8 +85,8 @@ defineComponent({
 
   props: [
     prop.string("for", "Id of the labelled element, defaults to the next sibling field"),
-    prop.boolean("required", "Marks the field as required"),
-    prop.boolean("disabled", "Disables the label and click forwarding"),
+    common.required("Styling hook for a required marker; does not validate or set aria-required"),
+    common.disabled("Disables the label and click forwarding"),
   ],
 
   emits: {},

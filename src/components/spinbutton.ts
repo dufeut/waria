@@ -32,7 +32,7 @@ defineComponent({
     prop.number("max", "Maximum value", 100),
     prop.number("value", "Current value"),
     prop.number("step", "Increment per arrow key or button press", 1),
-    prop.number("pageStep", "Step multiplier for PageUp and PageDown", 10),
+    prop.number("pageStep", "Amount PageUp and PageDown change the value by", 10),
     common.disabled(),
     common.label(),
     common.name("Form field name for the hidden input"),

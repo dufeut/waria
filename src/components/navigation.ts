@@ -1,4 +1,4 @@
-import { common, defineComponent, emits, prop } from "../factory";
+import { common, defineComponent, emits } from "../factory";
 import { setAriaLabel } from "../aria";
 import { createRovingTabindex } from "../infra/focus";
 import { SLOT, KEY } from "../constants";
@@ -50,7 +50,7 @@ defineComponent({
   `,
 
   props: [
-    prop.string("label", "Accessible label", "Navigation"),
+    common.label("Navigation", "Accessible label"),
     common.orientation("horizontal", "Navigation layout"),
     common.value("Value of the active item"),
   ],

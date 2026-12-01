@@ -22,8 +22,8 @@ defineComponent({
     prop.oneOf("variant", ["info", "success", "warning", "error"], "info", "Toast type; warning and error are announced assertively"),
     prop.boolean("dismissible", "Declared for dismissible toasts; currently has no effect on behavior", true),
     prop.number("duration", "Auto-close delay in ms, 0 disables auto-close"),
-    prop.boolean("portal", "Render the toast in a portal at the document body", true),
-    common.label("Accessible label for the toast (sets aria-label)"),
+    common.portal(true, "Render the toast in a portal at the document body"),
+    common.label("", "Accessible label for the toast (sets aria-label)"),
   ],
 
   emits: emits.openClose(),

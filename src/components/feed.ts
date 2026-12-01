@@ -1,4 +1,4 @@
-import { defineComponent, prop } from "../factory";
+import { common, defineComponent, prop } from "../factory";
 import {
   setAriaLabel,
   setAriaLive,
@@ -24,7 +24,7 @@ defineComponent({
   `,
 
   props: [
-    prop.string("label", "Accessible label (sets aria-label)", "Feed"),
+    common.label("Feed"),
     prop.boolean("busy", "Marks the feed as busy (sets aria-busy)"),
     prop.boolean("loading", "Marks the feed as loading more items (sets aria-busy)"),
   ],

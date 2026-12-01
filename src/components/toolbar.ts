@@ -1,4 +1,4 @@
-import { common, defineComponent, event, prop } from "../factory";
+import { common, defineComponent, event } from "../factory";
 import { setAriaLabel, setAriaOrientation } from "../aria";
 import { createRovingTabindex } from "../infra/focus";
 import { SLOT, ARIA, KEY, getSlotName } from "../constants";
@@ -19,13 +19,13 @@ defineComponent({
   `,
 
   props: [
-    prop.string("label", "Accessible label", "Toolbar"),
+    common.label("Toolbar", "Accessible label"),
     common.orientation("horizontal", "Toolbar direction"),
   ],
 
   emits: {
     action: event("Fired when a toolbar item is clicked; item is the item's slot name or null", {
-      item: "unknown",
+      item: "string | null",
       element: "HTMLElement",
     }),
   },

@@ -1,4 +1,4 @@
-import { defineComponent, event, prop } from "../factory";
+import { common, defineComponent, event, prop } from "../factory";
 import { setAriaLabel, ensureId, announcePolite } from "../aria";
 import { SLOT, ARIA, KEY } from "../constants";
 
@@ -27,7 +27,7 @@ defineComponent({
   `,
 
   props: [
-    prop.string("label", "Accessible label (sets aria-label)", "Tree Grid"),
+    common.label("Tree Grid"),
     prop.oneOf("selectionMode", ["none", "single", "multiple"], "single", "How many rows can be selected"),
     // No default: with no height attribute the treegrid does not scroll
     prop.string("height", "CSS height, for example 240px; makes the treegrid scroll", null),

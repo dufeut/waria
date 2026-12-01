@@ -43,6 +43,12 @@ describe("common", () => {
     expect(common.label().description).toBeTruthy();
     expect(common.placement("bottom").default).toBe("bottom");
   });
+  it("takes the default value first, then an optional description", () => {
+    expect(common.label()).toMatchObject({ default: "", description: "Accessible label (sets aria-label)" });
+    expect(common.label("Grid", "Grid label")).toMatchObject({ default: "Grid", description: "Grid label" });
+    expect(common.portal().default).toBe(false);
+    expect(common.portal(true, "Portal it")).toMatchObject({ type: Boolean, default: true, description: "Portal it" });
+  });
 });
 
 describe("events", () => {

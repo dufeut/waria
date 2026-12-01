@@ -154,7 +154,7 @@ defineComponent({
 
   props: [
     prop.string("path", "URL path that activates this view"),
-    common.label("Accessible label (adds a region landmark)"),
+    common.label("", "Accessible label (adds a region landmark)"),
     prop.boolean("active", "Whether the view is currently visible"),
   ],
 

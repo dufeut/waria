@@ -33,7 +33,7 @@ defineComponent({
     common.disabled(),
     prop.boolean("persistent", "Keeps the dropdown open on outside click or Escape"),
     prop.string("placeholder", "Text shown when no option is selected", "Select..."),
-    prop.boolean("portal", "Render the listbox in a portal at the document body", true),
+    common.portal(true, "Render the listbox in a portal at the document body"),
     common.label(),
   ],
 

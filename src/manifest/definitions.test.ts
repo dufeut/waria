@@ -64,6 +64,14 @@ const ALL_TAGS = defs.map((d) => d.tag).sort();
 const DRY_PATTERNS: RegExp[] = [
   /\btype:\s*(String|Number|Boolean|Array|Object)\b/,
   /\.\.\.\s*(prop|common)\./,
+  // Shared props must go through their common.* helper.
+  /\bprop\.(boolean|string|number|oneOf)\(\s*"(portal|label|open|disabled|required|name|placement)"/,
+  /\bprop\.(boolean|string|number)\(\s*"orientation"/,
+  // common.orientation() only offers horizontal | vertical, so a wider value
+  // set (w-scrollbar adds "both") may use prop.oneOf.
+  /\bprop\.oneOf\(\s*"orientation",\s*\[\s*"horizontal",\s*"vertical"\s*\]/,
+  // common.value() is string-typed, so only a number-typed `value` may bypass it.
+  /\bprop\.(boolean|string|oneOf)\(\s*"value"/,
 ];
 const violatesDry = (src: string): boolean =>
   DRY_PATTERNS.some((re) => re.test(stripComments(src)));
@@ -79,6 +87,18 @@ describe("no hand-written props in component sources", () => {
     expect(violatesDry('{ ...prop.string("a", "b"), default: null }')).toBe(true);
     expect(violatesDry('{ ...common.open(), default: true }')).toBe(true);
     expect(violatesDry('prop.string("a", "b", null)')).toBe(false);
+  });
+
+  it("flags shared props that bypass common.* (self-test)", () => {
+    expect(violatesDry('prop.boolean("portal", "x", true)')).toBe(true);
+    expect(violatesDry('prop.string(\n  "label", "x", "Grid")')).toBe(true);
+    expect(violatesDry('prop.oneOf("orientation", ["horizontal", "vertical"], "vertical", "x")')).toBe(true);
+    expect(violatesDry('prop.string("orientation", "x")')).toBe(true);
+    expect(violatesDry('prop.oneOf(\n  "orientation",\n  ["horizontal", "vertical", "both"],')).toBe(false);
+    expect(violatesDry('prop.string("value", "x")')).toBe(true);
+    expect(violatesDry('prop.number("value", "x")')).toBe(false);
+    expect(violatesDry('prop.string("labelledby", "x")')).toBe(false);
+    expect(violatesDry('common.portal(true, "x")')).toBe(false);
   });
 
   it("every file that calls defineComponent is registered", () => {

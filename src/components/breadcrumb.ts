@@ -26,7 +26,7 @@ defineComponent({
 
   props: [
     prop.string("separator", "Reserved; currently has no effect, use the sep slot", "/"),
-    common.label("Accessible label (defaults to \"Breadcrumb\")"),
+    common.label("", "Accessible label (defaults to \"Breadcrumb\")"),
   ],
 
   emits: {},

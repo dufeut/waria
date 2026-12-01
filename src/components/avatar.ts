@@ -48,7 +48,7 @@ defineComponent({
     prop.oneOf("size", ["small", "medium", "large"], "medium", "Size variant"),
     prop.oneOf("shape", ["circle", "square", "rounded"], "circle", "Corner shape"),
     prop.boolean("decorative", "Hides the avatar from assistive technology"),
-    common.label("Accessible label (sets aria-label)"),
+    common.label(),
   ],
 
   slots: [
