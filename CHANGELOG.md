@@ -4,7 +4,7 @@ Notes for each release. Before tagging, rename `Unreleased` to the version
 (for example `## v0.1.7`): the release workflow puts that section at the top
 of the GitHub Release, above the generated list of changes.
 
-## Unreleased
+## v0.2.0
 
 ### Breaking
 
