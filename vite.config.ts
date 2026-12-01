@@ -13,7 +13,6 @@ export default defineConfig({
     lib: {
       entry: "src/index.ts",
       name: globalName,
-      formats: ["es", "iife"],
     },
     minify: "terser",
     target: "es2022",
