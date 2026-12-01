@@ -130,8 +130,8 @@ dialog.addEventListener("open", (e) => console.log("opened"));
 | Disclosure | Accordion, Collapsible, Tabs, Tree                                         |
 | Form       | Choice (Radio/Checkbox), Label, Range, Select, Spinbutton, Switch, Toggles |
 | Overlay    | Context Menu, Dialog, Hover Card, Menu, Popover, Toast, Tooltip            |
-| Feedback   | Progressbar                                                                |
-| Data       | Feed, Grid, Treegrid                                                       |
+| Feedback   | Feed, Progressbar                                                          |
+| Data       | Grid, Treegrid                                                             |
 
 ## License
 
