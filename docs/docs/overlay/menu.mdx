@@ -2,6 +2,8 @@
 sidebar_position: 4
 ---
 
+import ApiTable from "@site/src/components/ApiTable";
+
 # Menu
 
 Dropdown menus with nested submenus and keyboard navigation.
@@ -23,30 +25,15 @@ Dropdown menus with nested submenus and keyboard navigation.
 
 ## Props
 
-| Prop              | Type      | Default          | Description                                 |
-| ----------------- | --------- | ---------------- | ------------------------------------------- |
-| `open`            | `boolean` | `false`          | Whether the menu is open                    |
-| `placement`       | `string`  | `"bottom-start"` | Menu position relative to trigger           |
-| `persistent`      | `boolean` | `false`          | Prevent closing via Escape or outside click |
-| `close-on-select` | `boolean` | `true`           | Close menu when item is selected            |
-| `portal`          | `boolean` | `true`           | Teleport content to body for z-index safety |
+<ApiTable tag="w-menu" kind="props" />
 
 ## Slots
 
-| Slot      | Element   | Description                                  |
-| --------- | --------- | -------------------------------------------- |
-| `trigger` | Button    | Element that opens the menu                  |
-| `content` | Container | Menu container                               |
-| `item`    | Button    | Menu item (optionally with `name` attribute) |
-| `submenu` | Container | Nested submenu content                       |
+<ApiTable tag="w-menu" kind="slots" />
 
 ## Events
 
-| Event    | Detail              | Description                    |
-| -------- | ------------------- | ------------------------------ |
-| `open`   | -                   | Fired when menu opens          |
-| `close`  | -                   | Fired when menu closes         |
-| `select` | `{ item, element }` | Fired when an item is selected |
+<ApiTable tag="w-menu" kind="events" />
 
 ## Methods
 

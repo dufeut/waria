@@ -2,6 +2,8 @@
 sidebar_position: 3
 ---
 
+import ApiTable from "@site/src/components/ApiTable";
+
 # Tabs
 
 Tabbed interface with automatic or manual activation. Supports nested tabs without conflicts.
@@ -30,26 +32,15 @@ Tabbed interface with automatic or manual activation. Supports nested tabs witho
 
 ## Props
 
-| Prop          | Type                           | Default        | Description                 |
-| ------------- | ------------------------------ | -------------- | --------------------------- |
-| `value`       | `string`                       | `""`           | Currently selected tab name |
-| `orientation` | `"horizontal"` \| `"vertical"` | `"horizontal"` | Tab list orientation        |
-| `activation`  | `"automatic"` \| `"manual"`    | `"automatic"`  | When tabs activate          |
+<ApiTable tag="w-tabs" kind="props" />
 
 ## Slots
 
-| Slot     | Element   | Description                                                          |
-| -------- | --------- | -------------------------------------------------------------------- |
-| `list`   | Container | Wrapper for tab buttons (becomes tablist)                            |
-| `tab`    | Button    | Tab button inside `w-slot[list]` (requires `name` attribute)         |
-| `panels` | Container | Wrapper for all tab panels                                           |
-| `panel`  | Any       | Tab panel content inside `w-slot[panels]` (requires matching `name`) |
+<ApiTable tag="w-tabs" kind="slots" />
 
 ## Events
 
-| Event    | Detail      | Description                     |
-| -------- | ----------- | ------------------------------- |
-| `change` | `{ value }` | Fired when selected tab changes |
+<ApiTable tag="w-tabs" kind="events" />
 
 ## Methods
 

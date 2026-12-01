@@ -2,6 +2,8 @@
 sidebar_position: 15
 ---
 
+import ApiTable from "@site/src/components/ApiTable";
+
 # Spinbutton
 
 Numeric input with increment/decrement buttons.
@@ -18,28 +20,15 @@ Numeric input with increment/decrement buttons.
 
 ## Props
 
-| Prop       | Type      | Default | Description                |
-| ---------- | --------- | ------- | -------------------------- |
-| `value`    | `number`  | `0`     | Current value              |
-| `min`      | `number`  | `0`     | Minimum value              |
-| `max`      | `number`  | `100`   | Maximum value              |
-| `step`     | `number`  | `1`     | Increment/decrement amount |
-| `label`    | `string`  | `""`    | Accessible label           |
-| `disabled` | `boolean` | `false` | Disable input              |
+<ApiTable tag="w-spinbutton" kind="props" />
 
 ## Slots
 
-| Slot        | Element | Description              |
-| ----------- | ------- | ------------------------ |
-| `input`     | Input   | Text input for the value |
-| `increment` | Button  | Increase value button    |
-| `decrement` | Button  | Decrease value button    |
+<ApiTable tag="w-spinbutton" kind="slots" />
 
 ## Events
 
-| Event    | Detail      | Description   |
-| -------- | ----------- | ------------- |
-| `change` | `{ value }` | Value changed |
+<ApiTable tag="w-spinbutton" kind="events" />
 
 ## Keyboard
 
@@ -49,8 +38,8 @@ Numeric input with increment/decrement buttons.
 | `ArrowDown` | Decrement value         |
 | `Home`      | Set to minimum          |
 | `End`       | Set to maximum          |
-| `PageUp`    | Increment by step \* 10 |
-| `PageDown`  | Decrement by step \* 10 |
+| `PageUp`    | Increment by `page-step` |
+| `PageDown`  | Decrement by `page-step` |
 
 ## Styling
 

@@ -2,6 +2,8 @@
 sidebar_position: 16
 ---
 
+import ApiTable from "@site/src/components/ApiTable";
+
 # Range
 
 Slider input for selecting a value in a range.
@@ -21,30 +23,15 @@ Slider input for selecting a value in a range.
 
 ## Props
 
-| Prop          | Type                           | Default        | Description        |
-| ------------- | ------------------------------ | -------------- | ------------------ |
-| `value`       | `number`                       | `0`            | Current value      |
-| `min`         | `number`                       | `0`            | Minimum value      |
-| `max`         | `number`                       | `100`          | Maximum value      |
-| `step`        | `number`                       | `1`            | Step increment     |
-| `label`       | `string`                       | `""`           | Accessible label   |
-| `disabled`    | `boolean`                      | `false`        | Disable slider     |
-| `orientation` | `"horizontal"` \| `"vertical"` | `"horizontal"` | Slider orientation |
+<ApiTable tag="w-range" kind="props" />
 
 ## Slots
 
-| Slot    | Element   | Description             |
-| ------- | --------- | ----------------------- |
-| `track` | Container | Slider track container  |
-| `fill`  | Element   | Filled portion of track |
-| `thumb` | Element   | Draggable thumb         |
+<ApiTable tag="w-range" kind="slots" />
 
 ## Events
 
-| Event    | Detail      | Description                     |
-| -------- | ----------- | ------------------------------- |
-| `change` | `{ value }` | Value changed (on release)      |
-| `input`  | `{ value }` | Value changing (while dragging) |
+<ApiTable tag="w-range" kind="events" />
 
 ## Keyboard
 

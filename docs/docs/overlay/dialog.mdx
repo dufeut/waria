@@ -2,6 +2,8 @@
 sidebar_position: 2
 ---
 
+import ApiTable from "@site/src/components/ApiTable";
+
 # Dialog
 
 Modal dialogs with focus trapping and accessible announcements.
@@ -24,30 +26,15 @@ Modal dialogs with focus trapping and accessible announcements.
 
 ## Props
 
-| Prop                     | Type      | Default | Description                                 |
-| ------------------------ | --------- | ------- | ------------------------------------------- |
-| `open`                   | `boolean` | `false` | Whether the dialog is open                  |
-| `modal`                  | `boolean` | `true`  | Trap focus and add backdrop                 |
-| `persistent`             | `boolean` | `false` | Prevent closing via Escape or outside click |
-| `close-on-escape`        | `boolean` | `true`  | Close when Escape is pressed                |
-| `close-on-outside-click` | `boolean` | `true`  | Close when clicking outside                 |
-| `return-focus`           | `boolean` | `true`  | Return focus to trigger on close            |
-| `label`                  | `string`  | `""`    | Accessible label for the dialog             |
+<ApiTable tag="w-dialog" kind="props" />
 
 ## Slots
 
-| Slot      | Element | Description                           |
-| --------- | ------- | ------------------------------------- |
-| `trigger` | Button  | Element that opens the dialog         |
-| `content` | Any     | Dialog content (teleported to portal) |
-| `close`   | Button  | Close button inside content           |
+<ApiTable tag="w-dialog" kind="slots" />
 
 ## Events
 
-| Event   | Description              |
-| ------- | ------------------------ |
-| `open`  | Fired when dialog opens  |
-| `close` | Fired when dialog closes |
+<ApiTable tag="w-dialog" kind="events" />
 
 ## Methods
 

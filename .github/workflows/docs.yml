@@ -6,12 +6,14 @@ on:
     paths:
       - 'docs/**'
       - 'README.md'
+      - 'custom-elements.json'
       - 'lychee.toml'
       - '.github/workflows/docs.yml'
   pull_request:
     paths:
       - 'docs/**'
       - 'README.md'
+      - 'custom-elements.json'
       - 'lychee.toml'
       - '.github/workflows/docs.yml'
   schedule:

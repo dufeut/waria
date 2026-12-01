@@ -2,6 +2,8 @@
 sidebar_position: 10
 ---
 
+import ApiTable from "@site/src/components/ApiTable";
+
 # Select
 
 Custom select dropdown with full keyboard support.
@@ -27,29 +29,15 @@ Custom select dropdown with full keyboard support.
 
 ## Props
 
-| Prop          | Type      | Default | Description                                 |
-| ------------- | --------- | ------- | ------------------------------------------- |
-| `value`       | `string`  | `""`    | Currently selected value                    |
-| `open`        | `boolean` | `false` | Whether dropdown is open                    |
-| `disabled`    | `boolean` | `false` | Disable the select                          |
-| `persistent`  | `boolean` | `false` | Prevent closing via Escape or outside click |
-| `placeholder` | `string`  | `""`    | Placeholder text                            |
-| `portal`      | `boolean` | `true`  | Teleport listbox to body                    |
+<ApiTable tag="w-select" kind="props" />
 
 ## Slots
 
-| Slot      | Element   | Description                           |
-| --------- | --------- | ------------------------------------- |
-| `trigger` | Button    | The select button                     |
-| `display` | Span      | Shows selected value text             |
-| `listbox` | Container | Options container                     |
-| `option`  | Any       | Selectable options (use `data-value`) |
+<ApiTable tag="w-select" kind="slots" />
 
 ## Events
 
-| Event    | Detail      | Description                  |
-| -------- | ----------- | ---------------------------- |
-| `change` | `{ value }` | Fired when selection changes |
+<ApiTable tag="w-select" kind="events" />
 
 ## Keyboard
 

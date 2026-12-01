@@ -2,6 +2,8 @@
 sidebar_position: 17
 ---
 
+import ApiTable from "@site/src/components/ApiTable";
+
 # Choice
 
 Radio or checkbox group selection.
@@ -18,24 +20,15 @@ Radio or checkbox group selection.
 
 ## Props
 
-| Prop          | Type                           | Default        | Description                                     |
-| ------------- | ------------------------------ | -------------- | ----------------------------------------------- |
-| `value`       | `string`                       | `""`           | Selected value(s), comma-separated for multiple |
-| `multiple`    | `boolean`                      | `false`        | Allow multiple selection                        |
-| `label`       | `string`                       | `""`           | Group label                                     |
-| `orientation` | `"horizontal"` \| `"vertical"` | `"horizontal"` | Layout direction                                |
+<ApiTable tag="w-choice" kind="props" />
 
 ## Slots
 
-| Slot     | Element | Description                          |
-| -------- | ------- | ------------------------------------ |
-| `option` | Button  | Selectable option (use `data-value`) |
+<ApiTable tag="w-choice" kind="slots" />
 
 ## Events
 
-| Event    | Detail      | Description       |
-| -------- | ----------- | ----------------- |
-| `change` | `{ value }` | Selection changed |
+<ApiTable tag="w-choice" kind="events" />
 
 ## Keyboard
 
@@ -50,7 +43,7 @@ Radio or checkbox group selection.
 ### Multiple Selection (Checkboxes)
 
 ```html
-<w-choice multiple value="opt1,opt3" label="Select features">
+<w-choice mode="checkbox" value="opt1,opt3" label="Select features">
   <w-slot opt data-value="opt1"><button>Feature A</button></w-slot>
   <w-slot opt data-value="opt2"><button>Feature B</button></w-slot>
   <w-slot opt data-value="opt3"><button>Feature C</button></w-slot>

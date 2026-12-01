@@ -2,6 +2,8 @@
 sidebar_position: 5
 ---
 
+import ApiTable from "@site/src/components/ApiTable";
+
 # Tooltip
 
 Accessible tooltips with hover and focus triggers.
@@ -17,27 +19,15 @@ Accessible tooltips with hover and focus triggers.
 
 ## Props
 
-| Prop          | Type      | Default | Description                         |
-| ------------- | --------- | ------- | ----------------------------------- |
-| `open`        | `boolean` | `false` | Whether the tooltip is visible      |
-| `placement`   | `string`  | `"top"` | Position relative to trigger        |
-| `delay`       | `number`  | `300`   | Delay before showing (ms)           |
-| `close-delay` | `number`  | `100`   | Delay before hiding (ms)            |
-| `portal`      | `boolean` | `true`  | Teleport to body for z-index safety |
+<ApiTable tag="w-tooltip" kind="props" />
 
 ## Slots
 
-| Slot      | Element | Description                               |
-| --------- | ------- | ----------------------------------------- |
-| `trigger` | Any     | Element that shows tooltip on hover/focus |
-| `content` | Any     | Tooltip content                           |
+<ApiTable tag="w-tooltip" kind="slots" />
 
 ## Events
 
-| Event  | Description                        |
-| ------ | ---------------------------------- |
-| `show` | Fired when tooltip becomes visible |
-| `hide` | Fired when tooltip is hidden       |
+<ApiTable tag="w-tooltip" kind="events" />
 
 ## Methods
 

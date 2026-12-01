@@ -2,6 +2,8 @@
 sidebar_position: 1
 ---
 
+import ApiTable from "@site/src/components/ApiTable";
+
 # Accordion
 
 Expandable content sections with accessible keyboard navigation.
@@ -28,25 +30,15 @@ Expandable content sections with accessible keyboard navigation.
 
 ## Props
 
-| Prop          | Type      | Default | Description                                         |
-| ------------- | --------- | ------- | --------------------------------------------------- |
-| `value`       | `string`  | `""`    | Expanded item name(s), comma-separated for multiple |
-| `multiple`    | `boolean` | `false` | Allow multiple items to be expanded                 |
-| `collapsible` | `boolean` | `true`  | Allow all items to be collapsed                     |
+<ApiTable tag="w-accordion" kind="props" />
 
 ## Slots
 
-| Slot      | Element   | Description                                                 |
-| --------- | --------- | ----------------------------------------------------------- |
-| `item`    | Container | Wrapper for each accordion item (requires `name` attribute) |
-| `trigger` | Button    | Clickable header that toggles the item                      |
-| `content` | Any       | Collapsible content area                                    |
+<ApiTable tag="w-accordion" kind="slots" />
 
 ## Events
 
-| Event    | Detail                                     | Description                   |
-| -------- | ------------------------------------------ | ----------------------------- |
-| `change` | `{ value, expanded, toggled, isExpanded }` | Fired when an item is toggled |
+<ApiTable tag="w-accordion" kind="events" />
 
 ## Methods
 

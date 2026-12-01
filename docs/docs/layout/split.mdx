@@ -2,6 +2,8 @@
 sidebar_position: 30
 ---
 
+import ApiTable from "@site/src/components/ApiTable";
+
 # Split
 
 Resizable nested panel layouts for IDEs, dashboards, and multi-panel applications.
@@ -21,11 +23,11 @@ Resizable nested panel layouts for IDEs, dashboards, and multi-panel application
 
 ## Props
 
-| Prop        | Type                           | Default        | Description                             |
-| ----------- | ------------------------------ | -------------- | --------------------------------------- |
-| `direction` | `"horizontal"` \| `"vertical"` | `"horizontal"` | Split direction                         |
-| `min`       | `number`                       | `0`            | Default minimum size (px) for all panes |
-| `step`      | `number`                       | `10`           | Keyboard resize step (px)               |
+<ApiTable tag="w-split" kind="props" />
+
+## Slots
+
+<ApiTable tag="w-split" kind="slots" />
 
 ## Pane Attributes
 
@@ -39,9 +41,7 @@ Applied to `w-slot[item]` elements:
 
 ## Events
 
-| Event    | Detail                              | Description                  |
-| -------- | ----------------------------------- | ---------------------------- |
-| `resize` | `{ sizes: Record<string, string> }` | Fired after resize completes |
+<ApiTable tag="w-split" kind="events" />
 
 ## Methods
 

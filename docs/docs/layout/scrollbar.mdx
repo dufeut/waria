@@ -2,6 +2,8 @@
 sidebar_position: 32
 ---
 
+import ApiTable from "@site/src/components/ApiTable";
+
 # Scrollbar
 
 Custom scrollbar with accessible controls.
@@ -9,33 +11,14 @@ Custom scrollbar with accessible controls.
 ## Usage
 
 ```html
-<w-scrollbar>
-  <w-slot body>
-    <div>
-      <!-- Scrollable content -->
-    </div>
-  </w-slot>
-  <w-slot rail>
-    <div>
-      <w-slot knob><div></div></w-slot>
-    </div>
-  </w-slot>
+<w-scrollbar orientation="vertical" style="height: 200px">
+  <!-- Scrollable content -->
 </w-scrollbar>
 ```
 
 ## Props
 
-| Prop          | Type                           | Default      | Description      |
-| ------------- | ------------------------------ | ------------ | ---------------- |
-| `orientation` | `"vertical"` \| `"horizontal"` | `"vertical"` | Scroll direction |
-
-## Slots
-
-| Slot      | Element   | Description             |
-| --------- | --------- | ----------------------- |
-| `content` | Container | Scrollable content area |
-| `track`   | Container | Scrollbar track         |
-| `thumb`   | Element   | Draggable thumb         |
+<ApiTable tag="w-scrollbar" kind="props" />
 
 ## Keyboard
 

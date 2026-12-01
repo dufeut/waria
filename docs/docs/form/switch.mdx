@@ -2,6 +2,8 @@
 sidebar_position: 6
 ---
 
+import ApiTable from "@site/src/components/ApiTable";
+
 # Switch
 
 Toggle switch for boolean settings.
@@ -22,23 +24,15 @@ Toggle switch for boolean settings.
 
 ## Props
 
-| Prop       | Type      | Default | Description              |
-| ---------- | --------- | ------- | ------------------------ |
-| `pressed`  | `boolean` | `false` | Whether the switch is on |
-| `disabled` | `boolean` | `false` | Disable the switch       |
-| `label`    | `string`  | `""`    | Accessible label         |
+<ApiTable tag="w-switch" kind="props" />
 
 ## Slots
 
-| Slot      | Element | Description                    |
-| --------- | ------- | ------------------------------ |
-| `trigger` | Button  | The interactive switch element |
+<ApiTable tag="w-switch" kind="slots" />
 
 ## Events
 
-| Event    | Detail        | Description              |
-| -------- | ------------- | ------------------------ |
-| `change` | `{ pressed }` | Fired when state changes |
+<ApiTable tag="w-switch" kind="events" />
 
 ## Methods
 

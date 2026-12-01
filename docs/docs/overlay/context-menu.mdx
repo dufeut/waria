@@ -2,6 +2,8 @@
 sidebar_position: 19
 ---
 
+import ApiTable from "@site/src/components/ApiTable";
+
 # Context Menu
 
 Right-click context menu.
@@ -25,23 +27,15 @@ Right-click context menu.
 
 ## Props
 
-| Prop   | Type      | Default | Description             |
-| ------ | --------- | ------- | ----------------------- |
-| `open` | `boolean` | `false` | Whether menu is visible |
+<ApiTable tag="w-context-menu" kind="props" />
 
 ## Slots
 
-| Slot      | Element   | Description                       |
-| --------- | --------- | --------------------------------- |
-| `trigger` | Any       | Area that responds to right-click |
-| `content` | Container | Menu content                      |
-| `item`    | Button    | Menu items                        |
+<ApiTable tag="w-context-menu" kind="slots" />
 
 ## Events
 
-| Event    | Detail     | Description   |
-| -------- | ---------- | ------------- |
-| `select` | `{ item }` | Item selected |
+<ApiTable tag="w-context-menu" kind="events" />
 
 ## Keyboard
 

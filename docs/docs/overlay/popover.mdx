@@ -2,6 +2,8 @@
 sidebar_position: 9
 ---
 
+import ApiTable from "@site/src/components/ApiTable";
+
 # Popover
 
 Non-modal floating content triggered by click.
@@ -22,29 +24,15 @@ Non-modal floating content triggered by click.
 
 ## Props
 
-| Prop                     | Type      | Default    | Description                                 |
-| ------------------------ | --------- | ---------- | ------------------------------------------- |
-| `open`                   | `boolean` | `false`    | Whether popover is visible                  |
-| `placement`              | `string`  | `"bottom"` | Position relative to trigger                |
-| `persistent`             | `boolean` | `false`    | Prevent closing via Escape or outside click |
-| `close-on-outside-click` | `boolean` | `true`     | Close when clicking outside                 |
-| `close-on-escape`        | `boolean` | `true`     | Close on Escape key                         |
-| `portal`                 | `boolean` | `true`     | Teleport to body                            |
+<ApiTable tag="w-popover" kind="props" />
 
 ## Slots
 
-| Slot      | Element | Description                    |
-| --------- | ------- | ------------------------------ |
-| `trigger` | Button  | Element that opens the popover |
-| `content` | Any     | Popover content                |
-| `close`   | Button  | Optional close button          |
+<ApiTable tag="w-popover" kind="slots" />
 
 ## Events
 
-| Event   | Description               |
-| ------- | ------------------------- |
-| `open`  | Fired when popover opens  |
-| `close` | Fired when popover closes |
+<ApiTable tag="w-popover" kind="events" />
 
 ## Methods
 

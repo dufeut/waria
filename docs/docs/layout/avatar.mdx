@@ -2,6 +2,8 @@
 sidebar_position: 23
 ---
 
+import ApiTable from "@site/src/components/ApiTable";
+
 # Avatar
 
 User avatar with image and fallback.
@@ -17,23 +19,17 @@ User avatar with image and fallback.
 
 ## Props
 
-| Prop   | Type     | Default | Description  |
-| ------ | -------- | ------- | ------------ |
-| `size` | `string` | `"md"`  | Size variant |
+<ApiTable tag="w-avatar" kind="props" />
 
 ## Slots
 
-| Slot       | Element | Description                    |
-| ---------- | ------- | ------------------------------ |
-| `image`    | Image   | User's avatar image            |
-| `fallback` | Any     | Shown when image fails to load |
+<ApiTable tag="w-avatar" kind="slots" />
 
 ## Sizes
 
-- `sm` - Small (32px)
-- `md` - Medium (40px)
-- `lg` - Large (48px)
-- `xl` - Extra large (64px)
+- `small` - Small (2rem)
+- `medium` - Medium (2.5rem, default)
+- `large` - Large (3rem)
 
 ## Styling
 
@@ -47,21 +43,17 @@ w-avatar {
   background: #e0e0e0;
 }
 
-w-avatar[size="sm"] {
+w-avatar[size="small"] {
   width: 32px;
   height: 32px;
 }
-w-avatar[size="md"] {
+w-avatar[size="medium"] {
   width: 40px;
   height: 40px;
 }
-w-avatar[size="lg"] {
+w-avatar[size="large"] {
   width: 48px;
   height: 48px;
-}
-w-avatar[size="xl"] {
-  width: 64px;
-  height: 64px;
 }
 ```
 

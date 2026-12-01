@@ -2,6 +2,8 @@
 sidebar_position: 13
 ---
 
+import ApiTable from "@site/src/components/ApiTable";
+
 # Toast
 
 Notification messages with auto-dismiss.
@@ -16,37 +18,15 @@ Notification messages with auto-dismiss.
 
 ## Props
 
-| Prop       | Type      | Default          | Description                          |
-| ---------- | --------- | ---------------- | ------------------------------------ |
-| `open`     | `boolean` | `false`          | Whether toast is visible             |
-| `duration` | `number`  | `5000`           | Auto-dismiss time (ms), 0 to disable |
-| `position` | `string`  | `"bottom-right"` | Screen position                      |
+<ApiTable tag="w-toast" kind="props" />
 
 ## Slots
 
-| Slot      | Element | Description           |
-| --------- | ------- | --------------------- |
-| `message` | Any     | Toast content         |
-| `close`   | Button  | Optional close button |
+<ApiTable tag="w-toast" kind="slots" />
 
 ## Events
 
-| Event   | Description     |
-| ------- | --------------- |
-| `open`  | Toast shown     |
-| `close` | Toast dismissed |
-
-## Methods
-
-| Method           | Description       |
-| ---------------- | ----------------- |
-| `show(message?)` | Show the toast    |
-| `hide()`         | Dismiss the toast |
-
-## Positions
-
-- `top-left`, `top-center`, `top-right`
-- `bottom-left`, `bottom-center`, `bottom-right`
+<ApiTable tag="w-toast" kind="events" />
 
 ## Styling
 

@@ -2,6 +2,8 @@
 sidebar_position: 27
 ---
 
+import ApiTable from "@site/src/components/ApiTable";
+
 # Grid
 
 Interactive data grid with keyboard navigation.
@@ -65,20 +67,15 @@ Rows default to `display: flex` and cells default to `flex: 1`, so a bare grid l
 
 ## Props
 
-| Prop             | Type                        | Default  | Description                                                              |
-| ---------------- | --------------------------- | -------- | ------------------------------------------------------------------------ |
-| `label`          | `string`                    | `""`     | Accessible label                                                         |
-| `selection-mode` | `"none" \| "cell" \| "row"` | `"cell"` | What gets `aria-selected` on click/Enter — the cell or the whole row     |
-| `multi-select`   | `boolean`                   | `false`  | Allow multiple cells/rows to be selected at once                         |
-| `height`         | `string`                    | —        | CSS height (e.g. `"240px"`, `"50vh"`). Applies `overflow: auto` for you. |
+<ApiTable tag="w-grid" kind="props" />
 
 ## Slots
 
-| Slot        | Element   | Description     |
-| ----------- | --------- | --------------- |
-| `row`       | Container | Grid row        |
-| `cell`      | Any       | Grid cell       |
-| `rowheader` | Any       | Row header cell |
+<ApiTable tag="w-grid" kind="slots" />
+
+## Events
+
+<ApiTable tag="w-grid" kind="events" />
 
 ## Row Attributes
 

@@ -2,6 +2,8 @@
 sidebar_position: 7
 ---
 
+import ApiTable from "@site/src/components/ApiTable";
+
 # Navigation
 
 Site navigation with URL synchronization and roving tabindex.
@@ -18,23 +20,15 @@ Site navigation with URL synchronization and roving tabindex.
 
 ## Props
 
-| Prop          | Type                           | Default        | Description                 |
-| ------------- | ------------------------------ | -------------- | --------------------------- |
-| `label`       | `string`                       | `"Navigation"` | Accessible label            |
-| `orientation` | `"horizontal"` \| `"vertical"` | `"horizontal"` | Navigation layout           |
-| `value`       | `string`                       | `""`           | Currently active item value |
+<ApiTable tag="w-nav" kind="props" />
 
 ## Slots
 
-| Slot   | Element             | Description                                              |
-| ------ | ------------------- | -------------------------------------------------------- |
-| `item` | `w-link` / `button` | Navigation items (uses `href` or `data-value` for value) |
+<ApiTable tag="w-nav" kind="slots" />
 
 ## Events
 
-| Event    | Detail      | Description                    |
-| -------- | ----------- | ------------------------------ |
-| `change` | `{ value }` | Fired when active item changes |
+<ApiTable tag="w-nav" kind="events" />
 
 ## Accessibility
 

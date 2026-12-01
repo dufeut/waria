@@ -2,6 +2,8 @@
 sidebar_position: 11
 ---
 
+import ApiTable from "@site/src/components/ApiTable";
+
 # Tree
 
 Hierarchical tree view with expandable nodes.
@@ -9,15 +11,15 @@ Hierarchical tree view with expandable nodes.
 ## Usage
 
 ```html
-<w-tree label="File browser">
-  <w-slot item name="folder1" expandable>
+<w-tree aria-label="File browser">
+  <w-slot item name="folder1">
     <div>
       <span>Documents</span>
       <w-slot item name="file1"><div>Report.pdf</div></w-slot>
       <w-slot item name="file2"><div>Notes.txt</div></w-slot>
     </div>
   </w-slot>
-  <w-slot item name="folder2" expandable>
+  <w-slot item name="folder2">
     <div>
       <span>Images</span>
       <w-slot item name="img1"><div>Photo.jpg</div></w-slot>
@@ -28,24 +30,15 @@ Hierarchical tree view with expandable nodes.
 
 ## Props
 
-| Prop       | Type     | Default | Description                         |
-| ---------- | -------- | ------- | ----------------------------------- |
-| `value`    | `string` | `""`    | Selected item name                  |
-| `expanded` | `string` | `""`    | Comma-separated expanded item names |
-| `label`    | `string` | `""`    | Accessible label                    |
+<ApiTable tag="w-tree" kind="props" />
 
 ## Slots
 
-| Slot   | Element   | Description                                     |
-| ------ | --------- | ----------------------------------------------- |
-| `item` | Container | Tree item (use `name`, optionally `expandable`) |
+<ApiTable tag="w-tree" kind="slots" />
 
 ## Events
 
-| Event    | Detail               | Description             |
-| -------- | -------------------- | ----------------------- |
-| `select` | `{ value }`          | Selection changed       |
-| `toggle` | `{ item, expanded }` | Item expanded/collapsed |
+<ApiTable tag="w-tree" kind="events" />
 
 ## Keyboard
 

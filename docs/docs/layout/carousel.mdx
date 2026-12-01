@@ -2,6 +2,8 @@
 sidebar_position: 21
 ---
 
+import ApiTable from "@site/src/components/ApiTable";
+
 # Carousel
 
 Image/content carousel with navigation.
@@ -17,40 +19,22 @@ Image/content carousel with navigation.
   <w-slot item><div>Slide 2</div></w-slot>
   <w-slot item><div>Slide 3</div></w-slot>
 
-  <w-slot dots>
-    <div>
-      <w-slot dot><button></button></w-slot>
-      <w-slot dot><button></button></w-slot>
-      <w-slot dot><button></button></w-slot>
-    </div>
-  </w-slot>
+  <!-- Dot buttons are generated automatically -->
+  <w-slot dots><div></div></w-slot>
 </w-carousel>
 ```
 
 ## Props
 
-| Prop       | Type      | Default | Description                              |
-| ---------- | --------- | ------- | ---------------------------------------- |
-| `value`    | `number`  | `0`     | Current slide index                      |
-| `loop`     | `boolean` | `true`  | Loop at ends                             |
-| `autoplay` | `number`  | `0`     | Auto-advance interval (ms), 0 to disable |
-| `label`    | `string`  | `""`    | Accessible label                         |
+<ApiTable tag="w-carousel" kind="props" />
 
 ## Slots
 
-| Slot         | Element   | Description                 |
-| ------------ | --------- | --------------------------- |
-| `item`       | Any       | Carousel slides             |
-| `prev`       | Button    | Previous slide button       |
-| `next`       | Button    | Next slide button           |
-| `indicators` | Container | Indicator container         |
-| `indicator`  | Button    | Individual slide indicators |
+<ApiTable tag="w-carousel" kind="slots" />
 
 ## Events
 
-| Event    | Detail      | Description   |
-| -------- | ----------- | ------------- |
-| `change` | `{ value }` | Slide changed |
+<ApiTable tag="w-carousel" kind="events" />
 
 ## Methods
 

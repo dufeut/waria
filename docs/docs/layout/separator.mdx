@@ -2,6 +2,8 @@
 sidebar_position: 24
 ---
 
+import ApiTable from "@site/src/components/ApiTable";
+
 # Separator
 
 Visual divider between content sections.
@@ -14,10 +16,7 @@ Visual divider between content sections.
 
 ## Props
 
-| Prop          | Type                           | Default        | Description               |
-| ------------- | ------------------------------ | -------------- | ------------------------- |
-| `orientation` | `"horizontal"` \| `"vertical"` | `"horizontal"` | Separator direction       |
-| `decorative`  | `boolean`                      | `true`         | Whether purely decorative |
+<ApiTable tag="w-separator" kind="props" />
 
 ## Examples
 
@@ -72,5 +71,5 @@ w-separator[orientation="vertical"] {
 ## Accessibility
 
 - `role="separator"` when not decorative
-- `role="none"` when decorative (default)
+- `aria-hidden="true"` (and no role) when `decorative` is set; not decorative by default
 - `aria-orientation` for direction

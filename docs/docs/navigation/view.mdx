@@ -2,6 +2,8 @@
 sidebar_position: 8
 ---
 
+import ApiTable from "@site/src/components/ApiTable";
+
 # View
 
 URL-based view container for single-page routing.
@@ -22,17 +24,11 @@ URL-based view container for single-page routing.
 
 ## Props
 
-| Prop     | Type      | Default | Description                           |
-| -------- | --------- | ------- | ------------------------------------- |
-| `path`   | `string`  | `""`    | URL path that activates this view     |
-| `label`  | `string`  | `""`    | Accessible label (adds landmark role) |
-| `active` | `boolean` | `false` | Whether the view is currently visible |
+<ApiTable tag="w-view" kind="props" />
 
 ## Events
 
-| Event         | Detail             | Description                   |
-| ------------- | ------------------ | ----------------------------- |
-| `view-change` | `{ active, path }` | Fired when visibility changes |
+<ApiTable tag="w-view" kind="events" />
 
 ## Methods
 

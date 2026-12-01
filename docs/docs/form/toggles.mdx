@@ -2,6 +2,8 @@
 sidebar_position: 18
 ---
 
+import ApiTable from "@site/src/components/ApiTable";
+
 # Toggles
 
 Single or multiple toggle button group.
@@ -18,23 +20,15 @@ Single or multiple toggle button group.
 
 ## Props
 
-| Prop       | Type      | Default | Description                        |
-| ---------- | --------- | ------- | ---------------------------------- |
-| `value`    | `string`  | `""`    | Selected value(s), comma-separated |
-| `multiple` | `boolean` | `false` | Allow multiple toggles active      |
-| `label`    | `string`  | `""`    | Group label                        |
+<ApiTable tag="w-toggles" kind="props" />
 
 ## Slots
 
-| Slot   | Element | Description                      |
-| ------ | ------- | -------------------------------- |
-| `item` | Button  | Toggle button (use `data-value`) |
+<ApiTable tag="w-toggles" kind="slots" />
 
 ## Events
 
-| Event    | Detail      | Description       |
-| -------- | ----------- | ----------------- |
-| `change` | `{ value }` | Selection changed |
+<ApiTable tag="w-toggles" kind="events" />
 
 ## Examples
 

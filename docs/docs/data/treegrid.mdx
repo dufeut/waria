@@ -2,6 +2,8 @@
 sidebar_position: 28
 ---
 
+import ApiTable from "@site/src/components/ApiTable";
+
 # Treegrid
 
 Hierarchical grid combining tree and grid patterns.
@@ -10,7 +12,7 @@ Hierarchical grid combining tree and grid patterns.
 
 ```html
 <w-treegrid label="File browser">
-  <w-slot row data-level="1" expandable>
+  <w-slot row data-level="1">
     <div>
       <w-slot cell><div>Documents</div></w-slot>
       <w-slot cell><div>Folder</div></w-slot>
@@ -31,7 +33,7 @@ Use `size="N"` on a cell slot to give it a wider flex grow value. Sizes 1–12 a
 
 ```html
 <w-treegrid label="File browser">
-  <w-slot row data-level="1" expandable>
+  <w-slot row data-level="1">
     <div>
       <w-slot cell size="2"><div>Name</div></w-slot>
       <w-slot cell><div>Type</div></w-slot>
@@ -62,25 +64,22 @@ Rows default to `display: flex` and cells default to `flex: 1`, so a bare treegr
 
 ## Props
 
-| Prop             | Type                               | Default    | Description                                                              |
-| ---------------- | ---------------------------------- | ---------- | ------------------------------------------------------------------------ |
-| `label`          | `string`                           | `""`       | Accessible label                                                         |
-| `selection-mode` | `"none" \| "single" \| "multiple"` | `"single"` | Selection behavior on rows                                               |
-| `height`         | `string`                           | —          | CSS height (e.g. `"240px"`, `"50vh"`). Applies `overflow: auto` for you. |
+<ApiTable tag="w-treegrid" kind="props" />
 
 ## Slots
 
-| Slot   | Element   | Description                                          |
-| ------ | --------- | ---------------------------------------------------- |
-| `row`  | Container | Grid row (use `data-level`, `expandable` attributes) |
-| `cell` | Any       | Grid cell                                            |
+<ApiTable tag="w-treegrid" kind="slots" />
+
+## Events
+
+<ApiTable tag="w-treegrid" kind="events" />
 
 ## Row Attributes
 
 | Attribute    | Description                                                          |
 | ------------ | -------------------------------------------------------------------- |
 | `data-level` | Nesting level (1, 2, 3, etc.)                                        |
-| `expandable` | Row can be expanded                                                  |
+| `data-expanded` | Expansion state (`true`/`false`), managed by the component        |
 | `sticky`     | Pins the row to the top of a scrolling treegrid (`position: sticky`) |
 
 ## Cell Attributes
@@ -97,6 +96,10 @@ Rows default to `display: flex` and cells default to `flex: 1`, so a bare treegr
 | `ArrowLeft`  | Collapse row or move left |
 | `ArrowDown`  | Next visible row          |
 | `ArrowUp`    | Previous visible row      |
+| `Home` / `End` | First / last cell in row |
+| `Ctrl+Home` / `Ctrl+End` | First / last cell in treegrid |
+| `Enter` / `Space` | Toggle row (first cell, rows with children) or select row |
+| `*`          | Expand all sibling rows   |
 
 ## Styling
 

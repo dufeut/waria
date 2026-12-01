@@ -2,6 +2,8 @@
 sidebar_position: 29
 ---
 
+import ApiTable from "@site/src/components/ApiTable";
+
 # Feed
 
 Scrollable feed of articles with accessibility.
@@ -27,16 +29,11 @@ Scrollable feed of articles with accessibility.
 
 ## Props
 
-| Prop    | Type      | Default | Description        |
-| ------- | --------- | ------- | ------------------ |
-| `label` | `string`  | `""`    | Accessible label   |
-| `busy`  | `boolean` | `false` | Loading more items |
+<ApiTable tag="w-feed" kind="props" />
 
 ## Slots
 
-| Slot   | Element | Description |
-| ------ | ------- | ----------- |
-| `item` | Article | Feed items  |
+<ApiTable tag="w-feed" kind="slots" />
 
 ## Keyboard
 
@@ -44,6 +41,8 @@ Scrollable feed of articles with accessibility.
 | ----------- | ---------------- |
 | `Page Down` | Next article     |
 | `Page Up`   | Previous article |
+| `Ctrl+Home` | Focus the first focusable element before the feed |
+| `Ctrl+End`  | Focus the first focusable element after the feed |
 
 ## Styling
 
