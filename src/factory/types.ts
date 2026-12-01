@@ -36,6 +36,9 @@ export type DetailTypeName =
   | "number[]"
   | "HTMLElement"
   | "HTMLElement[]"
+  | "string | null"
+  | "HTMLElement | null"
+  | "Record<string, string>"
   | "unknown";
 
 export type DetailShape = Readonly<Record<string, DetailTypeName>>;
@@ -57,6 +60,9 @@ interface DetailTypeMap {
   "number[]": number[];
   HTMLElement: HTMLElement;
   "HTMLElement[]": HTMLElement[];
+  "string | null": string | null;
+  "HTMLElement | null": HTMLElement | null;
+  "Record<string, string>": Record<string, string>;
   unknown: unknown;
 }
 

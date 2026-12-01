@@ -47,6 +47,9 @@ describe("typed emit", () => {
     expectTypeOf<DetailOf<{ description: string; detail: { value: "string" } }>>().toEqualTypeOf<{ value: string }>();
     expectTypeOf<DetailOf<{ description: string; detail: { v: "string[]" } }>>().toEqualTypeOf<{ v: string[] }>();
     expectTypeOf<DetailOf<{ description: string; detail: { el: "HTMLElement" } }>>().toEqualTypeOf<{ el: HTMLElement }>();
+    expectTypeOf<DetailOf<{ description: string; detail: { item: "string | null" } }>>().toEqualTypeOf<{ item: string | null }>();
+    expectTypeOf<DetailOf<{ description: string; detail: { row: "HTMLElement | null" } }>>().toEqualTypeOf<{ row: HTMLElement | null }>();
+    expectTypeOf<DetailOf<{ description: string; detail: { sizes: "Record<string, string>" } }>>().toEqualTypeOf<{ sizes: Record<string, string> }>();
     expectTypeOf<DetailOf<{ description: string }>>().toEqualTypeOf<undefined>();
   });
 });
