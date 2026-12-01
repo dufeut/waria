@@ -20,8 +20,19 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'], channel: 'msedge' },
+      testIgnore: /visual\.spec\.ts/,
+      // Windows machines here have Edge, not Playwright's Chromium download.
+      use: { ...devices['Desktop Chrome'], channel: process.platform === 'win32' ? 'msedge' : undefined },
     },
+    // Screenshot references are Linux-only; elsewhere run `pnpm test:visual` (Docker).
+    ...(process.platform === 'linux'
+      ? [{
+          name: 'visual',
+          testMatch: /visual\.spec\.ts/,
+          use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 900 } },
+          expect: { toHaveScreenshot: { animations: 'disabled' as const, caret: 'hide' as const } },
+        }]
+      : []),
   ],
   webServer: {
     command: 'npx vite --host',

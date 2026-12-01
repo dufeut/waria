@@ -42,6 +42,8 @@
     "preview": "vite preview",
     "test": "playwright test",
     "test:unit": "vitest run",
+    "test:visual": "node scripts/visual.mjs",
+    "test:visual:update": "node scripts/visual.mjs --update",
     "manifest": "node scripts/manifest.mjs",
     "test:types": "tsc -p tests/types"
   },
@@ -65,6 +67,7 @@
     "custom-element-vs-code-integration": "^1.5.0",
     "custom-element-vuejs-integration": "^1.4.0",
     "custom-elements-manifest": "^2.1.0",
+    "esbuild": "0.25.12",
     "magic-string": "^1.4.5",
     "preact": "^11.2.0",
     "terser": "^5.44.1",

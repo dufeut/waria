@@ -36,3 +36,32 @@ jobs:
 
       - name: Type fixtures
         run: pnpm test:types
+
+  e2e:
+    runs-on: ubuntu-latest
+    # Same image as `pnpm test:visual`, so screenshots match the references.
+    # Keep the tag in step with @playwright/test in package.json.
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Playwright (a11y, behavior, visual regression)
+        run: pnpm exec playwright test
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7

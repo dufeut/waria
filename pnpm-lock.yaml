@@ -212,6 +212,9 @@ importers:
       custom-elements-manifest:
         specifier: ^2.1.0
         version: 2.1.0
+      esbuild:
+        specifier: 0.25.12
+        version: 0.25.12
       magic-string:
         specifier: ^1.4.5
         version: 1.4.5
