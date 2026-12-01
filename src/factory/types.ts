@@ -119,7 +119,9 @@ export type CleanupFn = () => void;
  */
 export interface ComponentContext<
   T extends HTMLElement = HTMLElement,
-  E extends EmitMap = EmitMap,
+  // `any` default keeps every typed context assignable to plain ComponentContext
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  E extends EmitMap = any,
 > {
   /** The custom element instance */
   element: T;
