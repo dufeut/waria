@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { defineComponent, event, emits, prop, common } from "../factory";
 import { ensureId } from "../aria";
 import { autoPosition } from "../infra/position";
 import { onDismiss } from "../infra/click-outside";
@@ -8,6 +8,7 @@ import { SLOT, ARIA, KEY, getSlotName } from "../constants";
 
 defineComponent({
   tag: "w-menu",
+  description: "A dropdown menu of actions opened from a trigger",
 
   styles: `
     w-menu { display: contents; }
@@ -18,11 +19,26 @@ defineComponent({
   `,
 
   props: [
-    { name: "open", type: Boolean, default: false },
-    { name: "placement", type: String, default: "bottom-start" },
-    { name: "persistent", type: Boolean, default: false },
-    { name: "closeOnSelect", type: Boolean, default: true },
-    { name: "portal", type: Boolean, default: true }, // Default to portal mode for z-index safety
+    common.open("Whether the menu is open"),
+    common.placement("bottom-start"),
+    prop.boolean("persistent", "Prevents closing via outside click or Escape"),
+    prop.boolean("closeOnSelect", "Closes the menu after an item is selected", true),
+    prop.boolean("portal", "Render the menu content in a portal at the document body", true),
+  ],
+
+  emits: {
+    ...emits.openClose(),
+    select: event("Fired when an item is selected", {
+      item: "unknown",
+      element: "HTMLElement",
+    }),
+  },
+
+  slots: [
+    ["trigger", "Element that opens the menu"],
+    ["body", "Menu content"],
+    ["item", "Menu item"],
+    ["sub", "Submenu nested inside an item"],
   ],
 
   children: {

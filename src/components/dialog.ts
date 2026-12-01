@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { defineComponent, emits, prop, common } from "../factory";
 import { ensureId } from "../aria";
 import { createFocusTrap } from "../infra/focus";
 import { onDismiss } from "../infra/click-outside";
@@ -19,6 +19,7 @@ interface DialogElement extends HTMLElement {
 
 defineComponent({
   tag: "w-dialog",
+  description: "A modal or non-modal dialog window",
 
   styles: `
     w-dialog { display: contents; }
@@ -35,13 +36,21 @@ defineComponent({
   `,
 
   props: [
-    { name: "open", type: Boolean, default: false },
-    { name: "modal", type: Boolean, default: true },
-    { name: "persistent", type: Boolean, default: false },
-    { name: "closeOnEscape", type: Boolean, default: true },
-    { name: "closeOnOutsideClick", type: Boolean, default: true },
-    { name: "returnFocus", type: Boolean, default: true },
-    { name: "label", type: String, default: "" },
+    common.open("Whether the dialog is open"),
+    prop.boolean("modal", "Traps focus and teleports the content to a portal at the document body", true),
+    prop.boolean("persistent", "Prevents closing via Escape or outside click"),
+    prop.boolean("closeOnEscape", "Closes the dialog when Escape is pressed", true),
+    prop.boolean("closeOnOutsideClick", "Closes the dialog when clicking outside the content", true),
+    prop.boolean("returnFocus", "Returns focus to the previously focused element on close", true),
+    common.label("Accessible label for the dialog (sets aria-label on the content)"),
+  ],
+
+  emits: emits.openClose(),
+
+  slots: [
+    ["trigger", "Element that opens the dialog"],
+    ["body", "Dialog content"],
+    ["close", "Button inside the content that closes the dialog"],
   ],
 
   children: {

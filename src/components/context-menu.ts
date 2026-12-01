@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { defineComponent, event, prop, common } from "../factory";
 import { ensureId } from "../aria";
 import { onDismiss } from "../infra/click-outside";
 import { createRovingTabindex } from "../infra/focus";
@@ -7,15 +7,31 @@ import { SLOT, ARIA, KEY, getSlotName } from "../constants";
 
 defineComponent({
   tag: "w-context-menu",
+  description: "A menu that opens at the pointer on right-click",
 
   styles: `
     w-context-menu { display: contents; }
   `,
 
   props: [
-    { name: "open", type: Boolean, default: false },
-    { name: "closeOnSelect", type: Boolean, default: true },
-    { name: "portal", type: Boolean, default: true },
+    common.open("Whether the menu is open"),
+    prop.boolean("closeOnSelect", "Closes the menu after an item is selected", true),
+    prop.boolean("portal", "Render the menu content in a portal at the document body", true),
+  ],
+
+  emits: {
+    open: event("Fired when the menu opens", { x: "number", y: "number" }),
+    close: event("Fired when the menu closes"),
+    select: event("Fired when an item is selected", {
+      item: "unknown",
+      element: "HTMLElement",
+    }),
+  },
+
+  slots: [
+    ["trigger", "Area that opens the menu on right-click"],
+    ["body", "Menu content"],
+    ["item", "Menu item"],
   ],
 
   children: {

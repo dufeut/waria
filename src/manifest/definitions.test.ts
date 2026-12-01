@@ -29,6 +29,13 @@ const CONVERTED = [
   "w-spinbutton",
   "w-switch",
   "w-toggles",
+  "w-context-menu",
+  "w-dialog",
+  "w-hover-card",
+  "w-menu",
+  "w-popover",
+  "w-toast",
+  "w-tooltip",
 ];
 
 /** Slots a source references that belong to a nested child component, not the tag itself. */

@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { defineComponent, emits, prop, common } from "../factory";
 import { ensureId } from "../aria";
 import { onDismiss } from "../infra/click-outside";
 import { teleport } from "../infra/portal";
@@ -21,20 +21,28 @@ interface PopoverElement extends HTMLElement {
 
 defineComponent({
   tag: "w-popover",
+  description: "A floating panel of interactive content anchored to a trigger",
 
   styles: `
     w-popover { display: contents; }
   `,
 
   props: [
-    { name: "open", type: Boolean, default: false },
-    { name: "placement", type: String, default: "bottom" },
-    { name: "persistent", type: Boolean, default: false },
-    { name: "closeOnOutsideClick", type: Boolean, default: true },
-    { name: "closeOnEscape", type: Boolean, default: true },
-    { name: "returnFocus", type: Boolean, default: true },
-    { name: "portal", type: Boolean, default: true }, // Default to portal mode for z-index safety
-    { name: "label", type: String, default: "" },
+    common.open("Whether the popover is open"),
+    common.placement("bottom"),
+    prop.boolean("persistent", "Prevents closing via Escape or outside click"),
+    prop.boolean("closeOnOutsideClick", "Closes the popover when clicking outside", true),
+    prop.boolean("closeOnEscape", "Closes the popover when Escape is pressed", true),
+    prop.boolean("returnFocus", "Returns focus to the previously focused element on close", true),
+    prop.boolean("portal", "Render the content in a portal; placement only applies when true", true),
+    common.label("Accessible label for the popover (sets aria-label on the content)"),
+  ],
+
+  emits: emits.openClose(),
+
+  slots: [
+    ["trigger", "Element that toggles the popover"],
+    ["body", "Popover content"],
   ],
 
   children: {

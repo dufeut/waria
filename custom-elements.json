@@ -661,6 +661,7 @@
           "customElement": true,
           "name": "WContextMenu",
           "tagName": "w-context-menu",
+          "description": "A menu that opens at the pointer on right-click",
           "attributes": [
             {
               "name": "open",
@@ -668,7 +669,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Whether the menu is open"
             },
             {
               "name": "close-on-select",
@@ -676,7 +678,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Closes the menu after an item is selected"
             },
             {
               "name": "portal",
@@ -684,7 +687,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Render the menu content in a portal at the document body"
             }
           ],
           "members": [
@@ -695,7 +699,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Whether the menu is open"
             },
             {
               "kind": "field",
@@ -704,7 +709,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Closes the menu after an item is selected"
             },
             {
               "kind": "field",
@@ -713,7 +719,45 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Render the menu content in a portal at the document body"
+            }
+          ],
+          "events": [
+            {
+              "name": "open",
+              "description": "Fired when the menu opens",
+              "type": {
+                "text": "CustomEvent<{ x: number; y: number }>"
+              }
+            },
+            {
+              "name": "close",
+              "description": "Fired when the menu closes",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "select",
+              "description": "Fired when an item is selected",
+              "type": {
+                "text": "CustomEvent<{ item: unknown; element: HTMLElement }>"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "trigger",
+              "description": "Area that opens the menu on right-click"
+            },
+            {
+              "name": "body",
+              "description": "Menu content"
+            },
+            {
+              "name": "item",
+              "description": "Menu item"
             }
           ]
         },
@@ -722,6 +766,7 @@
           "customElement": true,
           "name": "WDialog",
           "tagName": "w-dialog",
+          "description": "A modal or non-modal dialog window",
           "attributes": [
             {
               "name": "open",
@@ -729,7 +774,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Whether the dialog is open"
             },
             {
               "name": "modal",
@@ -737,7 +783,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Traps focus and teleports the content to a portal at the document body"
             },
             {
               "name": "persistent",
@@ -745,7 +792,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Prevents closing via Escape or outside click"
             },
             {
               "name": "close-on-escape",
@@ -753,7 +801,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Closes the dialog when Escape is pressed"
             },
             {
               "name": "close-on-outside-click",
@@ -761,7 +810,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Closes the dialog when clicking outside the content"
             },
             {
               "name": "return-focus",
@@ -769,7 +819,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Returns focus to the previously focused element on close"
             },
             {
               "name": "label",
@@ -777,7 +828,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Accessible label for the dialog (sets aria-label on the content)"
             }
           ],
           "members": [
@@ -788,7 +840,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Whether the dialog is open"
             },
             {
               "kind": "field",
@@ -797,7 +850,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Traps focus and teleports the content to a portal at the document body"
             },
             {
               "kind": "field",
@@ -806,7 +860,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Prevents closing via Escape or outside click"
             },
             {
               "kind": "field",
@@ -815,7 +870,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Closes the dialog when Escape is pressed"
             },
             {
               "kind": "field",
@@ -824,7 +880,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Closes the dialog when clicking outside the content"
             },
             {
               "kind": "field",
@@ -833,7 +890,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Returns focus to the previously focused element on close"
             },
             {
               "kind": "field",
@@ -842,7 +900,38 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Accessible label for the dialog (sets aria-label on the content)"
+            }
+          ],
+          "events": [
+            {
+              "name": "open",
+              "description": "Fired when the component opens",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "close",
+              "description": "Fired when the component closes",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "trigger",
+              "description": "Element that opens the dialog"
+            },
+            {
+              "name": "body",
+              "description": "Dialog content"
+            },
+            {
+              "name": "close",
+              "description": "Button inside the content that closes the dialog"
             }
           ]
         },
@@ -990,6 +1079,7 @@
           "customElement": true,
           "name": "WHoverCard",
           "tagName": "w-hover-card",
+          "description": "A card of rich content shown when hovering or focusing the trigger",
           "attributes": [
             {
               "name": "open",
@@ -997,7 +1087,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Whether the card is visible"
             },
             {
               "name": "placement",
@@ -1005,7 +1096,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"bottom\""
+              "default": "\"bottom\"",
+              "description": "Preferred placement relative to the trigger"
             },
             {
               "name": "open-delay",
@@ -1013,7 +1105,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "500"
+              "default": "500",
+              "description": "Delay in ms before showing on hover"
             },
             {
               "name": "close-delay",
@@ -1021,7 +1114,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "300"
+              "default": "300",
+              "description": "Delay in ms before hiding after the pointer leaves"
             },
             {
               "name": "portal",
@@ -1029,7 +1123,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Render the card content in a portal at the document body"
             }
           ],
           "members": [
@@ -1040,7 +1135,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Whether the card is visible"
             },
             {
               "kind": "field",
@@ -1049,7 +1145,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"bottom\""
+              "default": "\"bottom\"",
+              "description": "Preferred placement relative to the trigger"
             },
             {
               "kind": "field",
@@ -1058,7 +1155,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "500"
+              "default": "500",
+              "description": "Delay in ms before showing on hover"
             },
             {
               "kind": "field",
@@ -1067,7 +1165,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "300"
+              "default": "300",
+              "description": "Delay in ms before hiding after the pointer leaves"
             },
             {
               "kind": "field",
@@ -1076,7 +1175,34 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Render the card content in a portal at the document body"
+            }
+          ],
+          "events": [
+            {
+              "name": "show",
+              "description": "Fired when the card is shown",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "hide",
+              "description": "Fired when the card is hidden",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "trigger",
+              "description": "Element that shows the card on hover or focus"
+            },
+            {
+              "name": "body",
+              "description": "Card content"
             }
           ]
         },
@@ -1240,6 +1366,7 @@
           "customElement": true,
           "name": "WMenu",
           "tagName": "w-menu",
+          "description": "A dropdown menu of actions opened from a trigger",
           "attributes": [
             {
               "name": "open",
@@ -1247,7 +1374,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Whether the menu is open"
             },
             {
               "name": "placement",
@@ -1255,7 +1383,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"bottom-start\""
+              "default": "\"bottom-start\"",
+              "description": "Preferred placement relative to the trigger"
             },
             {
               "name": "persistent",
@@ -1263,7 +1392,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Prevents closing via outside click or Escape"
             },
             {
               "name": "close-on-select",
@@ -1271,7 +1401,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Closes the menu after an item is selected"
             },
             {
               "name": "portal",
@@ -1279,7 +1410,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Render the menu content in a portal at the document body"
             }
           ],
           "members": [
@@ -1290,7 +1422,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Whether the menu is open"
             },
             {
               "kind": "field",
@@ -1299,7 +1432,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"bottom-start\""
+              "default": "\"bottom-start\"",
+              "description": "Preferred placement relative to the trigger"
             },
             {
               "kind": "field",
@@ -1308,7 +1442,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Prevents closing via outside click or Escape"
             },
             {
               "kind": "field",
@@ -1317,7 +1452,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Closes the menu after an item is selected"
             },
             {
               "kind": "field",
@@ -1326,7 +1462,49 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Render the menu content in a portal at the document body"
+            }
+          ],
+          "events": [
+            {
+              "name": "open",
+              "description": "Fired when the component opens",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "close",
+              "description": "Fired when the component closes",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "select",
+              "description": "Fired when an item is selected",
+              "type": {
+                "text": "CustomEvent<{ item: unknown; element: HTMLElement }>"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "trigger",
+              "description": "Element that opens the menu"
+            },
+            {
+              "name": "body",
+              "description": "Menu content"
+            },
+            {
+              "name": "item",
+              "description": "Menu item"
+            },
+            {
+              "name": "sub",
+              "description": "Submenu nested inside an item"
             }
           ]
         },
@@ -1418,6 +1596,7 @@
           "customElement": true,
           "name": "WPopover",
           "tagName": "w-popover",
+          "description": "A floating panel of interactive content anchored to a trigger",
           "attributes": [
             {
               "name": "open",
@@ -1425,7 +1604,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Whether the popover is open"
             },
             {
               "name": "placement",
@@ -1433,7 +1613,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"bottom\""
+              "default": "\"bottom\"",
+              "description": "Preferred placement relative to the trigger"
             },
             {
               "name": "persistent",
@@ -1441,7 +1622,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Prevents closing via Escape or outside click"
             },
             {
               "name": "close-on-outside-click",
@@ -1449,7 +1631,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Closes the popover when clicking outside"
             },
             {
               "name": "close-on-escape",
@@ -1457,7 +1640,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Closes the popover when Escape is pressed"
             },
             {
               "name": "return-focus",
@@ -1465,7 +1649,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Returns focus to the previously focused element on close"
             },
             {
               "name": "portal",
@@ -1473,7 +1658,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Render the content in a portal; placement only applies when true"
             },
             {
               "name": "label",
@@ -1481,7 +1667,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Accessible label for the popover (sets aria-label on the content)"
             }
           ],
           "members": [
@@ -1492,7 +1679,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Whether the popover is open"
             },
             {
               "kind": "field",
@@ -1501,7 +1689,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"bottom\""
+              "default": "\"bottom\"",
+              "description": "Preferred placement relative to the trigger"
             },
             {
               "kind": "field",
@@ -1510,7 +1699,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Prevents closing via Escape or outside click"
             },
             {
               "kind": "field",
@@ -1519,7 +1709,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Closes the popover when clicking outside"
             },
             {
               "kind": "field",
@@ -1528,7 +1719,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Closes the popover when Escape is pressed"
             },
             {
               "kind": "field",
@@ -1537,7 +1729,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Returns focus to the previously focused element on close"
             },
             {
               "kind": "field",
@@ -1546,7 +1739,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Render the content in a portal; placement only applies when true"
             },
             {
               "kind": "field",
@@ -1555,7 +1749,34 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Accessible label for the popover (sets aria-label on the content)"
+            }
+          ],
+          "events": [
+            {
+              "name": "open",
+              "description": "Fired when the component opens",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "close",
+              "description": "Fired when the component closes",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "trigger",
+              "description": "Element that toggles the popover"
+            },
+            {
+              "name": "body",
+              "description": "Popover content"
             }
           ]
         },
@@ -3227,6 +3448,7 @@
           "customElement": true,
           "name": "WToast",
           "tagName": "w-toast",
+          "description": "A transient notification announced to assistive technology",
           "attributes": [
             {
               "name": "open",
@@ -3234,15 +3456,17 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Whether the toast is visible"
             },
             {
               "name": "variant",
               "fieldName": "variant",
               "type": {
-                "text": "string"
+                "text": "\"info\" | \"success\" | \"warning\" | \"error\""
               },
-              "default": "\"info\""
+              "default": "\"info\"",
+              "description": "Toast type; warning and error are announced assertively"
             },
             {
               "name": "dismissible",
@@ -3250,7 +3474,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Declared for dismissible toasts; currently has no effect on behavior"
             },
             {
               "name": "duration",
@@ -3258,7 +3483,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "0"
+              "default": "0",
+              "description": "Auto-close delay in ms, 0 disables auto-close"
             },
             {
               "name": "portal",
@@ -3266,7 +3492,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Render the toast in a portal at the document body"
             },
             {
               "name": "label",
@@ -3274,7 +3501,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Accessible label for the toast (sets aria-label)"
             }
           ],
           "members": [
@@ -3285,16 +3513,18 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Whether the toast is visible"
             },
             {
               "kind": "field",
               "name": "variant",
               "attribute": "variant",
               "type": {
-                "text": "string"
+                "text": "\"info\" | \"success\" | \"warning\" | \"error\""
               },
-              "default": "\"info\""
+              "default": "\"info\"",
+              "description": "Toast type; warning and error are announced assertively"
             },
             {
               "kind": "field",
@@ -3303,7 +3533,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Declared for dismissible toasts; currently has no effect on behavior"
             },
             {
               "kind": "field",
@@ -3312,7 +3543,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "0"
+              "default": "0",
+              "description": "Auto-close delay in ms, 0 disables auto-close"
             },
             {
               "kind": "field",
@@ -3321,7 +3553,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Render the toast in a portal at the document body"
             },
             {
               "kind": "field",
@@ -3330,7 +3563,34 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Accessible label for the toast (sets aria-label)"
+            }
+          ],
+          "events": [
+            {
+              "name": "open",
+              "description": "Fired when the component opens",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "close",
+              "description": "Fired when the component closes",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "msg",
+              "description": "Toast message content"
+            },
+            {
+              "name": "close",
+              "description": "Button that closes the toast"
             }
           ]
         },
@@ -3509,6 +3769,7 @@
           "customElement": true,
           "name": "WTooltip",
           "tagName": "w-tooltip",
+          "description": "A short text hint shown when hovering or focusing the trigger",
           "attributes": [
             {
               "name": "open",
@@ -3516,7 +3777,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Whether the tooltip is visible"
             },
             {
               "name": "placement",
@@ -3524,7 +3786,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"top\""
+              "default": "\"top\"",
+              "description": "Preferred placement relative to the trigger"
             },
             {
               "name": "delay",
@@ -3532,7 +3795,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "300"
+              "default": "300",
+              "description": "Delay in ms before showing on hover"
             },
             {
               "name": "close-delay",
@@ -3540,7 +3804,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "100"
+              "default": "100",
+              "description": "Delay in ms before hiding after the pointer leaves"
             },
             {
               "name": "portal",
@@ -3548,7 +3813,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Render the tooltip content in a portal at the document body"
             }
           ],
           "members": [
@@ -3559,7 +3825,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Whether the tooltip is visible"
             },
             {
               "kind": "field",
@@ -3568,7 +3835,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"top\""
+              "default": "\"top\"",
+              "description": "Preferred placement relative to the trigger"
             },
             {
               "kind": "field",
@@ -3577,7 +3845,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "300"
+              "default": "300",
+              "description": "Delay in ms before showing on hover"
             },
             {
               "kind": "field",
@@ -3586,7 +3855,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "100"
+              "default": "100",
+              "description": "Delay in ms before hiding after the pointer leaves"
             },
             {
               "kind": "field",
@@ -3595,7 +3865,34 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Render the tooltip content in a portal at the document body"
+            }
+          ],
+          "events": [
+            {
+              "name": "show",
+              "description": "Fired when the tooltip is shown",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "hide",
+              "description": "Fired when the tooltip is hidden",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "trigger",
+              "description": "Element the tooltip describes"
+            },
+            {
+              "name": "body",
+              "description": "Tooltip content"
             }
           ]
         },

@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { defineComponent, event, prop, common } from "../factory";
 import { ensureId } from "../aria";
 import { autoPosition, type Placement } from "../infra/position";
 import { teleport } from "../infra/portal";
@@ -6,6 +6,7 @@ import { SLOT, ARIA, KEY } from "../constants";
 
 defineComponent({
   tag: "w-tooltip",
+  description: "A short text hint shown when hovering or focusing the trigger",
 
   styles: `
     w-tooltip { display: contents; }
@@ -13,11 +14,21 @@ defineComponent({
   `,
 
   props: [
-    { name: "open", type: Boolean, default: false },
-    { name: "placement", type: String, default: "top" },
-    { name: "delay", type: Number, default: 300 },
-    { name: "closeDelay", type: Number, default: 100 },
-    { name: "portal", type: Boolean, default: true },
+    common.open("Whether the tooltip is visible"),
+    common.placement("top"),
+    prop.number("delay", "Delay in ms before showing on hover", 300),
+    prop.number("closeDelay", "Delay in ms before hiding after the pointer leaves", 100),
+    prop.boolean("portal", "Render the tooltip content in a portal at the document body", true),
+  ],
+
+  emits: {
+    show: event("Fired when the tooltip is shown"),
+    hide: event("Fired when the tooltip is hidden"),
+  },
+
+  slots: [
+    ["trigger", "Element the tooltip describes"],
+    ["body", "Tooltip content"],
   ],
 
   children: {

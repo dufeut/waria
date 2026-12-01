@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { defineComponent, event, prop, common } from "../factory";
 import { ensureId, setAriaExpanded } from "../aria";
 import { autoPosition, type Placement } from "../infra/position";
 import { teleport } from "../infra/portal";
@@ -7,17 +7,28 @@ import { SLOT, ARIA, KEY } from "../constants";
 
 defineComponent({
   tag: "w-hover-card",
+  description: "A card of rich content shown when hovering or focusing the trigger",
 
   styles: `
     w-hover-card { display: contents; }
   `,
 
   props: [
-    { name: "open", type: Boolean, default: false },
-    { name: "placement", type: String, default: "bottom" },
-    { name: "openDelay", type: Number, default: 500 },
-    { name: "closeDelay", type: Number, default: 300 },
-    { name: "portal", type: Boolean, default: true },
+    common.open("Whether the card is visible"),
+    common.placement("bottom"),
+    prop.number("openDelay", "Delay in ms before showing on hover", 500),
+    prop.number("closeDelay", "Delay in ms before hiding after the pointer leaves", 300),
+    prop.boolean("portal", "Render the card content in a portal at the document body", true),
+  ],
+
+  emits: {
+    show: event("Fired when the card is shown"),
+    hide: event("Fired when the card is hidden"),
+  },
+
+  slots: [
+    ["trigger", "Element that shows the card on hover or focus"],
+    ["body", "Card content"],
   ],
 
   children: {

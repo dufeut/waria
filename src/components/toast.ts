@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { defineComponent, emits, prop, common } from "../factory";
 import { teleport } from "../infra/portal";
 import { onAttributeChange } from "../core/observe";
 import { SLOT, ARIA } from "../constants";
@@ -15,14 +15,22 @@ interface ToastElement extends HTMLElement {
 
 defineComponent({
   tag: "w-toast",
+  description: "A transient notification announced to assistive technology",
 
   props: [
-    { name: "open", type: Boolean, default: false },
-    { name: "variant", type: String, default: "info" },
-    { name: "dismissible", type: Boolean, default: true },
-    { name: "duration", type: Number, default: 0 }, // 0 = no auto-close
-    { name: "portal", type: Boolean, default: true }, // Default to portal mode for z-index safety
-    { name: "label", type: String, default: "" },
+    common.open("Whether the toast is visible"),
+    prop.oneOf("variant", ["info", "success", "warning", "error"], "info", "Toast type; warning and error are announced assertively"),
+    prop.boolean("dismissible", "Declared for dismissible toasts; currently has no effect on behavior", true),
+    prop.number("duration", "Auto-close delay in ms, 0 disables auto-close"),
+    prop.boolean("portal", "Render the toast in a portal at the document body", true),
+    common.label("Accessible label for the toast (sets aria-label)"),
+  ],
+
+  emits: emits.openClose(),
+
+  slots: [
+    ["msg", "Toast message content"],
+    ["close", "Button that closes the toast"],
   ],
 
   children: {
