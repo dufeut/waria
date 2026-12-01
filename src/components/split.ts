@@ -34,7 +34,7 @@ defineComponent({
       grid-template-rows: var(--w-split-template);
       grid-template-columns: 1fr;
     }
-    w-split > .w-split-resizer { background: transparent; touch-action: none; user-select: none; }
+    w-split > .w-split-resizer { touch-action: none; user-select: none; }
     w-split[direction="horizontal"] > .w-split-resizer { cursor: col-resize; }
     w-split[direction="vertical"]   > .w-split-resizer { cursor: row-resize; }
   `,

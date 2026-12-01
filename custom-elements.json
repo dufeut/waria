@@ -158,24 +158,6 @@
               "description": "Text shown when the image is missing or fails to load"
             },
             {
-              "name": "size",
-              "fieldName": "size",
-              "type": {
-                "text": "\"small\" | \"medium\" | \"large\""
-              },
-              "default": "\"medium\"",
-              "description": "Size variant"
-            },
-            {
-              "name": "shape",
-              "fieldName": "shape",
-              "type": {
-                "text": "\"circle\" | \"square\" | \"rounded\""
-              },
-              "default": "\"circle\"",
-              "description": "Corner shape"
-            },
-            {
               "name": "decorative",
               "fieldName": "decorative",
               "type": {
@@ -214,26 +196,6 @@
               },
               "default": "\"\"",
               "description": "Text shown when the image is missing or fails to load"
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "attribute": "size",
-              "type": {
-                "text": "\"small\" | \"medium\" | \"large\""
-              },
-              "default": "\"medium\"",
-              "description": "Size variant"
-            },
-            {
-              "kind": "field",
-              "name": "shape",
-              "attribute": "shape",
-              "type": {
-                "text": "\"circle\" | \"square\" | \"rounded\""
-              },
-              "default": "\"circle\"",
-              "description": "Corner shape"
             },
             {
               "kind": "field",
@@ -1338,7 +1300,7 @@
           "customElement": true,
           "name": "WLink",
           "tagName": "w-link",
-          "description": "A styled anchor with external and disabled handling",
+          "description": "An anchor with external and disabled handling",
           "attributes": [
             {
               "name": "href",
@@ -1366,15 +1328,6 @@
               },
               "default": "false",
               "description": "Disables the link"
-            },
-            {
-              "name": "variant",
-              "fieldName": "variant",
-              "type": {
-                "text": "\"default\" | \"subtle\" | \"underline\""
-              },
-              "default": "\"default\"",
-              "description": "Link style"
             }
           ],
           "members": [
@@ -1407,16 +1360,6 @@
               },
               "default": "false",
               "description": "Disables the link"
-            },
-            {
-              "kind": "field",
-              "name": "variant",
-              "attribute": "variant",
-              "type": {
-                "text": "\"default\" | \"subtle\" | \"underline\""
-              },
-              "default": "\"default\"",
-              "description": "Link style"
             }
           ]
         },

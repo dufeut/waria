@@ -11,9 +11,9 @@ defineComponent({
   description: "A visual divider between content",
 
   styles: `
-    w-separator { display: block; flex-shrink: 0; background: currentColor; opacity: 0.2; }
-    w-separator[orientation="horizontal"] { width: 100%; height: 1px; }
-    w-separator[orientation="vertical"]   { width: 1px; height: 100%; align-self: stretch; }
+    w-separator { display: block; flex-shrink: 0; --w-separator-size: 1px; }
+    w-separator[orientation="horizontal"] { width: 100%; height: var(--w-separator-size); }
+    w-separator[orientation="vertical"]   { width: var(--w-separator-size); height: 100%; align-self: stretch; }
   `,
 
   props: [

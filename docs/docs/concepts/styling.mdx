@@ -43,7 +43,7 @@ w-carousel {
 | Axis layout for `[orientation]` / `[direction]`  | Sizing of host (`width`, `height`, `max-width`) |
 | Dynamic state (`--w-knob`, `--w-fill`, …)        | Visual state (hover, focus, active styling)     |
 | ARIA attributes and state                        | What those states look like                     |
-| Show/hide via `[hidden]`                         | Enter/leave transitions                         |
+| Show/hide via `[hidden]` (a hidden host or slot is always `display: none`) | Enter/leave transitions |
 
 If a piece of CSS is required for the component to _function correctly_ (a carousel arrow that escapes its container, a slider thumb at the wrong axis), the library handles it. Anything that's a _visual choice_ is yours.
 
@@ -62,14 +62,8 @@ w-range[orientation="vertical"] {
 w-toolbar[orientation="horizontal"] {
   /* horizontal toolbar only */
 }
-w-avatar[size="large"] {
-  /* large avatar only */
-}
-w-avatar[shape="square"] {
-  /* square avatar only */
-}
-w-link[variant="underline"] {
-  /* underlined link only */
+w-link[external] {
+  /* links that open a new tab */
 }
 w-dialog[open] {
   /* while open */
@@ -133,6 +127,12 @@ w-dialog w-slot[trigger] > * {
 ```
 
 Slot names are documented per component (see each component's **Slots** table).
+
+Looks that change no behavior (sizes, shapes, visual variants) are not props. Use your own classes or `data-*` attributes for them:
+
+```html
+<w-avatar class="avatar-lg" label="Jane Smith" fallback="JS"></w-avatar>
+```
 
 ### Internal classes and data attributes
 
@@ -205,6 +205,8 @@ Components that animate continuous state expose CSS custom properties on the hos
 | `w-range`       | `--w-fill`           | Fill width/height as a percentage |
 | `w-progressbar` | `--w-fill`           | Indicator width as a percentage   |
 | `w-split`       | `--w-split-template` | Computed grid template for panes  |
+
+One property is a setting rather than state: set `--w-separator-size` on a `w-separator` to change its thickness on either axis (default `1px`).
 
 You don't need to set these — the components do. But you can reference them if you want a custom indicator:
 

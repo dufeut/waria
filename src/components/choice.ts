@@ -15,7 +15,7 @@ defineComponent({
   description: "A group of selectable options that works as radios or checkboxes",
 
   styles: `
-    w-choice { display: flex; gap: 0.5rem; }
+    w-choice { display: flex; }
     w-choice[orientation="horizontal"] { flex-direction: row; flex-wrap: wrap; }
     w-choice[orientation="vertical"]   { flex-direction: column; }
     w-choice[disabled] { pointer-events: none; }

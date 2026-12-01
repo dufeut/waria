@@ -35,16 +35,6 @@
       "default": ""
     },
     {
-      "name": "size",
-      "type": "String",
-      "default": "medium"
-    },
-    {
-      "name": "shape",
-      "type": "String",
-      "default": "circle"
-    },
-    {
       "name": "decorative",
       "type": "Boolean",
       "default": false
@@ -285,11 +275,6 @@
       "name": "disabled",
       "type": "Boolean",
       "default": false
-    },
-    {
-      "name": "variant",
-      "type": "String",
-      "default": "default"
     }
   ],
   "w-menu": [

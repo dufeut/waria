@@ -6,30 +6,21 @@ interface LinkElement extends HTMLElement {
   href: string;
   external: boolean;
   disabled: boolean;
-  variant: "default" | "subtle" | "underline";
 }
 
 defineComponent({
   tag: "w-link",
-  description: "A styled anchor with external and disabled handling",
+  description: "An anchor with external and disabled handling",
 
   styles: `
     w-link { display: inline; }
-    w-link > a { color: inherit; text-decoration: inherit; outline: revert; }
-    w-link[variant="subtle"] > a    { text-decoration: none; }
-    w-link[variant="underline"] > a { text-decoration: underline; }
-    w-link[disabled] > a {
-      pointer-events: none;
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
+    w-link[disabled] > a { pointer-events: none; }
   `,
 
   props: [
     prop.string("href", "Link destination"),
     prop.boolean("external", "Opens the link in a new tab with rel noopener noreferrer"),
     common.disabled("Disables the link"),
-    prop.oneOf("variant", ["default", "subtle", "underline"], "default", "Link style"),
   ],
 
   emits: {},
@@ -104,8 +95,7 @@ defineComponent({
       ? forwardClasses(ctx.element as HTMLElement, anchorElement)
       : () => {};
 
-    // Observe attribute changes (variant is CSS-driven; href/external/disabled
-    // touch ARIA and listeners so they still need JS handling).
+    // href/external/disabled touch ARIA and listeners, so they need JS handling.
     const observer = new MutationObserver((mutations) => {
       for (const mutation of mutations) {
         if (

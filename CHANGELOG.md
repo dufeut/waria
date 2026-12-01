@@ -25,6 +25,42 @@ of the GitHub Release, above the generated list of changes.
   Components without `emits` are unaffected: `ctx.emit("x", detail)` still
   accepts any name and any detail.
 
+- **The `@layer waria` sheet now ships only structural CSS.** Rules that set
+  looks rather than behavior are gone; add them to your own CSS if you relied
+  on them:
+  - `w-avatar`: background, text color, font size, `border-radius` and size.
+  - `w-link`: the `color`/`text-decoration: inherit` reset on the inner `<a>`
+    and `opacity: 0.5` when disabled (it stays `pointer-events: none`).
+  - `w-separator`: `background` and `opacity`. Thickness stays at 1px and can
+    now be set with `--w-separator-size`.
+  - `w-label[disabled] > label`: `color: #666`.
+  - The default `gap` on `w-choice`, `w-toolbar`, `w-spinbutton`, the
+    `w-carousel` dots and the `w-breadcrumb` list, plus the breadcrumb list's
+    `margin`/`padding` reset.
+
+- **Removed the look-only props `w-avatar` `size` and `shape`, and `w-link`
+  `variant`.** They changed nothing but CSS, so they no longer appear in the
+  types, the manifest or as reflected attributes. Use your own class or
+  `data-*` attribute instead:
+
+  ```html
+  <!-- Before -->
+  <w-avatar size="large" shape="rounded"></w-avatar>
+  <!-- After -->
+  <w-avatar data-size="large" data-shape="rounded"></w-avatar>
+  ```
+
+  ```css
+  w-avatar[data-size="large"] { width: 3rem; height: 3rem; }
+  ```
+
+### Fixed
+
+- A hidden component host or `w-slot` (`hidden` attribute) is now really
+  hidden; waria's own `display` rules used to override the browser's
+  `[hidden]` rule. Collapsed `w-treegrid` rows were visible unless the page
+  added its own `[hidden] { display: none }`.
+
 ### Added
 
 - `custom-elements.json` (Custom Elements Manifest) generated from the

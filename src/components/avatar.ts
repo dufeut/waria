@@ -5,8 +5,6 @@ import { SLOT, ARIA } from "../constants";
 interface AvatarElement extends HTMLElement {
   src: string;
   fallback: string;
-  size: "small" | "medium" | "large";
-  shape: "circle" | "square" | "rounded";
   decorative: boolean;
   label: string;
 }
@@ -23,21 +21,7 @@ defineComponent({
       overflow: hidden;
       user-select: none;
       vertical-align: middle;
-      background: #e2e8f0;
-      color: #475569;
-      width: 2.5rem;
-      height: 2.5rem;
-      font-size: 1rem;
-      border-radius: 50%;
     }
-    /* Size variants */
-    w-avatar[size="small"]  { width: 2rem;   height: 2rem;   font-size: 0.75rem; }
-    w-avatar[size="medium"] { width: 2.5rem; height: 2.5rem; font-size: 1rem; }
-    w-avatar[size="large"]  { width: 3rem;   height: 3rem;   font-size: 1.25rem; }
-    /* Shape variants */
-    w-avatar[shape="circle"]  { border-radius: 50%; }
-    w-avatar[shape="square"]  { border-radius: 0; }
-    w-avatar[shape="rounded"] { border-radius: 0.375rem; }
     /* Image and fallback fill the host */
     w-avatar > img { width: 100%; height: 100%; object-fit: cover; }
   `,
@@ -45,8 +29,6 @@ defineComponent({
   props: [
     prop.string("src", "Image URL"),
     prop.string("fallback", "Text shown when the image is missing or fails to load"),
-    prop.oneOf("size", ["small", "medium", "large"], "medium", "Size variant"),
-    prop.oneOf("shape", ["circle", "square", "rounded"], "circle", "Corner shape"),
     prop.boolean("decorative", "Hides the avatar from assistive technology"),
     common.label(),
   ],
@@ -158,7 +140,7 @@ defineComponent({
     ctx.onCleanup(
       observeAttributes({
         element: ctx.element,
-        attributes: ["src", "fallback", "size", "shape", "decorative", "label"],
+        attributes: ["src", "fallback", "decorative", "label"],
         handler: (attr) => {
           if (attr === "src") {
             imageLoaded = false;
@@ -169,7 +151,6 @@ defineComponent({
           } else if (attr === "decorative" || attr === "label") {
             updateAria();
           }
-          // size/shape are handled by attribute-selector CSS
         },
       })
     );

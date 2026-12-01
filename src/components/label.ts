@@ -80,7 +80,6 @@ defineComponent({
   styles: `
     w-label { cursor: pointer; }
     w-label[disabled] { cursor: default; pointer-events: none; }
-    w-label[disabled] > label { color: #666; }
   `,
 
   props: [

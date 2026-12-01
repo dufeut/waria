@@ -46,19 +46,12 @@ Visual divider between content sections.
 
 ## Styling
 
-The library handles size and orientation — `1px × 100%` for horizontal, `1px × 100%` for vertical with `align-self: stretch`. You only style appearance.
+The library handles size and orientation: `100%` long and `--w-separator-size` (default `1px`) thick, with `align-self: stretch` when vertical. It ships no color, so give it a `background`.
 
 ```css
 w-separator {
   background: #e0e0e0;
-  opacity: 1;
-}
-/* Adjust thickness */
-w-separator[orientation="horizontal"] {
-  height: 2px;
-}
-w-separator[orientation="vertical"] {
-  width: 2px;
+  --w-separator-size: 2px; /* optional: thickness on either axis */
 }
 ```
 

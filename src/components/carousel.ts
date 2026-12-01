@@ -29,7 +29,6 @@ defineComponent({
     w-carousel > w-slot[dots] > * {
       display: flex;
       justify-content: center;
-      gap: 0.5rem;
     }
   `,
 

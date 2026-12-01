@@ -22,7 +22,6 @@ defineComponent({
     w-spinbutton {
       display: inline-flex;
       align-items: center;
-      gap: 0.25rem;
     }
     w-spinbutton[disabled] { pointer-events: none; }
   `,

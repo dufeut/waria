@@ -13,7 +13,7 @@ defineComponent({
   description: "A group of controls with roving keyboard navigation",
 
   styles: `
-    w-toolbar { display: flex; gap: 0.25rem; }
+    w-toolbar { display: flex; }
     w-toolbar[orientation="horizontal"] { flex-direction: row; align-items: center; }
     w-toolbar[orientation="vertical"]   { flex-direction: column; align-items: stretch; }
   `,

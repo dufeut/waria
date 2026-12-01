@@ -72,7 +72,7 @@ When `external` is set:
 
 ## Styling
 
-State and variants are exposed via host attributes. The library sets `pointer-events: none` and `opacity: 0.5` on the inner `<a>` automatically when `[disabled]`.
+State is exposed via host attributes. The library sets only `pointer-events: none` on the inner `<a>` when `[disabled]`; how a disabled link looks is up to you, and visual variants are your own classes or `data-*` attributes.
 
 ```css
 w-link {
@@ -85,14 +85,18 @@ w-link[external]::after {
   content: " ↗";
   font-size: 0.8em;
 }
+w-link[disabled] > a {
+  opacity: 0.5;
+}
+w-link[data-variant="subtle"] > a {
+  text-decoration: none;
+}
 ```
 
 | Selector                      | Targets                                 |
 | ----------------------------- | --------------------------------------- |
 | `w-link[external]`            | External (new-tab) links                |
 | `w-link[disabled]`            | Disabled link (already non-interactive) |
-| `w-link[variant="subtle"]`    | Variant override                        |
-| `w-link[variant="underline"]` | Variant override                        |
 | `w-link > a`                  | The internal anchor element             |
 
 ## Router Integration
