@@ -1,6 +1,6 @@
 {
   "label": "Overlay",
-  "position": 5,
+  "position": 8,
   "link": {
     "type": "generated-index",
     "description": "Dialogs, menus, popovers, and tooltips."

@@ -125,13 +125,13 @@ dialog.addEventListener("open", (e) => console.log("opened"));
 
 | Category   | Components                                                                 |
 | ---------- | -------------------------------------------------------------------------- |
-| Core       | Accordion, Collapsible, Tabs, Tree                                         |
+| Navigation | Breadcrumb, Nav, Routing, Toolbar, View                                    |
+| Layout     | Aspect Ratio, Avatar, Carousel, Link, Scrollbar, Separator, Split          |
+| Disclosure | Accordion, Collapsible, Tabs, Tree                                         |
 | Form       | Choice (Radio/Checkbox), Label, Range, Select, Spinbutton, Switch, Toggles |
 | Overlay    | Context Menu, Dialog, Hover Card, Menu, Popover, Toast, Tooltip            |
-| Layout     | Aspect Ratio, Avatar, Carousel, Link, Scrollbar, Separator, Split          |
-| Data       | Feed, Grid, Treegrid                                                       |
 | Feedback   | Progressbar                                                                |
-| Navigation | Breadcrumb, Nav, Routing, Toolbar, View                                    |
+| Data       | Feed, Grid, Treegrid                                                       |
 
 ## License
 
