@@ -62,11 +62,13 @@ When `external` is set:
 
 ```html
 <w-breadcrumb label="Breadcrumb">
-  <w-slot item><w-link href="/">Home</w-link></w-slot>
-  <w-slot sep><span>/</span></w-slot>
-  <w-slot item><w-link href="/products">Products</w-link></w-slot>
-  <w-slot sep><span>/</span></w-slot>
-  <w-slot item><span aria-current="page">Widget</span></w-slot>
+  <w-slot list>
+    <ol>
+      <w-slot item><li><w-link href="/">Home</w-link></li></w-slot>
+      <w-slot item><li><w-link href="/products">Products</w-link></li></w-slot>
+      <w-slot item><li current>Widget</li></w-slot>
+    </ol>
+  </w-slot>
 </w-breadcrumb>
 ```
 

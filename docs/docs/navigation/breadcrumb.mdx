@@ -12,13 +12,19 @@ Navigation breadcrumb trail.
 
 ```html
 <w-breadcrumb label="Breadcrumb">
-  <w-slot item><w-link href="/">Home</w-link></w-slot>
-  <w-slot sep><span>/</span></w-slot>
-  <w-slot item><w-link href="/products">Products</w-link></w-slot>
-  <w-slot sep><span>/</span></w-slot>
-  <w-slot item><span aria-current="page">Widget</span></w-slot>
+  <w-slot list>
+    <ol>
+      <w-slot item><li><a href="/">Home</a></li></w-slot>
+      <w-slot item><li><a href="/products">Products</a></li></w-slot>
+      <w-slot item><li current>Widget</li></w-slot>
+    </ol>
+  </w-slot>
 </w-breadcrumb>
 ```
+
+Crumbs go inside a `list` container. Mark the current page with the `current`
+attribute: Waria sets `aria-current="page"` from it and removes any
+`aria-current` you write by hand on other items.
 
 ## Props
 
@@ -34,29 +40,32 @@ Navigation breadcrumb trail.
 
 ```html
 <w-breadcrumb label="Breadcrumb">
-  <w-slot item><w-link href="/">🏠 Home</w-link></w-slot>
-  <w-slot sep><span>›</span></w-slot>
-  <w-slot item><w-link href="/docs">📚 Docs</w-link></w-slot>
-  <w-slot sep><span>›</span></w-slot>
-  <w-slot item><span aria-current="page">📄 Page</span></w-slot>
+  <w-slot list>
+    <ol>
+      <w-slot item><li><a href="/">🏠 Home</a></li></w-slot>
+      <w-slot item><li><a href="/docs">📚 Docs</a></li></w-slot>
+      <w-slot item><li current>📄 Page</li></w-slot>
+    </ol>
+  </w-slot>
 </w-breadcrumb>
 ```
 
-### Custom Separator
+### Separators
 
-```html
-<w-breadcrumb label="Breadcrumb">
-  <w-slot item><w-link href="/">Home</w-link></w-slot>
-  <w-slot sep><span>→</span></w-slot>
-  <w-slot item><w-link href="/category">Category</w-link></w-slot>
-  <w-slot sep><span>→</span></w-slot>
-  <w-slot item><span aria-current="page">Current</span></w-slot>
-</w-breadcrumb>
+Draw separators with CSS so they stay out of the list structure and are not
+read aloud:
+
+```css
+w-breadcrumb w-slot[item] > li:not([current])::after {
+  content: "→";
+  margin-inline: 0.5rem;
+  color: #666;
+}
 ```
 
 ## Styling
 
-The list slot gets `display: flex` with wrapping and no list markers; spacing (`gap`, the list's default `margin`/`padding`) is yours. Items get `role="listitem"`; the current page item carries `aria-current="page"`.
+The list slot gets `display: flex` with wrapping and no list markers; spacing (`gap`, the list's default `margin`/`padding`) is yours. Items get `role="listitem"`; the item with the `current` attribute gets `aria-current="page"`.
 
 ```css
 w-breadcrumb a {
@@ -73,21 +82,16 @@ w-breadcrumb [aria-current="page"] {
   color: #333;
 }
 
-/* Separator slot */
-w-breadcrumb w-slot[sep] > * {
-  color: #666;
-}
 ```
 
 | Selector                             | Targets           |
 | ------------------------------------ | ----------------- |
 | `w-breadcrumb [aria-current="page"]` | Current page item |
 | `w-breadcrumb w-slot[item] > *`      | Each crumb        |
-| `w-breadcrumb w-slot[sep] > *`       | Separator content |
 
 ## Accessibility
 
 - Container has `role="navigation"` with `aria-label`
 - List structure with `role="list"` and `role="listitem"`
-- Current page marked with `aria-current="page"`
+- The `current` item is marked with `aria-current="page"`
 - Links are keyboard accessible via `w-link`
