@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { defineComponent, event, prop, common } from "../factory";
 import { setAriaLabel } from "../aria";
 import { SLOT, ARIA } from "../constants";
 
@@ -16,6 +16,7 @@ interface SpinbuttonElement extends HTMLElement {
 
 defineComponent({
   tag: "w-spinbutton",
+  description: "A numeric input with increment and decrement controls",
 
   styles: `
     w-spinbutton {
@@ -27,15 +28,27 @@ defineComponent({
   `,
 
   props: [
-    { name: "min", type: Number, default: 0 },
-    { name: "max", type: Number, default: 100 },
-    { name: "value", type: Number, default: 0 },
-    { name: "step", type: Number, default: 1 },
-    { name: "pageStep", type: Number, default: 10 },
-    { name: "disabled", type: Boolean, default: false },
-    { name: "label", type: String, default: "" },
-    { name: "name", type: String, default: "" },
-    { name: "wrap", type: Boolean, default: false },
+    prop.number("min", "Minimum value"),
+    prop.number("max", "Maximum value", 100),
+    prop.number("value", "Current value"),
+    prop.number("step", "Increment per arrow key or button press", 1),
+    prop.number("pageStep", "Step multiplier for PageUp and PageDown", 10),
+    common.disabled(),
+    common.label(),
+    common.name("Form field name for the hidden input"),
+    prop.boolean("wrap", "Wraps from the maximum to the minimum and back"),
+  ],
+
+  emits: {
+    change: event("Fired when the value changes", { value: "number", oldValue: "number" }),
+    input: event("Fired along with change while the value updates", { value: "number" }),
+  },
+
+  slots: [
+    "input",
+    ["value", "Displayed value when no input is used"],
+    ["up", "Button that increments the value"],
+    ["down", "Button that decrements the value"],
   ],
 
   children: {

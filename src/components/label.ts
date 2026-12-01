@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { defineComponent, prop } from "../factory";
 import { ensureId } from "../aria";
 import { forwardClasses } from "../core/forward-class";
 
@@ -75,6 +75,7 @@ const findFocusableElement = (element: Element): HTMLElement | null => {
 
 defineComponent({
   tag: "w-label",
+  description: "A label that associates itself with a form field",
 
   styles: `
     w-label { cursor: pointer; }
@@ -83,10 +84,14 @@ defineComponent({
   `,
 
   props: [
-    { name: "for", type: String, default: "" },
-    { name: "required", type: Boolean, default: false },
-    { name: "disabled", type: Boolean, default: false },
+    prop.string("for", "Id of the labelled element, defaults to the next sibling field"),
+    prop.boolean("required", "Marks the field as required"),
+    prop.boolean("disabled", "Disables the label and click forwarding"),
   ],
+
+  emits: {},
+
+  slots: [],
 
   aria: {
     role: "none", // w-label itself has no role; the native label inside does

@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { defineComponent, event, prop } from "../factory";
 import { createRovingTabindex } from "../infra/focus";
 import { SLOT, ARIA, getSlotName } from "../constants";
 
@@ -12,6 +12,7 @@ interface ChoiceElement extends HTMLElement {
 
 defineComponent({
   tag: "w-choice",
+  description: "A group of selectable options that works as radios or checkboxes",
 
   styles: `
     w-choice { display: flex; gap: 0.5rem; }
@@ -21,12 +22,18 @@ defineComponent({
   `,
 
   props: [
-    { name: "value", type: String, default: "" },
-    { name: "mode", type: String, default: "radio" },
-    { name: "required", type: Boolean, default: false },
-    { name: "disabled", type: Boolean, default: false },
-    { name: "orientation", type: String, default: "vertical" },
+    prop.string("value", "Selected option name, or comma-separated names in checkbox mode"),
+    prop.oneOf("mode", ["radio", "checkbox"], "radio", "Selection mode: one option or many"),
+    prop.boolean("required", "Marks the group as required"),
+    prop.boolean("disabled", "Disables the group and all its options"),
+    prop.oneOf("orientation", ["horizontal", "vertical"], "vertical", "Layout orientation"),
   ],
+
+  emits: {
+    change: event("Fired when the selection changes", { value: "string" }),
+  },
+
+  slots: [["opt", "Selectable option (its name is the option value)"]],
 
   children: {
     options: { selector: SLOT.opt, multiple: true },

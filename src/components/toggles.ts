@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { defineComponent, event, prop, common } from "../factory";
 import { onAttributeChange } from "../core/observe";
 import { SLOT, ARIA, KEY, getSlotName } from "../constants";
 
@@ -13,6 +13,7 @@ interface TogglesElement extends HTMLElement {
 
 defineComponent({
   tag: "w-toggles",
+  description: "A group of toggle buttons with single or multiple selection",
 
   styles: `
     w-toggles { display: inline-flex; }
@@ -20,11 +21,17 @@ defineComponent({
   `,
 
   props: [
-    { name: "value", type: String, default: "" },
-    { name: "multiple", type: Boolean, default: false },
-    { name: "disabled", type: Boolean, default: false },
-    { name: "label", type: String, default: "" },
+    common.value("Pressed item names, comma-separated"),
+    prop.boolean("multiple", "Allows more than one item to be pressed"),
+    common.disabled(),
+    common.label(),
   ],
+
+  emits: {
+    change: event("Fired when the pressed items change", { value: "string[]" }),
+  },
+
+  slots: [["item", "Toggle button (its name is the item value)"]],
 
   children: {
     items: { selector: SLOT.item, multiple: true },

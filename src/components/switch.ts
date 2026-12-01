@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { defineComponent, event, prop, common } from "../factory";
 import { onAttributeChange } from "../core/observe";
 import { SLOT, ARIA, KEY } from "../constants";
 
@@ -11,6 +11,7 @@ interface SwitchElement extends HTMLElement {
 
 defineComponent({
   tag: "w-switch",
+  description: "A two-state toggle button",
 
   styles: `
     w-switch { display: inline-block; }
@@ -18,10 +19,16 @@ defineComponent({
   `,
 
   props: [
-    { name: "pressed", type: Boolean, default: false },
-    { name: "disabled", type: Boolean, default: false },
-    { name: "label", type: String, default: "" },
+    prop.boolean("pressed", "Whether the switch is on"),
+    common.disabled(),
+    common.label(),
   ],
+
+  emits: {
+    change: event("Fired when the switch is toggled", { pressed: "boolean" }),
+  },
+
+  slots: [["trigger", "Button that toggles the switch"]],
 
   children: {
     trigger: SLOT.trigger,

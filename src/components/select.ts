@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { defineComponent, event, prop, common } from "../factory";
 import { ensureId } from "../aria";
 import { onDismiss } from "../infra/click-outside";
 import { teleport } from "../infra/portal";
@@ -21,19 +21,32 @@ interface SelectElement extends HTMLElement {
 
 defineComponent({
   tag: "w-select",
+  description: "A dropdown for choosing one option from a list",
 
   styles: `
     w-select { display: contents; }
   `,
 
   props: [
-    { name: "value", type: String, default: "" },
-    { name: "open", type: Boolean, default: false },
-    { name: "disabled", type: Boolean, default: false },
-    { name: "persistent", type: Boolean, default: false },
-    { name: "placeholder", type: String, default: "Select..." },
-    { name: "portal", type: Boolean, default: true }, // Default to portal mode for z-index safety
-    { name: "label", type: String, default: "" },
+    common.value("Selected option value"),
+    common.open("Whether the dropdown is open"),
+    common.disabled(),
+    prop.boolean("persistent", "Keeps the dropdown open on outside click or Escape"),
+    prop.string("placeholder", "Text shown when no option is selected", "Select..."),
+    prop.boolean("portal", "Render the listbox in a portal at the document body", true),
+    common.label(),
+  ],
+
+  emits: {
+    open: event("Fired when the dropdown opens"),
+    close: event("Fired when the dropdown closes"),
+    change: event("Fired when an option is selected", { value: "string" }),
+  },
+
+  slots: [
+    "trigger",
+    ["menu", "Listbox that holds the options"],
+    "opt",
   ],
 
   children: {

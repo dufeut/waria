@@ -22,7 +22,20 @@ const CONVERTED = [
   "w-separator",
   "w-split",
   "w-slot",
+  "w-choice",
+  "w-label",
+  "w-range",
+  "w-select",
+  "w-spinbutton",
+  "w-switch",
+  "w-toggles",
 ];
+
+/** Slots a source references that belong to a nested child component, not the tag itself. */
+const FOREIGN_SLOTS: Record<string, string[]> = {
+  // w-label looks inside the labelled field for these slots; they belong to w-spinbutton, w-range, w-select and w-switch
+  "w-label": ["input", "knob", "value", "trigger"],
+};
 
 const SOURCES = import.meta.glob<string>("../components/*.ts", {
   query: "?raw",
@@ -107,6 +120,7 @@ describe.each(CONVERTED)("%s metadata", (tag) => {
   it("declares every referenced slot", () => {
     const declared = slotNames(def);
     for (const name of referencedSlots(src)) {
+      if (FOREIGN_SLOTS[tag]?.includes(name)) continue;
       expect(declared, `${tag} uses slot "${name}"`).toContain(name);
     }
   });

@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { defineComponent, event, prop, common } from "../factory";
 import { setAriaOrientation, setAriaLabel } from "../aria";
 import { SLOT, ARIA } from "../constants";
 
@@ -15,6 +15,7 @@ interface RangeElement extends HTMLElement {
 
 defineComponent({
   tag: "w-range",
+  description: "A slider for picking a number within a range",
 
   styles: `
     w-range {
@@ -65,14 +66,25 @@ defineComponent({
   `,
 
   props: [
-    { name: "min", type: Number, default: 0 },
-    { name: "max", type: Number, default: 100 },
-    { name: "value", type: Number, default: 0 },
-    { name: "step", type: Number, default: 1 },
-    { name: "orientation", type: String, default: "horizontal" },
-    { name: "disabled", type: Boolean, default: false },
-    { name: "label", type: String, default: "" },
-    { name: "name", type: String, default: "" },
+    prop.number("min", "Minimum value"),
+    prop.number("max", "Maximum value", 100),
+    prop.number("value", "Current value"),
+    prop.number("step", "Increment between values", 1),
+    common.orientation(),
+    common.disabled(),
+    common.label(),
+    common.name("Form field name for the hidden input"),
+  ],
+
+  emits: {
+    change: event("Fired when the value changes", { value: "number", oldValue: "number" }),
+    input: event("Fired along with change while the value updates", { value: "number" }),
+  },
+
+  slots: [
+    ["rail", "Track the knob moves along"],
+    "fill",
+    "knob",
   ],
 
   children: {

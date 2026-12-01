@@ -472,6 +472,7 @@
           "customElement": true,
           "name": "WChoice",
           "tagName": "w-choice",
+          "description": "A group of selectable options that works as radios or checkboxes",
           "attributes": [
             {
               "name": "value",
@@ -479,15 +480,17 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Selected option name, or comma-separated names in checkbox mode"
             },
             {
               "name": "mode",
               "fieldName": "mode",
               "type": {
-                "text": "string"
+                "text": "\"radio\" | \"checkbox\""
               },
-              "default": "\"radio\""
+              "default": "\"radio\"",
+              "description": "Selection mode: one option or many"
             },
             {
               "name": "required",
@@ -495,7 +498,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Marks the group as required"
             },
             {
               "name": "disabled",
@@ -503,15 +507,17 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Disables the group and all its options"
             },
             {
               "name": "orientation",
               "fieldName": "orientation",
               "type": {
-                "text": "string"
+                "text": "\"horizontal\" | \"vertical\""
               },
-              "default": "\"vertical\""
+              "default": "\"vertical\"",
+              "description": "Layout orientation"
             }
           ],
           "members": [
@@ -522,16 +528,18 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Selected option name, or comma-separated names in checkbox mode"
             },
             {
               "kind": "field",
               "name": "mode",
               "attribute": "mode",
               "type": {
-                "text": "string"
+                "text": "\"radio\" | \"checkbox\""
               },
-              "default": "\"radio\""
+              "default": "\"radio\"",
+              "description": "Selection mode: one option or many"
             },
             {
               "kind": "field",
@@ -540,7 +548,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Marks the group as required"
             },
             {
               "kind": "field",
@@ -549,16 +558,33 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Disables the group and all its options"
             },
             {
               "kind": "field",
               "name": "orientation",
               "attribute": "orientation",
               "type": {
-                "text": "string"
+                "text": "\"horizontal\" | \"vertical\""
               },
-              "default": "\"vertical\""
+              "default": "\"vertical\"",
+              "description": "Layout orientation"
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "description": "Fired when the selection changes",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "opt",
+              "description": "Selectable option (its name is the option value)"
             }
           ]
         },
@@ -1059,6 +1085,7 @@
           "customElement": true,
           "name": "WLabel",
           "tagName": "w-label",
+          "description": "A label that associates itself with a form field",
           "attributes": [
             {
               "name": "for",
@@ -1066,7 +1093,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Id of the labelled element, defaults to the next sibling field"
             },
             {
               "name": "required",
@@ -1074,7 +1102,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Marks the field as required"
             },
             {
               "name": "disabled",
@@ -1082,7 +1111,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Disables the label and click forwarding"
             }
           ],
           "members": [
@@ -1093,7 +1123,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Id of the labelled element, defaults to the next sibling field"
             },
             {
               "kind": "field",
@@ -1102,7 +1133,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Marks the field as required"
             },
             {
               "kind": "field",
@@ -1111,7 +1143,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Disables the label and click forwarding"
             }
           ]
         },
@@ -1626,6 +1659,7 @@
           "customElement": true,
           "name": "WRange",
           "tagName": "w-range",
+          "description": "A slider for picking a number within a range",
           "attributes": [
             {
               "name": "min",
@@ -1633,7 +1667,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "0"
+              "default": "0",
+              "description": "Minimum value"
             },
             {
               "name": "max",
@@ -1641,7 +1676,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "100"
+              "default": "100",
+              "description": "Maximum value"
             },
             {
               "name": "value",
@@ -1649,7 +1685,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "0"
+              "default": "0",
+              "description": "Current value"
             },
             {
               "name": "step",
@@ -1657,15 +1694,17 @@
               "type": {
                 "text": "number"
               },
-              "default": "1"
+              "default": "1",
+              "description": "Increment between values"
             },
             {
               "name": "orientation",
               "fieldName": "orientation",
               "type": {
-                "text": "string"
+                "text": "\"horizontal\" | \"vertical\""
               },
-              "default": "\"horizontal\""
+              "default": "\"horizontal\"",
+              "description": "Layout orientation"
             },
             {
               "name": "disabled",
@@ -1673,7 +1712,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Disables the component"
             },
             {
               "name": "label",
@@ -1681,7 +1721,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Accessible label (sets aria-label)"
             },
             {
               "name": "name",
@@ -1689,7 +1730,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Form field name for the hidden input"
             }
           ],
           "members": [
@@ -1700,7 +1742,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "0"
+              "default": "0",
+              "description": "Minimum value"
             },
             {
               "kind": "field",
@@ -1709,7 +1752,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "100"
+              "default": "100",
+              "description": "Maximum value"
             },
             {
               "kind": "field",
@@ -1718,7 +1762,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "0"
+              "default": "0",
+              "description": "Current value"
             },
             {
               "kind": "field",
@@ -1727,16 +1772,18 @@
               "type": {
                 "text": "number"
               },
-              "default": "1"
+              "default": "1",
+              "description": "Increment between values"
             },
             {
               "kind": "field",
               "name": "orientation",
               "attribute": "orientation",
               "type": {
-                "text": "string"
+                "text": "\"horizontal\" | \"vertical\""
               },
-              "default": "\"horizontal\""
+              "default": "\"horizontal\"",
+              "description": "Layout orientation"
             },
             {
               "kind": "field",
@@ -1745,7 +1792,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Disables the component"
             },
             {
               "kind": "field",
@@ -1754,7 +1802,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Accessible label (sets aria-label)"
             },
             {
               "kind": "field",
@@ -1763,7 +1812,38 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Form field name for the hidden input"
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "description": "Fired when the value changes",
+              "type": {
+                "text": "CustomEvent<{ value: number; oldValue: number }>"
+              }
+            },
+            {
+              "name": "input",
+              "description": "Fired along with change while the value updates",
+              "type": {
+                "text": "CustomEvent<{ value: number }>"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "rail",
+              "description": "Track the knob moves along"
+            },
+            {
+              "name": "fill",
+              "description": "Filled portion of the track"
+            },
+            {
+              "name": "knob",
+              "description": "Draggable thumb"
             }
           ]
         },
@@ -1802,6 +1882,7 @@
           "customElement": true,
           "name": "WSelect",
           "tagName": "w-select",
+          "description": "A dropdown for choosing one option from a list",
           "attributes": [
             {
               "name": "value",
@@ -1809,7 +1890,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Selected option value"
             },
             {
               "name": "open",
@@ -1817,7 +1899,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Whether the dropdown is open"
             },
             {
               "name": "disabled",
@@ -1825,7 +1908,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Disables the component"
             },
             {
               "name": "persistent",
@@ -1833,7 +1917,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Keeps the dropdown open on outside click or Escape"
             },
             {
               "name": "placeholder",
@@ -1841,7 +1926,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"Select...\""
+              "default": "\"Select...\"",
+              "description": "Text shown when no option is selected"
             },
             {
               "name": "portal",
@@ -1849,7 +1935,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Render the listbox in a portal at the document body"
             },
             {
               "name": "label",
@@ -1857,7 +1944,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Accessible label (sets aria-label)"
             }
           ],
           "members": [
@@ -1868,7 +1956,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Selected option value"
             },
             {
               "kind": "field",
@@ -1877,7 +1966,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Whether the dropdown is open"
             },
             {
               "kind": "field",
@@ -1886,7 +1976,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Disables the component"
             },
             {
               "kind": "field",
@@ -1895,7 +1986,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Keeps the dropdown open on outside click or Escape"
             },
             {
               "kind": "field",
@@ -1904,7 +1996,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"Select...\""
+              "default": "\"Select...\"",
+              "description": "Text shown when no option is selected"
             },
             {
               "kind": "field",
@@ -1913,7 +2006,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true"
+              "default": "true",
+              "description": "Render the listbox in a portal at the document body"
             },
             {
               "kind": "field",
@@ -1922,7 +2016,45 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Accessible label (sets aria-label)"
+            }
+          ],
+          "events": [
+            {
+              "name": "open",
+              "description": "Fired when the dropdown opens",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "close",
+              "description": "Fired when the dropdown closes",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "change",
+              "description": "Fired when an option is selected",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "trigger",
+              "description": "Element that opens or toggles the component"
+            },
+            {
+              "name": "menu",
+              "description": "Listbox that holds the options"
+            },
+            {
+              "name": "opt",
+              "description": "Selectable option"
             }
           ]
         },
@@ -2618,6 +2750,7 @@
           "customElement": true,
           "name": "WSpinbutton",
           "tagName": "w-spinbutton",
+          "description": "A numeric input with increment and decrement controls",
           "attributes": [
             {
               "name": "min",
@@ -2625,7 +2758,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "0"
+              "default": "0",
+              "description": "Minimum value"
             },
             {
               "name": "max",
@@ -2633,7 +2767,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "100"
+              "default": "100",
+              "description": "Maximum value"
             },
             {
               "name": "value",
@@ -2641,7 +2776,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "0"
+              "default": "0",
+              "description": "Current value"
             },
             {
               "name": "step",
@@ -2649,7 +2785,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "1"
+              "default": "1",
+              "description": "Increment per arrow key or button press"
             },
             {
               "name": "page-step",
@@ -2657,7 +2794,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "10"
+              "default": "10",
+              "description": "Step multiplier for PageUp and PageDown"
             },
             {
               "name": "disabled",
@@ -2665,7 +2803,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Disables the component"
             },
             {
               "name": "label",
@@ -2673,7 +2812,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Accessible label (sets aria-label)"
             },
             {
               "name": "name",
@@ -2681,7 +2821,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Form field name for the hidden input"
             },
             {
               "name": "wrap",
@@ -2689,7 +2830,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Wraps from the maximum to the minimum and back"
             }
           ],
           "members": [
@@ -2700,7 +2842,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "0"
+              "default": "0",
+              "description": "Minimum value"
             },
             {
               "kind": "field",
@@ -2709,7 +2852,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "100"
+              "default": "100",
+              "description": "Maximum value"
             },
             {
               "kind": "field",
@@ -2718,7 +2862,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "0"
+              "default": "0",
+              "description": "Current value"
             },
             {
               "kind": "field",
@@ -2727,7 +2872,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "1"
+              "default": "1",
+              "description": "Increment per arrow key or button press"
             },
             {
               "kind": "field",
@@ -2736,7 +2882,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "10"
+              "default": "10",
+              "description": "Step multiplier for PageUp and PageDown"
             },
             {
               "kind": "field",
@@ -2745,7 +2892,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Disables the component"
             },
             {
               "kind": "field",
@@ -2754,7 +2902,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Accessible label (sets aria-label)"
             },
             {
               "kind": "field",
@@ -2763,7 +2912,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Form field name for the hidden input"
             },
             {
               "kind": "field",
@@ -2772,7 +2922,42 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Wraps from the maximum to the minimum and back"
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "description": "Fired when the value changes",
+              "type": {
+                "text": "CustomEvent<{ value: number; oldValue: number }>"
+              }
+            },
+            {
+              "name": "input",
+              "description": "Fired along with change while the value updates",
+              "type": {
+                "text": "CustomEvent<{ value: number }>"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "input",
+              "description": "Text input element"
+            },
+            {
+              "name": "value",
+              "description": "Displayed value when no input is used"
+            },
+            {
+              "name": "up",
+              "description": "Button that increments the value"
+            },
+            {
+              "name": "down",
+              "description": "Button that decrements the value"
             }
           ]
         },
@@ -2864,6 +3049,7 @@
           "customElement": true,
           "name": "WSwitch",
           "tagName": "w-switch",
+          "description": "A two-state toggle button",
           "attributes": [
             {
               "name": "pressed",
@@ -2871,7 +3057,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Whether the switch is on"
             },
             {
               "name": "disabled",
@@ -2879,7 +3066,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Disables the component"
             },
             {
               "name": "label",
@@ -2887,7 +3075,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Accessible label (sets aria-label)"
             }
           ],
           "members": [
@@ -2898,7 +3087,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Whether the switch is on"
             },
             {
               "kind": "field",
@@ -2907,7 +3097,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Disables the component"
             },
             {
               "kind": "field",
@@ -2916,7 +3107,23 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Accessible label (sets aria-label)"
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "description": "Fired when the switch is toggled",
+              "type": {
+                "text": "CustomEvent<{ pressed: boolean }>"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "trigger",
+              "description": "Button that toggles the switch"
             }
           ]
         },
@@ -3132,6 +3339,7 @@
           "customElement": true,
           "name": "WToggles",
           "tagName": "w-toggles",
+          "description": "A group of toggle buttons with single or multiple selection",
           "attributes": [
             {
               "name": "value",
@@ -3139,7 +3347,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Pressed item names, comma-separated"
             },
             {
               "name": "multiple",
@@ -3147,7 +3356,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Allows more than one item to be pressed"
             },
             {
               "name": "disabled",
@@ -3155,7 +3365,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Disables the component"
             },
             {
               "name": "label",
@@ -3163,7 +3374,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Accessible label (sets aria-label)"
             }
           ],
           "members": [
@@ -3174,7 +3386,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Pressed item names, comma-separated"
             },
             {
               "kind": "field",
@@ -3183,7 +3396,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Allows more than one item to be pressed"
             },
             {
               "kind": "field",
@@ -3192,7 +3406,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Disables the component"
             },
             {
               "kind": "field",
@@ -3201,7 +3416,23 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Accessible label (sets aria-label)"
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "description": "Fired when the pressed items change",
+              "type": {
+                "text": "CustomEvent<{ value: string[] }>"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "item",
+              "description": "Toggle button (its name is the item value)"
             }
           ]
         },
