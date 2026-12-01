@@ -1098,7 +1098,7 @@
           "events": [
             {
               "name": "select",
-              "description": "Fired when a cell or row is selected or toggled",
+              "description": "Fired when a cell or row is selected or toggled; row is null if the cell is outside a row, rowIndex and cellIndex are the grid's current focus indices",
               "type": {
                 "text": "CustomEvent<{ cell: HTMLElement; row: unknown; rowIndex: number; cellIndex: number }>"
               }

@@ -30,10 +30,7 @@ defineComponent({
     prop.string("label", "Accessible label (sets aria-label)", "Tree Grid"),
     prop.oneOf("selectionMode", ["none", "single", "multiple"], "single", "How many rows can be selected"),
     // No default: with no height attribute the treegrid does not scroll
-    {
-      ...prop.string("height", "CSS height, for example 240px; makes the treegrid scroll"),
-      default: null,
-    },
+    prop.string("height", "CSS height, for example 240px; makes the treegrid scroll", null),
   ],
 
   emits: {

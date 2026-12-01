@@ -33,14 +33,11 @@ defineComponent({
     prop.oneOf("selectionMode", ["none", "cell", "row"], "cell", "What receives aria-selected: the cell, the whole row, or nothing"),
     prop.boolean("multiSelect", "Allows several cells or rows to be selected at once"),
     // No default: with no height attribute the grid does not scroll
-    {
-      ...prop.string("height", "CSS height, for example 240px; makes the grid scroll"),
-      default: null,
-    },
+    prop.string("height", "CSS height, for example 240px; makes the grid scroll", null),
   ],
 
   emits: {
-    select: event("Fired when a cell or row is selected or toggled", {
+    select: event("Fired when a cell or row is selected or toggled; row is null if the cell is outside a row, rowIndex and cellIndex are the grid's current focus indices", {
       cell: "HTMLElement",
       row: "unknown",
       rowIndex: "number",

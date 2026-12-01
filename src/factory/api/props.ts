@@ -17,7 +17,7 @@ function build(
 }
 
 export const prop = {
-  string: (name: string, description: string, def = "", extra?: PropExtra) =>
+  string: (name: string, description: string, def: string | null = "", extra?: PropExtra) =>
     build(name, String, def, description, extra),
 
   number: (name: string, description: string, def = 0, extra?: PropExtra) =>

@@ -60,11 +60,36 @@ const byTag = new Map(defs.map((d) => [d.tag, d]));
 /** Every registered component must declare full API metadata. */
 const ALL_TAGS = defs.map((d) => d.tag).sort();
 
-describe("no prop object literals in component sources", () => {
-  // Props are built with prop.* / common.*, never `{ name: "x", type: ... }` literals.
-  const PROP_LITERAL = /\{\s*name:\s*"[^"]+",\s*type:/;
+/** Patterns that mean a prop was written by hand instead of via prop.* / common.*. */
+const DRY_PATTERNS: RegExp[] = [
+  /\btype:\s*(String|Number|Boolean|Array|Object)\b/,
+  /\.\.\.\s*(prop|common)\./,
+];
+const violatesDry = (src: string): boolean =>
+  DRY_PATTERNS.some((re) => re.test(stripComments(src)));
+
+describe("no hand-written props in component sources", () => {
+  it("found component sources", () => {
+    expect(Object.keys(SOURCES).length).toBeGreaterThan(0);
+  });
+
+  it("flags literals and spread overrides (self-test)", () => {
+    expect(violatesDry('{ name: "x", type: String }')).toBe(true);
+    expect(violatesDry("{ type: Number, name: 'x' }")).toBe(true);
+    expect(violatesDry('{ ...prop.string("a", "b"), default: null }')).toBe(true);
+    expect(violatesDry('{ ...common.open(), default: true }')).toBe(true);
+    expect(violatesDry('prop.string("a", "b", null)')).toBe(false);
+  });
+
+  it("every file that calls defineComponent is registered", () => {
+    const files = Object.values(SOURCES).filter((s) =>
+      stripComments(s).includes("defineComponent("),
+    );
+    expect(files).toHaveLength(defs.length);
+  });
+
   it.each(Object.entries(SOURCES))("%s", (_path, source) => {
-    expect(stripComments(source)).not.toMatch(PROP_LITERAL);
+    expect(violatesDry(source)).toBe(false);
   });
 });
 
