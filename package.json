@@ -38,7 +38,7 @@
   "sideEffects": true,
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build && tsc -p tsconfig.build.json && node scripts/manifest.mjs --dist",
+    "build": "tsc && vite build && node scripts/check-bundle-metadata.mjs && tsc -p tsconfig.build.json && node scripts/manifest.mjs --dist",
     "preview": "vite preview",
     "test": "playwright test",
     "test:unit": "vitest run",

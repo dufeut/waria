@@ -1,5 +1,6 @@
 import { defineConfig } from "vitest/config";
 import type { MinifyOptions } from "terser";
+import { stripApiMetadata } from "./src/manifest/strip";
 
 const globalName = "waria";
 
@@ -46,6 +47,16 @@ const terserOptions: MinifyOptions = {
 };
 
 export default defineConfig({
+  plugins: [
+    {
+      // Drops descriptions, emits and slots from the shipped bundle; only
+      // scripts/manifest.mjs (serve mode, unaffected) reads them.
+      name: "waria:strip-api-metadata",
+      apply: "build",
+      enforce: "post",
+      transform: (code, id) => stripApiMetadata(code, id),
+    },
+  ],
   test: {
     include: ["src/**/*.test.ts"],
   },
