@@ -39,3 +39,9 @@ of the GitHub Release, above the generated list of changes.
 
 - API descriptions are stripped from the shipped bundle:
   `dist/index.js` is 122.57 kB / 32.56 kB gzip.
+
+### Fixed
+
+- `w-choice` in checkbox mode no longer sets `aria-orientation`, which ARIA
+  does not allow on `role="group"`. In radio mode it now also updates when
+  `orientation` changes.

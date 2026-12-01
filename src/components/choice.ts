@@ -66,7 +66,12 @@ defineComponent({
         "role",
         el.mode === "radio" ? "radiogroup" : "group"
       );
-      ctx.element.setAttribute(ARIA.orientation, el.orientation);
+      // ARIA 1.2 allows aria-orientation on radiogroup but not on group.
+      if (el.mode === "radio") {
+        ctx.element.setAttribute(ARIA.orientation, el.orientation);
+      } else {
+        ctx.element.removeAttribute(ARIA.orientation);
+      }
 
       if (el.disabled) {
         ctx.element.setAttribute(ARIA.disabled, "true");
@@ -179,6 +184,7 @@ defineComponent({
           updateAria();
         }
         if (mutation.attributeName === "orientation") {
+          updateAria();
           setupRovingTabindex();
         }
       }
