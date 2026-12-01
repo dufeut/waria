@@ -4,6 +4,9 @@ import schema from "custom-elements-manifest/schema.json";
 import type { CustomElementDeclaration } from "custom-elements-manifest/schema";
 import type { ComponentSchema } from "../factory";
 import { buildManifest } from "./build";
+import { loadDefinitions } from "./load";
+
+const validate = new Ajv({ strict: false }).compile(schema);
 
 const sample = [
   {
@@ -105,9 +108,15 @@ describe("buildManifest", () => {
   });
 
   it("validates against the CEM JSON schema", () => {
-    const ajv = new Ajv({ strict: false });
-    const validate = ajv.compile(schema);
     const ok = validate(buildManifest(sample));
+    expect(validate.errors).toBeNull();
+    expect(ok).toBe(true);
+  });
+
+  it("validates the real component manifest against the CEM JSON schema", async () => {
+    const defs = await loadDefinitions();
+    expect(defs.length).toBeGreaterThan(30);
+    const ok = validate(buildManifest(defs));
     expect(validate.errors).toBeNull();
     expect(ok).toBe(true);
   });

@@ -13,6 +13,12 @@ import { createServer } from "vite";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
+// The JSX converter imports every element class by name for its `ref` typing,
+// but waria registers elements without exporting per-element classes. Point
+// the converter at a placeholder module, then alias each name it imported to
+// the exported WComponent element type.
+const ELEMENTS_IMPORT = "@waria/elements";
+
 // runnerImport closes its module runner once the entry module resolves, which
 // breaks the lazy import inside loadDefinitions(), so use an SSR server.
 const server = await createServer({
@@ -71,25 +77,25 @@ async function writeDist() {
     hideLogs: true,
   });
 
+  // waria slots are <w-slot name> children, not the native slot="name"
+  // children that the CEM `slots` field means to editors. VS Code custom data
+  // only shows slots in hover text, so relabel that section.
   vscode.generateVsCodeCustomElementData(manifest, {
     outdir: dist,
     htmlFileName: "vscode.html-custom-data.json",
     cssFileName: null,
+    labels: { slots: "Slots (written as `<w-slot name>` children)" },
     hideLogs: true,
   });
 
-  jetbrains.generateJetBrainsWebTypes(manifest, {
+  // web-types `slots` drive slot="name" completions in JetBrains IDEs, which do
+  // nothing in waria, so the JetBrains converter gets a copy without slots.
+  jetbrains.generateJetBrainsWebTypes(withoutSlots(manifest), {
     outdir: dist,
     webTypesFileName: "web-types.json",
     hideLogs: true,
   });
 }
-
-// The JSX converter imports every element class by name for its `ref` typing,
-// but waria registers elements without exporting per-element classes. Point
-// the converter at a placeholder module, then alias each name it imported to
-// the exported WComponent element type.
-const ELEMENTS_IMPORT = "@waria/elements";
 
 function rewriteElementImport(file) {
   const source = readFileSync(file, "utf8");
@@ -103,7 +109,19 @@ function rewriteElementImport(file) {
     `import type { WComponent } from "../index.js";`,
     ...names.map((name) => `type ${name} = WComponent;`),
   ].join("\n");
-  writeFileSync(file, source.replace(pattern, aliases));
+  const output = source.replace(pattern, aliases);
+  if (output.includes(ELEMENTS_IMPORT)) {
+    throw new Error(`jsx.d.ts: ${ELEMENTS_IMPORT} is still referenced`);
+  }
+  writeFileSync(file, output);
+}
+
+function withoutSlots(cem) {
+  const copy = structuredClone(cem);
+  for (const mod of copy.modules) {
+    for (const decl of mod.declarations ?? []) delete decl.slots;
+  }
+  return copy;
 }
 
 function unwrapEventTypes(cem) {

@@ -84,7 +84,7 @@ function buildDeclaration(def: ComponentSchema): CustomElementDeclaration {
 
 /** Map component definitions to a Custom Elements Manifest (pure). */
 export function buildManifest(defs: readonly ComponentSchema[]): Package {
-  const sorted = [...defs].sort((a, b) => a.tag.localeCompare(b.tag));
+  const sorted = [...defs].sort((a, b) => a.tag < b.tag ? -1 : a.tag > b.tag ? 1 : 0);
   const declarations = sorted.map(buildDeclaration);
   const exports = declarations.map((d): CustomElementExport => ({
     kind: "custom-element-definition",
