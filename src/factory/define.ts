@@ -7,6 +7,7 @@ import { createEventScope, type EventScope } from "../core/events";
 import type { Transition } from "../core/transitions";
 import type { State } from "../core/state";
 import { createContext, invalidateChildCache } from "./context";
+import { toKebabCase } from "./naming";
 import type {
   ComponentSchema,
   PropType,
@@ -94,13 +95,6 @@ function updateAttribute(
   } else {
     element.setAttribute(name, attrValue);
   }
-}
-
-/**
- * Convert camelCase to kebab-case
- */
-function toKebabCase(str: string): string {
-  return str.replace(/([A-Z])/g, "-$1").toLowerCase();
 }
 
 /**

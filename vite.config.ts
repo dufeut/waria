@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 import type { MinifyOptions } from "terser";
 
 const globalName = "waria";
@@ -46,6 +46,9 @@ const terserOptions: MinifyOptions = {
 };
 
 export default defineConfig({
+  test: {
+    include: ["src/**/*.test.ts"],
+  },
   build: {
     lib: {
       entry: "src/index.ts",

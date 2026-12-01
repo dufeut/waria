@@ -4,11 +4,18 @@
 
 export { defineComponent, init, isInitialized } from './define';
 export { createContext, invalidateChildCache } from './context';
+export * from './api';
 export type {
   ComponentSchema,
   ComponentContext,
   PropDefinition,
   PropType,
+  DetailTypeName,
+  DetailShape,
+  EmitDefinition,
+  EmitMap,
+  SlotName,
+  SlotSpec,
   ChildConfig,
   ChildDefinition,
   EventConfig,

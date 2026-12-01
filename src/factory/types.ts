@@ -7,6 +7,7 @@ import type { Transition, TransitionConfig } from '../core/transitions';
 import type { SchedulerInstance } from '../core/scheduler';
 import type { CacheInstance } from '../core/cache';
 import type { EventScope } from '../core/events';
+import type { SLOT } from '../constants';
 
 // Property types
 export type PropType =
@@ -22,7 +23,35 @@ export interface PropDefinition {
   default?: unknown;
   reflect?: boolean;
   attribute?: string;
+  description?: string;
+  values?: readonly string[];
 }
+
+// Event detail documentation
+export type DetailTypeName =
+  | "string"
+  | "number"
+  | "boolean"
+  | "string[]"
+  | "number[]"
+  | "HTMLElement"
+  | "HTMLElement[]"
+  | "unknown";
+
+export type DetailShape = Readonly<Record<string, DetailTypeName>>;
+
+export interface EmitDefinition<
+  S extends DetailShape | undefined = DetailShape | undefined,
+> {
+  description: string;
+  detail?: S;
+}
+
+export type EmitMap = Readonly<Record<string, EmitDefinition>>;
+
+// Slot documentation
+export type SlotName = Exclude<keyof typeof SLOT, "items">;
+export type SlotSpec = SlotName | readonly [SlotName, string];
 
 // Child configuration
 export interface ChildConfig {
