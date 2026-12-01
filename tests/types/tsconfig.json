@@ -1,0 +1,18 @@
+{
+  // Type fixtures for the generated JSX typings (pnpm test:types).
+  // react.tsx uses the react-jsx runtime below; preact.tsx overrides it with
+  // an @jsxImportSource pragma, so one project covers both.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": [],
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": false
+  },
+  "include": ["*.tsx"]
+}

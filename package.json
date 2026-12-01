@@ -19,19 +19,31 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./custom-elements.json": "./dist/custom-elements.json",
+    "./vscode.html-custom-data.json": "./dist/vscode.html-custom-data.json",
+    "./web-types.json": "./dist/web-types.json",
+    "./jsx": {
+      "types": "./dist/types/jsx.d.ts"
+    },
+    "./vue": {
+      "types": "./dist/types/vue.d.ts"
     }
   },
+  "customElements": "dist/custom-elements.json",
+  "web-types": "dist/web-types.json",
   "files": [
     "dist"
   ],
   "sideEffects": true,
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build && tsc -p tsconfig.build.json",
+    "build": "tsc && vite build && tsc -p tsconfig.build.json && node scripts/manifest.mjs --dist",
     "preview": "vite preview",
     "test": "playwright test",
     "test:unit": "vitest run",
-    "manifest": "node scripts/manifest.mjs"
+    "manifest": "node scripts/manifest.mjs",
+    "test:types": "tsc -p tests/types"
   },
   "keywords": [
     "web-components",
@@ -46,8 +58,14 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.1",
+    "@types/react": "^19.3.3",
+    "@wc-toolkit/jsx-types": "^1.8.2",
     "ajv": "^8.20.0",
+    "custom-element-jet-brains-integration": "^1.8.0",
+    "custom-element-vs-code-integration": "^1.5.0",
+    "custom-element-vuejs-integration": "^1.4.0",
     "custom-elements-manifest": "^2.1.0",
+    "preact": "^11.2.0",
     "terser": "^5.44.1",
     "typescript": "~5.9.3",
     "vite": "^7.2.4",

@@ -25,5 +25,14 @@ jobs:
       - name: Type check
         run: pnpm exec tsc --noEmit
 
+      - name: Unit tests
+        run: pnpm test:unit
+
+      - name: Manifest is up to date
+        run: pnpm manifest && git diff --exit-code custom-elements.json
+
       - name: Build
         run: pnpm build
+
+      - name: Type fixtures
+        run: pnpm test:types
