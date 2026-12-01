@@ -134,6 +134,13 @@ The `jsx` and `vue` entries are types only: import them from a `.d.ts` file, nev
 
 See [TypeScript & Editors](https://dufeut.github.io/waria/concepts/typescript-and-editors) for details and limitations.
 
+## AI coding agents
+
+The package ships an [Agent Skill](https://agentskills.io) at `node_modules/@dufeut/waria/skills/waria/`. It teaches coding agents (Claude Code, Codex, Cursor, Copilot and others) the slot structure, styling hooks and a tested example for every component, matched to the version you installed.
+
+- Copy the `skills/waria` folder into your agent's skills directory (for example `.claude/skills/` or `.agents/skills/`), or use a tool that links skills from `node_modules`, such as skillpm or npm-skills.
+- Or add one line to your project's `AGENTS.md`: `For Waria components, read node_modules/@dufeut/waria/skills/waria/SKILL.md`.
+
 ## Components
 
 | Category   | Components                                                                 |
