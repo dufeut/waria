@@ -373,6 +373,11 @@ declare module "preact" {
         height?: string;
       };
 
+      // Split
+      "w-split": WariaBaseAttributes & {
+        direction?: "horizontal" | "vertical";
+      };
+
       // View
       "w-view": WariaBaseAttributes & {
         path?: string;
