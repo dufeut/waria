@@ -293,7 +293,6 @@ declare module "preact" {
       "w-select": WariaBaseAttributes & {
         value?: string;
         open?: boolean;
-        placement?: string;
         portal?: boolean;
         disabled?: boolean;
         persistent?: boolean;
@@ -376,6 +375,8 @@ declare module "preact" {
       // Split
       "w-split": WariaBaseAttributes & {
         direction?: "horizontal" | "vertical";
+        min?: number;
+        step?: number;
       };
 
       // View
