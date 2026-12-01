@@ -13,6 +13,7 @@ import type {
   PropType,
   CleanupFn,
   ComponentContext,
+  EmitMap,
   WComponent,
 } from "./types";
 
@@ -386,7 +387,8 @@ function registerComponent<T extends HTMLElement = HTMLElement & WComponent>(
  */
 export function defineComponent<
   T extends HTMLElement = HTMLElement & WComponent,
->(schema: ComponentSchema<T>): void {
+  const E extends EmitMap = EmitMap,
+>(schema: ComponentSchema<T, E>): void {
   if (schema.styles) {
     if (initialized && wariaSheet) {
       // Library already running — append to the live stylesheet.
@@ -399,7 +401,7 @@ export function defineComponent<
 
   if (initialized) {
     // Already initialized - register immediately
-    registerComponent(schema);
+    registerComponent(schema as unknown as ComponentSchema<T>);
   } else {
     // Queue for later registration
     pendingComponents.push(

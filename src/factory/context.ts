@@ -122,7 +122,7 @@ export function createContext(config: ContextConfig): ComponentContext {
       return cache.query.all<E>(element, `w-slot[${slot}] > *`);
     },
 
-    emit<D = unknown>(event: string, detail?: D, options?: CustomEventInit): boolean {
+    emit(event: string, detail?: unknown, options?: CustomEventInit): boolean {
       const customEvent = new CustomEvent(event, {
         detail,
         bubbles: true,

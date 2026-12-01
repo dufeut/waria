@@ -49,6 +49,24 @@ export interface EmitDefinition<
 
 export type EmitMap = Readonly<Record<string, EmitDefinition>>;
 
+interface DetailTypeMap {
+  string: string;
+  number: number;
+  boolean: boolean;
+  "string[]": string[];
+  "number[]": number[];
+  HTMLElement: HTMLElement;
+  "HTMLElement[]": HTMLElement[];
+  unknown: unknown;
+}
+
+/** Maps an emit definition's detail shape to the TypeScript detail type. */
+export type DetailOf<E extends EmitDefinition> = E["detail"] extends infer S
+  ? S extends DetailShape
+    ? { -readonly [K in keyof S]: DetailTypeMap[S[K]] }
+    : undefined
+  : undefined;
+
 // Slot documentation
 export type SlotName = Exclude<keyof typeof SLOT, "items">;
 export type SlotSpec = SlotName | readonly [SlotName, string];
@@ -99,7 +117,10 @@ export type CleanupFn = () => void;
 /**
  * Component Context - Provided to setup function
  */
-export interface ComponentContext<T extends HTMLElement = HTMLElement> {
+export interface ComponentContext<
+  T extends HTMLElement = HTMLElement,
+  E extends EmitMap = EmitMap,
+> {
   /** The custom element instance */
   element: T;
 
@@ -137,7 +158,11 @@ export interface ComponentContext<T extends HTMLElement = HTMLElement> {
   querySlot<E extends Element = Element>(slot: string): E[];
 
   /** Emit custom event */
-  emit<D = unknown>(event: string, detail?: D, options?: CustomEventInit): boolean;
+  emit<K extends keyof E & string>(
+    event: K,
+    detail?: string extends keyof E ? unknown : DetailOf<E[K]>,
+    options?: CustomEventInit,
+  ): boolean;
 
   /** ARIA helpers */
   aria: {
@@ -154,9 +179,21 @@ export interface ComponentContext<T extends HTMLElement = HTMLElement> {
 /**
  * Component Schema - Declarative configuration for defineComponent
  */
-export interface ComponentSchema<T extends HTMLElement = HTMLElement> {
+export interface ComponentSchema<
+  T extends HTMLElement = HTMLElement,
+  E extends EmitMap = EmitMap,
+> {
   /** Custom element tag name (must include hyphen) */
   tag: string;
+
+  /** Human-readable component description */
+  description?: string;
+
+  /** Documented custom events, used to type ctx.emit */
+  emits?: E;
+
+  /** Documented slots */
+  slots?: readonly SlotSpec[];
 
   /** Reactive properties */
   props?: PropDefinition[];
@@ -183,7 +220,7 @@ export interface ComponentSchema<T extends HTMLElement = HTMLElement> {
   aria?: AriaConfig;
 
   /** Lifecycle setup */
-  setup?: (ctx: ComponentContext<T>) => void | CleanupFn;
+  setup?: (ctx: ComponentContext<T, E>) => void | CleanupFn;
 
   /** Methods to add to the element prototype */
   methods?: {
