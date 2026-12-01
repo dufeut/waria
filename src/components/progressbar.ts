@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { defineComponent, prop, common } from "../factory";
 import { onAttributeChange } from "../core/observe";
 import { SLOT, ARIA } from "../constants";
 
@@ -12,6 +12,7 @@ interface ProgressbarElement extends HTMLElement {
 
 defineComponent({
   tag: "w-progressbar",
+  description: "A progress indicator for a task with a known or unknown duration",
 
   styles: `
     w-progressbar {
@@ -23,12 +24,16 @@ defineComponent({
   `,
 
   props: [
-    { name: "value", type: Number, default: 0 },
-    { name: "min", type: Number, default: 0 },
-    { name: "max", type: Number, default: 100 },
-    { name: "indeterminate", type: Boolean, default: false },
-    { name: "label", type: String, default: "" },
+    prop.number("value", "Current progress, clamped between min and max"),
+    prop.number("min", "Minimum value"),
+    prop.number("max", "Maximum value", 100),
+    prop.boolean("indeterminate", "Progress is unknown; removes aria-valuenow"),
+    common.label(),
   ],
+
+  emits: {},
+
+  slots: [["dot", "Fill element; its width is set from the --w-fill custom property"]],
 
   children: {
     indicator: SLOT.dot,

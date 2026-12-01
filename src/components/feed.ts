@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { defineComponent, prop } from "../factory";
 import {
   setAriaLabel,
   setAriaLive,
@@ -17,16 +17,21 @@ interface FeedElement extends HTMLElement {
 
 defineComponent({
   tag: "w-feed",
+  description: "A scrolling list of articles with paging keyboard navigation",
 
   styles: `
     w-feed { display: block; }
   `,
 
   props: [
-    { name: "label", type: String, default: "Feed" },
-    { name: "busy", type: Boolean, default: false },
-    { name: "loading", type: Boolean, default: false },
+    prop.string("label", "Accessible label (sets aria-label)", "Feed"),
+    prop.boolean("busy", "Marks the feed as busy (sets aria-busy)"),
+    prop.boolean("loading", "Marks the feed as loading more items (sets aria-busy)"),
   ],
+
+  emits: {},
+
+  slots: [["item", "Feed article; gets role article with its position in the feed"]],
 
   children: {
     items: { selector: SLOT.item, multiple: true },

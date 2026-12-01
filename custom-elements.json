@@ -940,6 +940,7 @@
           "customElement": true,
           "name": "WFeed",
           "tagName": "w-feed",
+          "description": "A scrolling list of articles with paging keyboard navigation",
           "attributes": [
             {
               "name": "label",
@@ -947,7 +948,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"Feed\""
+              "default": "\"Feed\"",
+              "description": "Accessible label (sets aria-label)"
             },
             {
               "name": "busy",
@@ -955,7 +957,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Marks the feed as busy (sets aria-busy)"
             },
             {
               "name": "loading",
@@ -963,7 +966,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Marks the feed as loading more items (sets aria-busy)"
             }
           ],
           "members": [
@@ -974,7 +978,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"Feed\""
+              "default": "\"Feed\"",
+              "description": "Accessible label (sets aria-label)"
             },
             {
               "kind": "field",
@@ -983,7 +988,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Marks the feed as busy (sets aria-busy)"
             },
             {
               "kind": "field",
@@ -992,7 +998,14 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Marks the feed as loading more items (sets aria-busy)"
+            }
+          ],
+          "slots": [
+            {
+              "name": "item",
+              "description": "Feed article; gets role article with its position in the feed"
             }
           ]
         },
@@ -1001,6 +1014,7 @@
           "customElement": true,
           "name": "WGrid",
           "tagName": "w-grid",
+          "description": "An interactive grid of rows and cells with keyboard navigation and selection",
           "attributes": [
             {
               "name": "label",
@@ -1008,15 +1022,17 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"Grid\""
+              "default": "\"Grid\"",
+              "description": "Accessible label (sets aria-label)"
             },
             {
               "name": "selection-mode",
               "fieldName": "selectionMode",
               "type": {
-                "text": "string"
+                "text": "\"none\" | \"cell\" | \"row\""
               },
-              "default": "\"cell\""
+              "default": "\"cell\"",
+              "description": "What receives aria-selected: the cell, the whole row, or nothing"
             },
             {
               "name": "multi-select",
@@ -1024,7 +1040,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Allows several cells or rows to be selected at once"
             },
             {
               "name": "height",
@@ -1032,7 +1049,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "null"
+              "default": "null",
+              "description": "CSS height, for example 240px; makes the grid scroll"
             }
           ],
           "members": [
@@ -1043,16 +1061,18 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"Grid\""
+              "default": "\"Grid\"",
+              "description": "Accessible label (sets aria-label)"
             },
             {
               "kind": "field",
               "name": "selectionMode",
               "attribute": "selection-mode",
               "type": {
-                "text": "string"
+                "text": "\"none\" | \"cell\" | \"row\""
               },
-              "default": "\"cell\""
+              "default": "\"cell\"",
+              "description": "What receives aria-selected: the cell, the whole row, or nothing"
             },
             {
               "kind": "field",
@@ -1061,7 +1081,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Allows several cells or rows to be selected at once"
             },
             {
               "kind": "field",
@@ -1070,7 +1091,45 @@
               "type": {
                 "text": "string"
               },
-              "default": "null"
+              "default": "null",
+              "description": "CSS height, for example 240px; makes the grid scroll"
+            }
+          ],
+          "events": [
+            {
+              "name": "select",
+              "description": "Fired when a cell or row is selected or toggled",
+              "type": {
+                "text": "CustomEvent<{ cell: HTMLElement; row: unknown; rowIndex: number; cellIndex: number }>"
+              }
+            },
+            {
+              "name": "selectAll",
+              "description": "Fired when Ctrl+A selects every cell or row",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "selectionCleared",
+              "description": "Fired when clearSelection() clears the selection",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "row",
+              "description": "Grid row; add the sticky attribute to pin it to the top"
+            },
+            {
+              "name": "cell",
+              "description": "Grid cell; the size attribute (1 to 12) sets its flex weight"
+            },
+            {
+              "name": "head",
+              "description": "Row header inside a row (gets role rowheader)"
             }
           ]
         },
@@ -1785,6 +1844,7 @@
           "customElement": true,
           "name": "WProgressbar",
           "tagName": "w-progressbar",
+          "description": "A progress indicator for a task with a known or unknown duration",
           "attributes": [
             {
               "name": "value",
@@ -1792,7 +1852,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "0"
+              "default": "0",
+              "description": "Current progress, clamped between min and max"
             },
             {
               "name": "min",
@@ -1800,7 +1861,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "0"
+              "default": "0",
+              "description": "Minimum value"
             },
             {
               "name": "max",
@@ -1808,7 +1870,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "100"
+              "default": "100",
+              "description": "Maximum value"
             },
             {
               "name": "indeterminate",
@@ -1816,7 +1879,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Progress is unknown; removes aria-valuenow"
             },
             {
               "name": "label",
@@ -1824,7 +1888,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Accessible label (sets aria-label)"
             }
           ],
           "members": [
@@ -1835,7 +1900,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "0"
+              "default": "0",
+              "description": "Current progress, clamped between min and max"
             },
             {
               "kind": "field",
@@ -1844,7 +1910,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "0"
+              "default": "0",
+              "description": "Minimum value"
             },
             {
               "kind": "field",
@@ -1853,7 +1920,8 @@
               "type": {
                 "text": "number"
               },
-              "default": "100"
+              "default": "100",
+              "description": "Maximum value"
             },
             {
               "kind": "field",
@@ -1862,7 +1930,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false"
+              "default": "false",
+              "description": "Progress is unknown; removes aria-valuenow"
             },
             {
               "kind": "field",
@@ -1871,7 +1940,14 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"\""
+              "default": "\"\"",
+              "description": "Accessible label (sets aria-label)"
+            }
+          ],
+          "slots": [
+            {
+              "name": "dot",
+              "description": "Fill element; its width is set from the --w-fill custom property"
             }
           ]
         },
@@ -3991,6 +4067,7 @@
           "customElement": true,
           "name": "WTreegrid",
           "tagName": "w-treegrid",
+          "description": "A grid of rows and cells in a hierarchy, with expandable rows and selection",
           "attributes": [
             {
               "name": "label",
@@ -3998,15 +4075,17 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"Tree Grid\""
+              "default": "\"Tree Grid\"",
+              "description": "Accessible label (sets aria-label)"
             },
             {
               "name": "selection-mode",
               "fieldName": "selectionMode",
               "type": {
-                "text": "string"
+                "text": "\"none\" | \"single\" | \"multiple\""
               },
-              "default": "\"single\""
+              "default": "\"single\"",
+              "description": "How many rows can be selected"
             },
             {
               "name": "height",
@@ -4014,7 +4093,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "null"
+              "default": "null",
+              "description": "CSS height, for example 240px; makes the treegrid scroll"
             }
           ],
           "members": [
@@ -4025,16 +4105,18 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"Tree Grid\""
+              "default": "\"Tree Grid\"",
+              "description": "Accessible label (sets aria-label)"
             },
             {
               "kind": "field",
               "name": "selectionMode",
               "attribute": "selection-mode",
               "type": {
-                "text": "string"
+                "text": "\"none\" | \"single\" | \"multiple\""
               },
-              "default": "\"single\""
+              "default": "\"single\"",
+              "description": "How many rows can be selected"
             },
             {
               "kind": "field",
@@ -4043,7 +4125,48 @@
               "type": {
                 "text": "string"
               },
-              "default": "null"
+              "default": "null",
+              "description": "CSS height, for example 240px; makes the treegrid scroll"
+            }
+          ],
+          "events": [
+            {
+              "name": "expand",
+              "description": "Fired when a row is expanded",
+              "type": {
+                "text": "CustomEvent<{ row: HTMLElement }>"
+              }
+            },
+            {
+              "name": "collapse",
+              "description": "Fired when a row is collapsed",
+              "type": {
+                "text": "CustomEvent<{ row: HTMLElement }>"
+              }
+            },
+            {
+              "name": "select",
+              "description": "Fired when a row is selected or toggled",
+              "type": {
+                "text": "CustomEvent<{ row: HTMLElement; selected: boolean }>"
+              }
+            },
+            {
+              "name": "selectionCleared",
+              "description": "Fired when clearSelection() clears the selection",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "row",
+              "description": "Grid row; set data-level for its depth and the sticky attribute to pin it"
+            },
+            {
+              "name": "cell",
+              "description": "Grid cell; the size attribute (1 to 12) sets its flex weight"
             }
           ]
         },

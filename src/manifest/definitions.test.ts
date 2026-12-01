@@ -4,40 +4,6 @@ import { loadDefinitions } from "./load";
 import { propsSnapshot } from "./test-utils";
 import baseline from "./props-baseline.json";
 
-/** Tags whose schemas declare full API metadata. Later groups extend this. */
-const CONVERTED = [
-  "w-accordion",
-  "w-collapsible",
-  "w-tabs",
-  "w-tree",
-  "w-breadcrumb",
-  "w-nav",
-  "w-toolbar",
-  "w-view",
-  "w-aspect-ratio",
-  "w-avatar",
-  "w-carousel",
-  "w-link",
-  "w-scrollbar",
-  "w-separator",
-  "w-split",
-  "w-slot",
-  "w-choice",
-  "w-label",
-  "w-range",
-  "w-select",
-  "w-spinbutton",
-  "w-switch",
-  "w-toggles",
-  "w-context-menu",
-  "w-dialog",
-  "w-hover-card",
-  "w-menu",
-  "w-popover",
-  "w-toast",
-  "w-tooltip",
-];
-
 /** Slots a source references that belong to a nested child component, not the tag itself. */
 const FOREIGN_SLOTS: Record<string, string[]> = {
   // w-label looks inside the labelled field for these slots; they belong to w-spinbutton, w-range, w-select and w-switch
@@ -91,8 +57,18 @@ function slotNames(def: ComponentSchema): string[] {
 
 const defs = await loadDefinitions();
 const byTag = new Map(defs.map((d) => [d.tag, d]));
+/** Every registered component must declare full API metadata. */
+const ALL_TAGS = defs.map((d) => d.tag).sort();
 
-describe.each(CONVERTED)("%s metadata", (tag) => {
+describe("no prop object literals in component sources", () => {
+  // Props are built with prop.* / common.*, never `{ name: "x", type: ... }` literals.
+  const PROP_LITERAL = /\{\s*name:\s*"[^"]+",\s*type:/;
+  it.each(Object.entries(SOURCES))("%s", (_path, source) => {
+    expect(stripComments(source)).not.toMatch(PROP_LITERAL);
+  });
+});
+
+describe.each(ALL_TAGS)("%s metadata", (tag) => {
   const def = byTag.get(tag)!;
   const src = sourceFor(tag);
 

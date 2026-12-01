@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { defineComponent, event, prop } from "../factory";
 import { setAriaLabel, ensureId } from "../aria";
 import { SLOT, ARIA, KEY } from "../constants";
 
@@ -16,6 +16,7 @@ const GRID_SIZE_RULES = Array.from({ length: 12 }, (_, i) => {
 
 defineComponent({
   tag: "w-grid",
+  description: "An interactive grid of rows and cells with keyboard navigation and selection",
 
   styles: `
     w-grid[height] { display: block; overflow: auto; }
@@ -28,10 +29,31 @@ defineComponent({
   `,
 
   props: [
-    { name: "label", type: String, default: "Grid" },
-    { name: "selectionMode", type: String, default: "cell" },
-    { name: "multiSelect", type: Boolean, default: false },
-    { name: "height", type: String, default: null },
+    prop.string("label", "Accessible label (sets aria-label)", "Grid"),
+    prop.oneOf("selectionMode", ["none", "cell", "row"], "cell", "What receives aria-selected: the cell, the whole row, or nothing"),
+    prop.boolean("multiSelect", "Allows several cells or rows to be selected at once"),
+    // No default: with no height attribute the grid does not scroll
+    {
+      ...prop.string("height", "CSS height, for example 240px; makes the grid scroll"),
+      default: null,
+    },
+  ],
+
+  emits: {
+    select: event("Fired when a cell or row is selected or toggled", {
+      cell: "HTMLElement",
+      row: "unknown",
+      rowIndex: "number",
+      cellIndex: "number",
+    }),
+    selectAll: event("Fired when Ctrl+A selects every cell or row"),
+    selectionCleared: event("Fired when clearSelection() clears the selection"),
+  },
+
+  slots: [
+    ["row", "Grid row; add the sticky attribute to pin it to the top"],
+    ["cell", "Grid cell; the size attribute (1 to 12) sets its flex weight"],
+    ["head", "Row header inside a row (gets role rowheader)"],
   ],
 
   children: {

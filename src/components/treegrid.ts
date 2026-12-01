@@ -1,4 +1,4 @@
-import { defineComponent } from "../factory";
+import { defineComponent, event, prop } from "../factory";
 import { setAriaLabel, ensureId, announcePolite } from "../aria";
 import { SLOT, ARIA, KEY } from "../constants";
 
@@ -14,6 +14,7 @@ const TREEGRID_SIZE_RULES = Array.from({ length: 12 }, (_, i) => {
 
 defineComponent({
   tag: "w-treegrid",
+  description: "A grid of rows and cells in a hierarchy, with expandable rows and selection",
 
   styles: `
     w-treegrid[height] { display: block; overflow: auto; }
@@ -26,9 +27,28 @@ defineComponent({
   `,
 
   props: [
-    { name: "label", type: String, default: "Tree Grid" },
-    { name: "selectionMode", type: String, default: "single" },
-    { name: "height", type: String, default: null },
+    prop.string("label", "Accessible label (sets aria-label)", "Tree Grid"),
+    prop.oneOf("selectionMode", ["none", "single", "multiple"], "single", "How many rows can be selected"),
+    // No default: with no height attribute the treegrid does not scroll
+    {
+      ...prop.string("height", "CSS height, for example 240px; makes the treegrid scroll"),
+      default: null,
+    },
+  ],
+
+  emits: {
+    expand: event("Fired when a row is expanded", { row: "HTMLElement" }),
+    collapse: event("Fired when a row is collapsed", { row: "HTMLElement" }),
+    select: event("Fired when a row is selected or toggled", {
+      row: "HTMLElement",
+      selected: "boolean",
+    }),
+    selectionCleared: event("Fired when clearSelection() clears the selection"),
+  },
+
+  slots: [
+    ["row", "Grid row; set data-level for its depth and the sticky attribute to pin it"],
+    ["cell", "Grid cell; the size attribute (1 to 12) sets its flex weight"],
   ],
 
   children: {
